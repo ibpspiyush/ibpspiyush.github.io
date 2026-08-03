@@ -1,4 +1,44 @@
 // ================= STATE =================
+
+// ================= THEME (macOS style light/dark) =================
+(function () {
+    const KEY = "portalTheme";
+    const root = document.documentElement;
+    const toggle = document.getElementById("themeToggle");
+    const meta = document.getElementById("themeColorMeta");
+    const BAR = { light: "#EDF0F5", dark: "#08080B" };
+
+    function apply(theme, save) {
+        root.setAttribute("data-theme", theme);
+        if (meta) meta.setAttribute("content", BAR[theme]);
+        if (toggle) toggle.setAttribute("aria-checked", theme === "dark");
+        if (save) localStorage.setItem(KEY, theme);
+    }
+
+    apply(root.getAttribute("data-theme") || "light", false);
+
+    toggle.addEventListener("click", () => {
+        apply(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
+    });
+
+    // User ne manually choose nahi kiya to system ke saath sync raho
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => {
+        if (!localStorage.getItem(KEY)) apply(e.matches ? "dark" : "light", false);
+    });
+})();
+
+// ================= KEYBOARD SHORTCUTS =================
+document.addEventListener("keydown", e => {
+    const modal = document.getElementById("userModal");
+    if (e.key === "Escape" && !modal.classList.contains("hidden")) {
+        modal.classList.add("hidden");
+        return;
+    }
+    if (document.getElementById("examScreen").classList.contains("hidden")) return;
+    if (e.key === "ArrowRight") document.getElementById("nextBtn").click();
+    if (e.key === "ArrowLeft") document.getElementById("prevBtn").click();
+});
+
 let allQuestions = [];   // flattened pool
 let examQuestions = [];  // current exam set
 let currentIndex = 0;

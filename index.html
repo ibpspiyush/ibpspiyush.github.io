@@ -1,26 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#F5F4EE" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#1F1E1D" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" id="themeColorMeta" content="#EDF0F5">
     <title>IBPS IT SO — MCQ Practice Portal</title>
+
+    <!-- Theme ko paint se pehle set karo (flash avoid) -->
+    <script>
+        (function () {
+            var t = localStorage.getItem("portalTheme");
+            if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            document.documentElement.setAttribute("data-theme", t);
+        })();
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..600;1,400&family=Poppins:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- ===== HEADER ===== -->
+    <!-- ===== HEADER (vibrancy bar) ===== -->
     <header class="topbar">
+        <div class="traffic" aria-hidden="true">
+            <i class="tl red"></i><i class="tl amber"></i><i class="tl green"></i>
+        </div>
+
         <div class="brand">
             <span class="brand-mark">✻</span>
             <span class="brand-text">
@@ -28,9 +38,18 @@
                 <span>Practice Portal</span>
             </span>
         </div>
+
         <div class="topbar-right">
             <div id="timerBox" class="timer hidden"><span class="timer-dot"></span><span id="timerText">00:00</span>
             </div>
+
+            <button class="theme-toggle" id="themeToggle" role="switch" aria-checked="false"
+                aria-label="Toggle dark mode" title="Light / Dark">
+                <span class="tt-ico sun">☀</span>
+                <span class="tt-ico moon">☾</span>
+                <span class="tt-thumb"></span>
+            </button>
+
             <button class="user-icon" id="userIcon" title="Profile" aria-label="Profile">PM</button>
         </div>
     </header>
@@ -38,9 +57,10 @@
     <!-- ===== USER DIALOG ===== -->
     <div class="modal-overlay hidden" id="userModal">
         <div class="modal user-modal">
+            <span class="sheet-grabber" aria-hidden="true"></span>
             <button class="modal-close" id="closeUserModal" aria-label="Close">✕</button>
-            <img src="piyush.jpg" alt="Piyush Makwana" class="user-photo"
-                onerror="this.src='https://ui-avatars.com/api/?name=Piyush+Makwana&size=240&background=D97757&color=fff'">
+            <img src="https://avatars.githubusercontent.com/u/312330448?v=4" alt="Piyush Makwana" class="user-photo"
+                onerror="this.src='https://ui-avatars.com/api/?name=Piyush+Makwana&size=240&background=0A84FF&color=fff'">
             <h2>Piyush Makwana</h2>
             <p class="role">BCA / MCA Graduate · IBPS IT SO Aspirant</p>
             <div class="suvichar">
