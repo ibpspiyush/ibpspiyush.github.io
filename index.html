@@ -3,8 +3,17 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IBPS IT SO - MCQ Exam Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#F5F4EE" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1F1E1D" media="(prefers-color-scheme: dark)">
+    <title>IBPS IT SO — MCQ Practice Portal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..600;1,400&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -12,23 +21,30 @@
 
     <!-- ===== HEADER ===== -->
     <header class="topbar">
-        <div class="brand">🏦 IBPS IT SO <span>Practice Portal</span></div>
+        <div class="brand">
+            <span class="brand-mark">✻</span>
+            <span class="brand-text">
+                <b>IBPS IT SO</b>
+                <span>Practice Portal</span>
+            </span>
+        </div>
         <div class="topbar-right">
-            <div id="timerBox" class="timer hidden">⏱ <span id="timerText">00:00</span></div>
-            <div class="user-icon" id="userIcon" title="Profile">👤</div>
+            <div id="timerBox" class="timer hidden"><span class="timer-dot"></span><span id="timerText">00:00</span>
+            </div>
+            <button class="user-icon" id="userIcon" title="Profile" aria-label="Profile">PM</button>
         </div>
     </header>
 
     <!-- ===== USER DIALOG ===== -->
     <div class="modal-overlay hidden" id="userModal">
         <div class="modal user-modal">
-            <button class="modal-close" id="closeUserModal">✕</button>
+            <button class="modal-close" id="closeUserModal" aria-label="Close">✕</button>
             <img src="piyush.jpg" alt="Piyush Makwana" class="user-photo"
-                onerror="this.src='https://ui-avatars.com/api/?name=Piyush+Makwana&size=200&background=1a56db&color=fff'">
+                onerror="this.src='https://ui-avatars.com/api/?name=Piyush+Makwana&size=240&background=D97757&color=fff'">
             <h2>Piyush Makwana</h2>
-            <p class="role">BCA/MCA Graduate · IBPS IT SO Aspirant</p>
+            <p class="role">BCA / MCA Graduate · IBPS IT SO Aspirant</p>
             <div class="suvichar">
-                <h4>📖 आज का सुविचार</h4>
+                <h4>आज का सुविचार</h4>
                 <p id="suvicharText"></p>
             </div>
         </div>
@@ -38,30 +54,38 @@
 
         <!-- ===== SETUP SCREEN ===== -->
         <section id="setupScreen" class="card">
-            <h1>📝 New Practice Exam</h1>
+            <span class="eyebrow">New session</span>
+            <h1>Practice Exam</h1>
             <p class="muted" id="poolInfo">Loading questions...</p>
 
             <div id="loadFallback" class="hidden">
-                <p class="warn">⚠️ dbms_mcqs.json auto-load nahi hua. Manually select karo:</p>
+                <p class="warn">dbms_mcqs.json auto-load nahi hua. Manually select karo:</p>
                 <input type="file" id="fileInput" accept=".json">
             </div>
 
             <div class="setup-grid">
                 <div class="field">
-                    <label>Model Filter</label>
+                    <label for="subjectSelect">Subject</label>
+                    <select id="subjectSelect">
+                        <option value="dbms_mcqs.json" selected>DBMS (Database Management)</option>
+                        <option value="os_mcqs.json">OS (Operating Systems)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="modelFilter">Model Filter</label>
                     <select id="modelFilter">
                         <option value="all">All Models</option>
                     </select>
                 </div>
                 <div class="field">
-                    <label>Exam Reference</label>
+                    <label for="refFilter">Exam Reference</label>
                     <select id="refFilter">
                         <option value="all">All Questions</option>
                         <option value="withref">Only With Exam Reference</option>
                     </select>
                 </div>
                 <div class="field">
-                    <label>Number of MCQs</label>
+                    <label for="countSelect">Number of MCQs</label>
                     <select id="countSelect">
                         <option value="10">10 Questions</option>
                         <option value="25" selected>25 Questions (IBPS Style)</option>
@@ -72,19 +96,22 @@
             </div>
 
             <div class="exam-rules">
-                <div class="rule">✅ Correct: <b>+2 marks</b></div>
-                <div class="rule">❌ Wrong: <b>−0.5 marks</b></div>
-                <div class="rule">⏱ Time: <b id="timePreview">20 minutes</b></div>
-                <div class="rule">🔀 Questions: <b>Random order</b></div>
+                <div class="rule ok">Correct <b>+2</b></div>
+                <div class="rule bad">Wrong <b>−0.5</b></div>
+                <div class="rule">Time <b id="timePreview">20 minutes</b></div>
+                <div class="rule">Order <b>Randomised</b></div>
             </div>
 
             <button class="btn-primary" id="startBtn" disabled>Start Exam →</button>
+
             <div id="historyBox" class="history-box hidden">
                 <div class="history-head">
-                    <h3>📜 Last 10 Attempts</h3>
+                    <h3>Last 10 Attempts</h3>
                     <button class="btn-small" id="clearHistoryBtn">Clear History</button>
                 </div>
-                <table class="history-table" id="historyTable"></table>
+                <div class="table-wrap">
+                    <table class="history-table" id="historyTable"></table>
+                </div>
             </div>
         </section>
 
@@ -101,7 +128,7 @@
 
                     <div class="explanation hidden" id="explanationBox">
                         <div class="exp-head">
-                            <b>💡 Explanation</b>
+                            <b>Explanation</b>
                             <button class="btn-small" id="hideExpBtn">Hide</button>
                         </div>
                         <p id="expText"></p>
@@ -115,7 +142,7 @@
                     </div>
                 </div>
 
-                <div class="card palette-card">
+                <aside class="card palette-card">
                     <h3>Question Palette</h3>
                     <div class="palette" id="palette"></div>
                     <div class="legend">
@@ -124,14 +151,16 @@
                         <span><i class="dot unanswered"></i> Not Answered</span>
                         <span><i class="dot current"></i> Current</span>
                     </div>
-                </div>
+                </aside>
             </div>
         </section>
 
         <!-- ===== RESULT SCREEN ===== -->
         <section id="resultScreen" class="card hidden">
-            <h1>📊 Exam Result</h1>
+            <span class="eyebrow">Session complete</span>
+            <h1>Exam Result</h1>
             <p class="muted" id="resultMeta"></p>
+
             <div class="result-grid">
                 <div class="stat green">
                     <h2 id="rCorrect">0</h2>
@@ -150,8 +179,10 @@
                     <p>Score</p>
                 </div>
             </div>
-            <p class="muted">✅ Result JSON file automatically download ho gayi hai (date-time ke naam se).</p>
+
+            <p class="note">Result JSON file automatically download ho gayi hai (date-time ke naam se).</p>
             <div id="modelStats"></div>
+
             <div class="q-nav">
                 <button class="btn-secondary" id="reviewBtn">🔍 Review Answers</button>
                 <button class="btn-primary" id="newExamBtn">New Exam</button>

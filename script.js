@@ -39,13 +39,26 @@ function flattenData(data) {
     document.getElementById("startBtn").disabled = false;
 }
 
-fetch("dbms_mcqs.json")
-    .then(r => { if (!r.ok) throw new Error(); return r.json(); })
-    .then(flattenData)
-    .catch(() => {
-        document.getElementById("loadFallback").classList.remove("hidden");
-        document.getElementById("poolInfo").textContent = "";
-    });
+function loadSubject(filename) {
+    document.getElementById("startBtn").disabled = true;
+    document.getElementById("poolInfo").textContent = "Loading questions...";
+    fetch(filename)
+        .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+        .then(flattenData)
+        .catch(() => {
+            document.getElementById("loadFallback").classList.remove("hidden");
+            document.getElementById("poolInfo").textContent = "";
+            document.querySelector("#loadFallback .warn").textContent = `${filename} auto-load nahi hua. Manually select karo:`;
+        });
+}
+
+// Initial load
+loadSubject("dbms_mcqs.json");
+
+// Listen for subject change
+document.getElementById("subjectSelect").addEventListener("change", e => {
+    loadSubject(e.target.value);
+});
 
 document.getElementById("fileInput").addEventListener("change", e => {
     const file = e.target.files[0];
