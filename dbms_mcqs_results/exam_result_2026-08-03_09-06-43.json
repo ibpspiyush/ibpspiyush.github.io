@@ -1,0 +1,215 @@
+{
+  "exam_date&time_string": "2026-08-03_09-06-43",
+  "exam_start": "8/3/2026, 2:36:43 PM",
+  "exam_end": "8/3/2026, 2:45:09 PM",
+  "total_questions": 25,
+  "correct": 16,
+  "wrong": 2,
+  "skipped": 7,
+  "marks_per_correct": 2,
+  "negative_marking": -0.5,
+  "score": 31,
+  "max_score": 50,
+  "details": [
+    {
+      "question": "Which of the following statements correctly distinguishes TRUNCATE from DELETE in SQL?",
+      "model": "opus-5",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "B",
+      "status": "correct"
+    },
+    {
+      "question": "A table EMPLOYEE contains 10 rows, and the column SALARY has NULL in 3 of those rows. What will SELECT COUNT(SALARY) FROM EMPLOYEE; return?",
+      "model": "opus-5",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "B",
+      "status": "correct"
+    },
+    {
+      "question": "A relation R is in 2NF but not in 3NF. This implies that R definitely contains:",
+      "model": "opus-5",
+      "exam_reference": null,
+      "correct_answer": "C",
+      "user_answer": "C",
+      "status": "correct"
+    },
+    {
+      "question": "In the logical order of query processing in SQL, which of the following clauses is evaluated LAST?",
+      "model": "opus-5",
+      "exam_reference": null,
+      "correct_answer": "C",
+      "user_answer": "C",
+      "status": "correct"
+    },
+    {
+      "question": "A transaction transfers â¹5,000 from account X to account Y. The debit from X succeeds but the system fails before the credit to Y. Which ACID property ensures the debit is undone?",
+      "model": "opus-5",
+      "exam_reference": null,
+      "correct_answer": "A",
+      "user_answer": "A",
+      "status": "correct"
+    },
+    {
+      "question": "Which of the following best describes a VIEW in a relational DBMS?",
+      "model": "opus-5",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": null,
+      "status": "skipped"
+    },
+    {
+      "question": "The Two-Phase Locking (2PL) protocol guarantees which of the following?",
+      "model": "opus-5",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": null,
+      "status": "skipped"
+    },
+    {
+      "question": "A functional dependency X â Y is said to be trivial if:",
+      "model": "opus-5",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "A",
+      "status": "wrong"
+    },
+    {
+      "question": "Which join returns all matching rows plus the unmatched rows from both participating tables, padding missing values with NULL?",
+      "model": "opus-5",
+      "exam_reference": null,
+      "correct_answer": "D",
+      "user_answer": "D",
+      "status": "correct"
+    },
+    {
+      "question": "A schedule is conflict serializable if and only if its precedence (serialization) graph:",
+      "model": "opus-5",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": null,
+      "status": "skipped"
+    },
+    {
+      "question": "A relation R is in BCNF if, for every non-trivial functional dependency X â Y in R:",
+      "model": "opus-5",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "B",
+      "status": "correct"
+    },
+    {
+      "question": "Transaction T1 reads a data item that has been modified by transaction T2, which later aborts. This concurrency problem is called:",
+      "model": "opus-5",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "B",
+      "status": "correct"
+    },
+    {
+      "question": "In an SQL query containing GROUP BY, a condition that filters groups based on an aggregate value must be placed in:",
+      "model": "opus-5",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "B",
+      "status": "correct"
+    },
+    {
+      "question": "For the relation R(A, B, C, D, E) with functional dependencies F = {A â B, BC â E, ED â A}, how many candidate keys does R have?",
+      "model": "opus-5",
+      "exam_reference": null,
+      "correct_answer": "C",
+      "user_answer": null,
+      "status": "skipped"
+    },
+    {
+      "question": "Referential integrity in a relational database is enforced through which type of key?",
+      "model": "opus-5",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": null,
+      "status": "skipped"
+    },
+    {
+      "question": "Removal of partial functional dependencies from a relation converts it into which normal form?",
+      "model": "opus-5",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "B",
+      "status": "correct"
+    },
+    {
+      "question": "Relation R has 5 attributes (A, B, C, D, E) and A is its only candidate key. How many superkeys does R have?",
+      "model": "opus-5",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": null,
+      "status": "skipped"
+    },
+    {
+      "question": "Which SQL isolation level prevents dirty reads, unrepeatable reads and phantom reads?",
+      "model": "opus-5",
+      "exam_reference": null,
+      "correct_answer": "D",
+      "user_answer": "D",
+      "status": "correct"
+    },
+    {
+      "question": "Relation R has 3 attributes and 5 tuples; relation S has 4 attributes and 3 tuples. What is the number of tuples and attributes in R Ã S (Cartesian product)?",
+      "model": "opus-5",
+      "exam_reference": null,
+      "correct_answer": "A",
+      "user_answer": "C",
+      "status": "wrong"
+    },
+    {
+      "question": "Relations R(A, B, C) and S(C, D, E) are joined using a NATURAL JOIN. How many attributes will the resulting relation have?",
+      "model": "opus-5",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": null,
+      "status": "skipped"
+    },
+    {
+      "question": "Which of the following integrity constraints in standard SQL permits NULL values in the constrained column?",
+      "model": "opus-5",
+      "exam_reference": null,
+      "correct_answer": "C",
+      "user_answer": "C",
+      "status": "correct"
+    },
+    {
+      "question": "Which ACID property guarantees that once a transaction has been committed, its changes survive a subsequent system crash?",
+      "model": "opus-5",
+      "exam_reference": null,
+      "correct_answer": "D",
+      "user_answer": "D",
+      "status": "correct"
+    },
+    {
+      "question": "Which normal form is specifically designed to eliminate non-trivial multivalued dependencies?",
+      "model": "opus-5",
+      "exam_reference": null,
+      "correct_answer": "C",
+      "user_answer": "C",
+      "status": "correct"
+    },
+    {
+      "question": "GRANT and REVOKE belong to which category of SQL commands?",
+      "model": "opus-5",
+      "exam_reference": null,
+      "correct_answer": "C",
+      "user_answer": "C",
+      "status": "correct"
+    },
+    {
+      "question": "Which clause of an SQL SELECT statement is logically evaluated FIRST?",
+      "model": "opus-5",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "B",
+      "status": "correct"
+    }
+  ]
+}

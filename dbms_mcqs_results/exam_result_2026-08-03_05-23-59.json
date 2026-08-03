@@ -1,0 +1,215 @@
+{
+  "exam_date&time_string": "2026-08-03_05-23-59",
+  "exam_start": "8/3/2026, 10:53:59 AM",
+  "exam_end": "8/3/2026, 11:05:17 AM",
+  "total_questions": 25,
+  "correct": 18,
+  "wrong": 7,
+  "skipped": 0,
+  "marks_per_correct": 2,
+  "negative_marking": -0.5,
+  "score": 32.5,
+  "max_score": 50,
+  "details": [
+    {
+      "question": "A self-join is best described as:",
+      "model": "gpt-5-6-luna",
+      "exam_reference": null,
+      "correct_answer": "A",
+      "user_answer": "A",
+      "status": "correct"
+    },
+    {
+      "question": "A relation is in First Normal Form (1NF) when:",
+      "model": "gpt-5-6-luna",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "B",
+      "status": "correct"
+    },
+    {
+      "question": "Consider the query: SELECT COUNT(*) FROM Employee WHERE salary > 50000;. What does COUNT(*) count?",
+      "model": "gpt-5-6-luna",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "B",
+      "status": "correct"
+    },
+    {
+      "question": "Which SQL statement correctly retrieves department names having an average salary greater than 60000?",
+      "model": "gpt-5-6-luna",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "C",
+      "status": "wrong"
+    },
+    {
+      "question": "Which SQL clause is used to filter groups formed by a GROUP BY clause?",
+      "model": "gpt-5-6-luna",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "B",
+      "status": "correct"
+    },
+    {
+      "question": "A superkey differs from a candidate key because a superkey:",
+      "model": "gpt-5-6-luna",
+      "exam_reference": null,
+      "correct_answer": "C",
+      "user_answer": "A",
+      "status": "wrong"
+    },
+    {
+      "question": "Which anomaly occurs when the same fact must be updated in multiple rows and inconsistent updates may result?",
+      "model": "gpt-5-6-luna",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "D",
+      "status": "wrong"
+    },
+    {
+      "question": "Which normal form is stricter than 3NF because every determinant must be a candidate key or, more generally, a superkey?",
+      "model": "gpt-5-6-luna",
+      "exam_reference": null,
+      "correct_answer": "C",
+      "user_answer": "C",
+      "status": "correct"
+    },
+    {
+      "question": "A relation with a composite candidate key is in Second Normal Form (2NF) if it is in 1NF and:",
+      "model": "gpt-5-6-luna",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "A",
+      "status": "wrong"
+    },
+    {
+      "question": "Which statement about a NATURAL JOIN is correct?",
+      "model": "gpt-5-6-luna",
+      "exam_reference": null,
+      "correct_answer": "A",
+      "user_answer": "A",
+      "status": "correct"
+    },
+    {
+      "question": "Which operation permanently saves the changes made by the current transaction?",
+      "model": "gpt-5-6-luna",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "B",
+      "status": "correct"
+    },
+    {
+      "question": "Which statement about SQL NULL is correct?",
+      "model": "gpt-5-6-luna",
+      "exam_reference": null,
+      "correct_answer": "C",
+      "user_answer": "B",
+      "status": "wrong"
+    },
+    {
+      "question": "The isolation property of a transaction primarily ensures that:",
+      "model": "gpt-5-6-luna",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "B",
+      "status": "correct"
+    },
+    {
+      "question": "Which operator should be used to test whether a column contains a NULL value?",
+      "model": "gpt-5-6-luna",
+      "exam_reference": null,
+      "correct_answer": "C",
+      "user_answer": "C",
+      "status": "correct"
+    },
+    {
+      "question": "What is the result of an INNER JOIN between two tables?",
+      "model": "gpt-5-6-luna",
+      "exam_reference": null,
+      "correct_answer": "C",
+      "user_answer": "C",
+      "status": "correct"
+    },
+    {
+      "question": "Consider the schedules S1: R1(X), W1(X), R2(X), W2(X) and S2: R1(X), R2(X), W1(X), W2(X). Which statement is correct regarding conflict serializability?",
+      "model": "gpt-5-6-luna",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "A",
+      "status": "wrong"
+    },
+    {
+      "question": "Which statement best describes the difference between DELETE and TRUNCATE in commonly used relational DBMSs?",
+      "model": "gpt-5-6-luna",
+      "exam_reference": null,
+      "correct_answer": "A",
+      "user_answer": "A",
+      "status": "correct"
+    },
+    {
+      "question": "Which SQL clause is logically evaluated first when processing a SELECT query?",
+      "model": "gpt-5-6-luna",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "B",
+      "status": "correct"
+    },
+    {
+      "question": "Which join returns every row from the left table and matching rows from the right table, placing NULLs for unmatched right-table columns?",
+      "model": "gpt-5-6-luna",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "B",
+      "status": "correct"
+    },
+    {
+      "question": "Which key uniquely identifies each tuple in a relation and cannot contain NULL values?",
+      "model": "gpt-5-6-luna",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "B",
+      "status": "correct"
+    },
+    {
+      "question": "A relation is in Third Normal Form (3NF) if it is in 2NF and:",
+      "model": "gpt-5-6-luna",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "B",
+      "status": "correct"
+    },
+    {
+      "question": "Which ACID property guarantees that committed transaction results survive a subsequent system failure?",
+      "model": "gpt-5-6-luna",
+      "exam_reference": null,
+      "correct_answer": "D",
+      "user_answer": "D",
+      "status": "correct"
+    },
+    {
+      "question": "Which ACID property ensures that a transaction is completed entirely or has no effect at all?",
+      "model": "gpt-5-6-luna",
+      "exam_reference": null,
+      "correct_answer": "C",
+      "user_answer": "C",
+      "status": "correct"
+    },
+    {
+      "question": "What is the result of a CROSS JOIN between two tables containing m and n rows?",
+      "model": "gpt-5-6-luna",
+      "exam_reference": null,
+      "correct_answer": "C",
+      "user_answer": "C",
+      "status": "correct"
+    },
+    {
+      "question": "Suppose a relation has functional dependencies A -> B and B -> C. Which dependency follows by transitivity?",
+      "model": "gpt-5-6-luna",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "A",
+      "status": "wrong"
+    }
+  ]
+}

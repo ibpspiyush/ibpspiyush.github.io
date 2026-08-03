@@ -1,0 +1,215 @@
+{
+  "exam_date&time_string": "2026-08-03_07-47-25",
+  "exam_start": "8/3/2026, 1:17:25 PM",
+  "exam_end": "8/3/2026, 1:36:06 PM",
+  "total_questions": 25,
+  "correct": 17,
+  "wrong": 7,
+  "skipped": 1,
+  "marks_per_correct": 2,
+  "negative_marking": -0.5,
+  "score": 30.5,
+  "max_score": 50,
+  "details": [
+    {
+      "question": "Which clause is logically processed first in a standard SQL SELECT query?",
+      "model": "gpt-5.6",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "B",
+      "status": "correct"
+    },
+    {
+      "question": "Which condition correctly tests whether a correlated subquery returns at least one row?",
+      "model": "gpt-5.6",
+      "exam_reference": null,
+      "correct_answer": "A",
+      "user_answer": "A",
+      "status": "correct"
+    },
+    {
+      "question": "A relation is in Second Normal Form if it is in First Normal Form and which additional condition holds?",
+      "model": "gpt-5.6",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "B",
+      "status": "correct"
+    },
+    {
+      "question": "Which statement about primary keys and foreign keys is correct?",
+      "model": "gpt-5.6",
+      "exam_reference": null,
+      "correct_answer": "C",
+      "user_answer": "C",
+      "status": "correct"
+    },
+    {
+      "question": "Which query correctly returns departments whose average salary is greater than 60000?",
+      "model": "gpt-5.6",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "D",
+      "status": "wrong"
+    },
+    {
+      "question": "Consider R(A, B, C) with functional dependency A -> B. R is decomposed into R1(A, B) and R2(A, C). Why is this decomposition lossless?",
+      "model": "gpt-5.6",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "C",
+      "status": "wrong"
+    },
+    {
+      "question": "Which statement correctly distinguishes a superkey from a candidate key?",
+      "model": "gpt-5.6",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "B",
+      "status": "correct"
+    },
+    {
+      "question": "Which standard SQL isolation level provides the strongest isolation and is intended to make concurrent transactions behave as though they executed serially?",
+      "model": "gpt-5.6",
+      "exam_reference": null,
+      "correct_answer": "D",
+      "user_answer": "D",
+      "status": "correct"
+    },
+    {
+      "question": "Which join returns all rows from the left table and the matching rows from the right table, placing NULLs in right-table columns when no match exists?",
+      "model": "gpt-5.6",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "B",
+      "status": "correct"
+    },
+    {
+      "question": "Consider the query: SELECT department_id, COUNT(*) FROM Employee WHERE salary > 50000 GROUP BY department_id HAVING COUNT(*) >= 3; What does the HAVING condition do?",
+      "model": "gpt-5.6",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "B",
+      "status": "correct"
+    },
+    {
+      "question": "Which join is most appropriate for finding employees who do not have a matching department row, assuming Employee.department_id references Department.department_id but may contain unmatched values?",
+      "model": "gpt-5.6",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": null,
+      "status": "skipped"
+    },
+    {
+      "question": "Which operation combines the rows returned by two compatible SELECT statements while eliminating duplicate rows?",
+      "model": "gpt-5.6",
+      "exam_reference": null,
+      "correct_answer": "A",
+      "user_answer": "B",
+      "status": "wrong"
+    },
+    {
+      "question": "Which ACID property ensures that once a transaction commits, its effects survive a subsequent system failure?",
+      "model": "gpt-5.6",
+      "exam_reference": null,
+      "correct_answer": "D",
+      "user_answer": "D",
+      "status": "correct"
+    },
+    {
+      "question": "Under SQL referential integrity, which requirement applies to each non-NULL foreign-key value?",
+      "model": "gpt-5.6",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "B",
+      "status": "correct"
+    },
+    {
+      "question": "Which statement about a NATURAL JOIN is correct?",
+      "model": "gpt-5.6",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "B",
+      "status": "correct"
+    },
+    {
+      "question": "What does dependency preservation mean for a decomposition of a relation?",
+      "model": "gpt-5.6",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "B",
+      "status": "correct"
+    },
+    {
+      "question": "Table T contains the values 1, 2, and NULL in column x. What is the result of SELECT * FROM T WHERE x NOT IN (1, NULL)?",
+      "model": "gpt-5.6",
+      "exam_reference": null,
+      "correct_answer": "D",
+      "user_answer": "A",
+      "status": "wrong"
+    },
+    {
+      "question": "What is the defining condition of Boyce-Codd Normal Form for every non-trivial functional dependency X -> Y?",
+      "model": "gpt-5.6",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "B",
+      "status": "correct"
+    },
+    {
+      "question": "Which ACID property guarantees that a transaction is treated as an indivisible unit, so either all its operations occur or none do?",
+      "model": "gpt-5.6",
+      "exam_reference": null,
+      "correct_answer": "A",
+      "user_answer": "A",
+      "status": "correct"
+    },
+    {
+      "question": "For a non-trivial functional dependency X -> A, which condition is sufficient for satisfying Third Normal Form?",
+      "model": "gpt-5.6",
+      "exam_reference": null,
+      "correct_answer": "A",
+      "user_answer": "D",
+      "status": "wrong"
+    },
+    {
+      "question": "Which SQL predicate correctly retrieves rows for which commission is unknown?",
+      "model": "gpt-5.6",
+      "exam_reference": null,
+      "correct_answer": "C",
+      "user_answer": "C",
+      "status": "correct"
+    },
+    {
+      "question": "A relation schema R(A, B, C) has functional dependencies A -> B and B -> C. If A is the only candidate key, which normal form is the highest normal form guaranteed for R?",
+      "model": "gpt-5.6",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "D",
+      "status": "wrong"
+    },
+    {
+      "question": "Transaction T1 reads a value written by transaction T2 before T2 commits. If T2 later rolls back, which concurrency anomaly has occurred?",
+      "model": "gpt-5.6",
+      "exam_reference": null,
+      "correct_answer": "A",
+      "user_answer": "B",
+      "status": "wrong"
+    },
+    {
+      "question": "Relation R contains 4 rows and relation S contains 6 rows. If R CROSS JOIN S is executed, how many rows are produced?",
+      "model": "gpt-5.6",
+      "exam_reference": null,
+      "correct_answer": "B",
+      "user_answer": "B",
+      "status": "correct"
+    },
+    {
+      "question": "A table Employee contains five rows, and the salary column values are 40000, 50000, NULL, 60000, and NULL. What is returned by SELECT COUNT(salary), COUNT(*) FROM Employee?",
+      "model": "gpt-5.6",
+      "exam_reference": null,
+      "correct_answer": "C",
+      "user_answer": "C",
+      "status": "correct"
+    }
+  ]
+}
