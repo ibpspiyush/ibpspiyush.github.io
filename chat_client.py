@@ -10,18 +10,13 @@ ENDPOINT = "http://127.0.0.1:5000/chat/stream-raw"
 
 MODELS = [
     "claude-sonnet-5",
-    "deepseek-v4-pro",
-    "kimi-k2-6",
-    "gemini-3.1-pro",
     "glm-5-2",
-    "qwen-3.5-397b",
     "gpt-5.6",
     "fable-5",
     "gpt-5-6-luna",
     "gpt-5-6-terra",
     "opus-5",
     "grok-4-5",
-    "gemini-3-6-flash"
 ]
 
 

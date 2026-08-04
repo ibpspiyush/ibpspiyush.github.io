@@ -1,0 +1,65 @@
+{
+  "applicationDetails": {
+    "organization": "Institute of Banking Personnel Selection (IBPS)",
+    "process": "Common Recruitment Process for Specialist Officers (CRP SPL-XVI)"
+  },
+  "candidateProfile": {
+    "name": "Makwana Piyush Pravinbhai",
+    "post": "IT Officer (Scale-I)",
+    "category": "SC",
+    "dateOfBirth": "2003-07-07",
+    "ageAsOf01_07_2026": "22 years, 11 months, 25 days"
+  },
+  "contactDetails": {
+    "location": "Surat, Gujarat",
+    "phone": "9328515617",
+    "email": "KOTLINDEVSLIFE@GMAIL.COM"
+  },
+  "educationalQualifications": {
+    "tenthStandard": {
+      "yearOfCompletion": 2018,
+      "marksPercentage": 69.50
+    },
+    "graduation": {
+      "degree": "Bachelor of Computer Applications (BCA)",
+      "university": "VNSGU",
+      "yearOfCompletion": 2024,
+      "marksPercentage": 77.20
+    },
+    "postGraduation": {
+      "degree": "Degree in Computer Applications",
+      "university": "BMU",
+      "yearOfCompletion": 2026,
+      "marksPercentage": 77.40
+    }
+  },
+  "examinationAndFeeDetails": {
+    "examCentres": [
+      "Surat/Bardoli",
+      "Vadodara"
+    ],
+    "payment": {
+      "amountINR": 175.00,
+      "includesIGSTINR": 26.70,
+      "datePaid": "2026-07-20",
+      "status": "Online"
+    },
+    "idProof": {
+      "documentType": "Aadhaar Card",
+      "number": "XXXXXXXX1075"
+    }
+  },
+  "additionalInformation": {
+    "languagesKnown": [
+      "English",
+      "Hindi",
+      "Gujarati"
+    ],
+    "confirmedUploads": [
+      "Left thumb impression",
+      "Handwritten declaration",
+      "Educational certificates"
+    ],
+    "digiLockerVerified": true
+  }
+}
