@@ -14,16 +14,14 @@ MODELS = [
     "kimi-k2-6",
     "gemini-3.1-pro",
     "glm-5-2",
-    "gpt-5.5",
-    "grok-4.3",
     "qwen-3.5-397b",
     "gpt-5.6",
     "fable-5",
     "gpt-5-6-luna",
     "gpt-5-6-terra",
-    "opus-4-8",
     "opus-5",
-    "sonnet-4-6"
+    "grok-4-5",
+    "gemini-3-6-flash"
 ]
 
 
