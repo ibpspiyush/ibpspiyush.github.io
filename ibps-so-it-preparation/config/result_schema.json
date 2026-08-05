@@ -1,0 +1,785 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://ibpspiyush.github.io/ibps-so-it-preparation/config/result_schema.json",
+    "title": "IBPS SO IT Test Result Schema",
+    "description": "Schema for validating exported test attempts, responses, scoring, analytics and revision recommendations.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "result_id",
+        "schema_version",
+        "bank_id",
+        "test_type",
+        "stage",
+        "attempt",
+        "scoring",
+        "responses",
+        "summary",
+        "topic_analysis",
+        "subtopic_analysis",
+        "error_analysis",
+        "revision_plan"
+    ],
+    "properties": {
+        "result_id": {
+            "type": "string",
+            "pattern": "^[A-Z0-9_\\-]+$",
+            "minLength": 3
+        },
+        "schema_version": {
+            "type": "string",
+            "const": "1.0.0"
+        },
+        "result_version": {
+            "type": "string",
+            "pattern": "^\\d+\\.\\d+\\.\\d+$",
+            "default": "1.0.0"
+        },
+        "bank_id": {
+            "type": "string",
+            "pattern": "^[A-Z0-9_]+$"
+        },
+        "bank_version": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "test_id": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "test_type": {
+            "type": "string",
+            "enum": [
+                "diagnostic",
+                "practice",
+                "mastery",
+                "mixed_mastery",
+                "topic_mixed",
+                "combined_topic_mixed",
+                "numerical",
+                "sectional",
+                "weekly_mixed",
+                "mock",
+                "retest"
+            ]
+        },
+        "stage": {
+            "type": "string",
+            "enum": [
+                "Prelims",
+                "Mains",
+                "Interview"
+            ]
+        },
+        "candidate": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "candidate_id": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            }
+        },
+        "attempt": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "attempt_number",
+                "started_at",
+                "submitted_at",
+                "duration_seconds",
+                "submission_type"
+            ],
+            "properties": {
+                "attempt_number": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "started_at": {
+                    "type": "string",
+                    "format": "date-time"
+                },
+                "submitted_at": {
+                    "type": "string",
+                    "format": "date-time"
+                },
+                "duration_seconds": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "time_limit_seconds": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ],
+                    "minimum": 1
+                },
+                "submission_type": {
+                    "type": "string",
+                    "enum": [
+                        "manual",
+                        "auto_time_expired",
+                        "recovered_autosave"
+                    ]
+                },
+                "device": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "timezone": {
+                    "type": "string",
+                    "default": "Asia/Kolkata"
+                }
+            }
+        },
+        "scoring": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "negative_marking_enabled",
+                "negative_marking_mode",
+                "negative_marking_value"
+            ],
+            "properties": {
+                "negative_marking_enabled": {
+                    "type": "boolean"
+                },
+                "negative_marking_mode": {
+                    "type": "string",
+                    "enum": [
+                        "fixed",
+                        "fraction_of_marks",
+                        "none"
+                    ]
+                },
+                "negative_marking_value": {
+                    "type": "number",
+                    "minimum": 0
+                },
+                "verification_status": {
+                    "type": "string",
+                    "enum": [
+                        "officially_confirmed",
+                        "configurable_unverified",
+                        "not_applicable"
+                    ],
+                    "default": "configurable_unverified"
+                }
+            }
+        },
+        "responses": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/response"
+            }
+        },
+        "summary": {
+            "$ref": "#/$defs/summary"
+        },
+        "topic_analysis": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/topicAnalysis"
+            }
+        },
+        "subtopic_analysis": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/subtopicAnalysis"
+            }
+        },
+        "difficulty_analysis": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/difficultyAnalysis"
+            }
+        },
+        "error_analysis": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "total_errors",
+                "by_type",
+                "high_confidence_wrong_question_ids",
+                "guessed_correct_question_ids",
+                "slow_question_ids"
+            ],
+            "properties": {
+                "total_errors": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "by_type": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/errorCount"
+                    }
+                },
+                "high_confidence_wrong_question_ids": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "guessed_correct_question_ids": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "slow_question_ids": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "repeated_error_notes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "revision_plan": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "status",
+                "priority_subtopics",
+                "next_revision_on",
+                "recommended_actions"
+            ],
+            "properties": {
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "diagnosed",
+                        "practice_in_progress",
+                        "stage_ready",
+                        "revision_due"
+                    ]
+                },
+                "priority_subtopics": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/revisionSubtopic"
+                    }
+                },
+                "next_revision_on": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "format": "date"
+                },
+                "recommended_actions": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                }
+            }
+        },
+        "personal_notes": {
+            "type": "string",
+            "default": ""
+        },
+        "exported_at": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "app_version": {
+            "type": [
+                "string",
+                "null"
+            ]
+        }
+    },
+    "$defs": {
+        "nullableOption": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "enum": [
+                "A",
+                "B",
+                "C",
+                "D",
+                null
+            ]
+        },
+        "response": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "question_id",
+                "topic_id",
+                "subtopic_id",
+                "difficulty",
+                "selected_option",
+                "correct_option",
+                "status",
+                "marked_for_review",
+                "confidence",
+                "guessed",
+                "time_spent_seconds",
+                "marks_awarded",
+                "error_type",
+                "review_required"
+            ],
+            "properties": {
+                "question_id": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "display_order": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "topic_id": {
+                    "type": "string",
+                    "pattern": "^IT_(0[1-9]|1[0-3])$"
+                },
+                "subtopic_id": {
+                    "type": "string",
+                    "pattern": "^IT_(0[1-9]|1[0-3])_\\d{2}$"
+                },
+                "difficulty": {
+                    "type": "string",
+                    "enum": [
+                        "easy",
+                        "moderate",
+                        "hard"
+                    ]
+                },
+                "selected_option": {
+                    "$ref": "#/$defs/nullableOption"
+                },
+                "correct_option": {
+                    "type": "string",
+                    "enum": [
+                        "A",
+                        "B",
+                        "C",
+                        "D"
+                    ]
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "correct",
+                        "wrong",
+                        "unattempted"
+                    ]
+                },
+                "marked_for_review": {
+                    "type": "boolean"
+                },
+                "confidence": {
+                    "type": "string",
+                    "enum": [
+                        "low",
+                        "medium",
+                        "high",
+                        "not_recorded"
+                    ]
+                },
+                "guessed": {
+                    "type": "boolean"
+                },
+                "time_spent_seconds": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "estimated_time_seconds": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ],
+                    "minimum": 1
+                },
+                "marks_awarded": {
+                    "type": "number"
+                },
+                "error_type": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "enum": [
+                        "concept_gap",
+                        "memory_gap",
+                        "calculation_error",
+                        "question_misread",
+                        "option_confusion",
+                        "time_pressure",
+                        "blind_guess",
+                        "convention_ambiguity",
+                        "outdated_fact",
+                        null
+                    ]
+                },
+                "review_required": {
+                    "type": "boolean"
+                },
+                "review_note": {
+                    "type": "string",
+                    "default": ""
+                }
+            }
+        },
+        "summary": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "total_questions",
+                "attempted",
+                "correct",
+                "wrong",
+                "unattempted",
+                "marked_for_review",
+                "guessed_correct",
+                "raw_marks",
+                "negative_marks",
+                "final_score",
+                "maximum_marks",
+                "accuracy_percent",
+                "attempt_rate_percent",
+                "average_time_seconds"
+            ],
+            "properties": {
+                "total_questions": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "attempted": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "correct": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "wrong": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "unattempted": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "marked_for_review": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "guessed_correct": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "high_confidence_wrong": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "default": 0
+                },
+                "raw_marks": {
+                    "type": "number"
+                },
+                "negative_marks": {
+                    "type": "number",
+                    "minimum": 0
+                },
+                "final_score": {
+                    "type": "number"
+                },
+                "maximum_marks": {
+                    "type": "number",
+                    "minimum": 0
+                },
+                "score_percent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                },
+                "accuracy_percent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                },
+                "attempt_rate_percent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                },
+                "average_time_seconds": {
+                    "type": "number",
+                    "minimum": 0
+                },
+                "stage_ready": {
+                    "type": "boolean",
+                    "default": false
+                }
+            }
+        },
+        "topicAnalysis": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "topic_id",
+                "total",
+                "attempted",
+                "correct",
+                "wrong",
+                "unattempted",
+                "accuracy_percent",
+                "average_time_seconds"
+            ],
+            "properties": {
+                "topic_id": {
+                    "type": "string",
+                    "pattern": "^IT_(0[1-9]|1[0-3])$"
+                },
+                "topic_name": {
+                    "type": "string"
+                },
+                "total": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "attempted": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "correct": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "wrong": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "unattempted": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "accuracy_percent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                },
+                "average_time_seconds": {
+                    "type": "number",
+                    "minimum": 0
+                },
+                "mastery_status": {
+                    "type": "string",
+                    "enum": [
+                        "weak",
+                        "developing",
+                        "strong",
+                        "stage_ready",
+                        "not_enough_data"
+                    ],
+                    "default": "not_enough_data"
+                }
+            }
+        },
+        "subtopicAnalysis": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "topic_id",
+                "subtopic_id",
+                "total",
+                "attempted",
+                "correct",
+                "wrong",
+                "unattempted",
+                "accuracy_percent",
+                "average_time_seconds",
+                "priority"
+            ],
+            "properties": {
+                "topic_id": {
+                    "type": "string",
+                    "pattern": "^IT_(0[1-9]|1[0-3])$"
+                },
+                "subtopic_id": {
+                    "type": "string",
+                    "pattern": "^IT_(0[1-9]|1[0-3])_\\d{2}$"
+                },
+                "subtopic_name": {
+                    "type": "string"
+                },
+                "total": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "attempted": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "correct": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "wrong": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "unattempted": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "accuracy_percent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                },
+                "average_time_seconds": {
+                    "type": "number",
+                    "minimum": 0
+                },
+                "priority": {
+                    "type": "string",
+                    "enum": [
+                        "critical",
+                        "high",
+                        "medium",
+                        "low",
+                        "none"
+                    ]
+                }
+            }
+        },
+        "difficultyAnalysis": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "difficulty",
+                "total",
+                "correct",
+                "wrong",
+                "unattempted",
+                "accuracy_percent"
+            ],
+            "properties": {
+                "difficulty": {
+                    "type": "string",
+                    "enum": [
+                        "easy",
+                        "moderate",
+                        "hard"
+                    ]
+                },
+                "total": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "correct": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "wrong": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "unattempted": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "accuracy_percent": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                }
+            }
+        },
+        "errorCount": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "error_type",
+                "count"
+            ],
+            "properties": {
+                "error_type": {
+                    "type": "string",
+                    "enum": [
+                        "concept_gap",
+                        "memory_gap",
+                        "calculation_error",
+                        "question_misread",
+                        "option_confusion",
+                        "time_pressure",
+                        "blind_guess",
+                        "convention_ambiguity",
+                        "outdated_fact"
+                    ]
+                },
+                "count": {
+                    "type": "integer",
+                    "minimum": 0
+                }
+            }
+        },
+        "revisionSubtopic": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "topic_id",
+                "subtopic_id",
+                "priority",
+                "reason"
+            ],
+            "properties": {
+                "topic_id": {
+                    "type": "string",
+                    "pattern": "^IT_(0[1-9]|1[0-3])$"
+                },
+                "subtopic_id": {
+                    "type": "string",
+                    "pattern": "^IT_(0[1-9]|1[0-3])_\\d{2}$"
+                },
+                "priority": {
+                    "type": "string",
+                    "enum": [
+                        "critical",
+                        "high",
+                        "medium",
+                        "low"
+                    ]
+                },
+                "reason": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "recommended_question_count": {
+                    "type": "integer",
+                    "minimum": 0
+                }
+            }
+        }
+    }
+}

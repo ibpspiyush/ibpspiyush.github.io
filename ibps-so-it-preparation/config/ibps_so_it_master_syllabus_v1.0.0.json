@@ -1,0 +1,1122 @@
+{
+    "syllabus_id": "IBPS_SO_IT_OFFICER_MASTER_IT_SYLLABUS_V1",
+    "version": "1.0.0",
+    "created_on": "2026-08-05",
+    "status": "locked_master_syllabus",
+    "exam": {
+        "organization": "IBPS",
+        "post": "IT Officer Scale-I",
+        "stages": [
+            "Prelims",
+            "Mains",
+            "Interview"
+        ]
+    },
+    "purpose": "Single persistent IT syllabus for preparation from Prelims through Mains and Interview.",
+    "scope_policy": {
+        "total_mandatory_topics": 13,
+        "total_normalized_subtopics": 103,
+        "topic_boundary": "locked",
+        "new_topic_rule": "Do not add random topics. Add a topic only when an official notification, reliable paper, or repeated mock evidence establishes its relevance.",
+        "deduplication_rules": [
+            "DBMS, SQL and Relational Algebra remain one normalized topic group.",
+            "Computer Networks and Data Communication remain one normalized topic group.",
+            "Data Structures and Algorithms remain one normalized topic group.",
+            "Computer Organization and Digital Logic remain one normalized topic group.",
+            "AI, ML, Data Warehousing and Data Mining remain one normalized topic group."
+        ],
+        "volatile_fact_rule": "Current banking limits, timings, regulations and payment-system rules must be verified from official RBI, NPCI or IBPS sources.",
+        "official_syllabus_note": "The topic-level inventory is a normalized preparation syllabus, not an officially published granular IBPS syllabus."
+    },
+    "stage_depth_policy": {
+        "Prelims": {
+            "goal": "Breadth, conceptual recall, fast recognition and high-accuracy MCQ performance.",
+            "default_depth": "exam_focused",
+            "question_style": [
+                "Direct conceptual MCQs",
+                "Terminology and distinction questions",
+                "Short output questions",
+                "Basic numericals",
+                "Scenario identification"
+            ]
+        },
+        "Mains": {
+            "goal": "Deeper conceptual mastery, numericals, code or query interpretation and integrated application.",
+            "default_depth": "deep",
+            "question_style": [
+                "Advanced conceptual MCQs",
+                "Multi-step numericals",
+                "SQL and code-output analysis",
+                "Architecture and design questions",
+                "Applied banking-technology scenarios"
+            ]
+        },
+        "Interview": {
+            "goal": "Explain concepts clearly, connect technology with banking and discuss practical implementation, risks and trade-offs.",
+            "default_depth": "explanation_and_application",
+            "question_style": [
+                "Definition in simple language",
+                "Comparison and trade-off questions",
+                "Practical troubleshooting",
+                "Banking use cases",
+                "Security and operational scenarios",
+                "Project and internship connections"
+            ]
+        }
+    },
+    "priority_levels": {
+        "P0": "Mandatory core: complete first and revise continuously.",
+        "P1": "Mandatory supporting: complete after P0 and retain through mixed practice.",
+        "P2": "Mandatory breadth: complete a compact first pass and deepen for Mains or when mocks expose weakness.",
+        "P3": "Optional extension: cover only after mandatory syllabus or when reliable evidence requires it."
+    },
+    "topics": [
+        {
+            "rank": 1,
+            "topic_id": "IT_01",
+            "topic": "DBMS, SQL and Relational Algebra",
+            "priority": "P0",
+            "mandatory": true,
+            "subtopic_count": 13,
+            "prelims_depth": "deep",
+            "mains_depth": "very_deep",
+            "interview_depth": "practical_application",
+            "subtopics": [
+                {
+                    "id": "IT_01_01",
+                    "name": "DBMS architecture and data independence"
+                },
+                {
+                    "id": "IT_01_02",
+                    "name": "ER model, entities, relationships and cardinality"
+                },
+                {
+                    "id": "IT_01_03",
+                    "name": "Relational model terminology"
+                },
+                {
+                    "id": "IT_01_04",
+                    "name": "Keys: super, candidate, primary, alternate, composite and foreign"
+                },
+                {
+                    "id": "IT_01_05",
+                    "name": "Integrity constraints and cascading actions"
+                },
+                {
+                    "id": "IT_01_06",
+                    "name": "Functional dependencies"
+                },
+                {
+                    "id": "IT_01_07",
+                    "name": "Normalization: 1NF, 2NF, 3NF and BCNF"
+                },
+                {
+                    "id": "IT_01_08",
+                    "name": "SQL command groups: DDL, DML, DCL and TCL"
+                },
+                {
+                    "id": "IT_01_09",
+                    "name": "SELECT, WHERE, GROUP BY, HAVING and aggregate functions"
+                },
+                {
+                    "id": "IT_01_10",
+                    "name": "Joins and output or row-count questions"
+                },
+                {
+                    "id": "IT_01_11",
+                    "name": "Subqueries, correlated subqueries, IN, EXISTS, ANY and ALL"
+                },
+                {
+                    "id": "IT_01_12",
+                    "name": "Transactions, ACID, concurrency anomalies and locking"
+                },
+                {
+                    "id": "IT_01_13",
+                    "name": "Indexes, views, triggers, procedures and relational-algebra basics"
+                }
+            ],
+            "completion_criteria": {
+                "Prelims": [
+                    "Recall all key types and integrity constraints without notes.",
+                    "Identify normal forms through BCNF in standard MCQs.",
+                    "Trace standard joins, aggregates and subqueries.",
+                    "Score at least 85 percent in two mixed topic tests."
+                ],
+                "Mains": [
+                    "Solve dependency and normalization problems accurately.",
+                    "Analyze transaction schedules and concurrency anomalies.",
+                    "Trace complex joins, nested queries and relational-algebra expressions.",
+                    "Score at least 85 percent in advanced mixed tests."
+                ],
+                "Interview": [
+                    "Explain normalization, indexing, ACID and locking using practical examples.",
+                    "Discuss database choices and security in a banking application.",
+                    "Write or verbally construct common SQL queries."
+                ]
+            }
+        },
+        {
+            "rank": 2,
+            "topic_id": "IT_02",
+            "topic": "Computer Networks and Data Communication",
+            "priority": "P0",
+            "mandatory": true,
+            "subtopic_count": 14,
+            "prelims_depth": "deep",
+            "mains_depth": "very_deep",
+            "interview_depth": "practical_application",
+            "subtopics": [
+                {
+                    "id": "IT_02_01",
+                    "name": "OSI model and layer functions"
+                },
+                {
+                    "id": "IT_02_02",
+                    "name": "TCP/IP model and OSI mapping"
+                },
+                {
+                    "id": "IT_02_03",
+                    "name": "Network devices and their layers"
+                },
+                {
+                    "id": "IT_02_04",
+                    "name": "TCP versus UDP and connection concepts"
+                },
+                {
+                    "id": "IT_02_05",
+                    "name": "Application protocols: HTTP, HTTPS, FTP, SMTP, POP3 and IMAP"
+                },
+                {
+                    "id": "IT_02_06",
+                    "name": "DNS, DHCP, ARP, ICMP, SNMP and SSH"
+                },
+                {
+                    "id": "IT_02_07",
+                    "name": "Common port numbers"
+                },
+                {
+                    "id": "IT_02_08",
+                    "name": "IPv4 classes, private ranges and subnet masks"
+                },
+                {
+                    "id": "IT_02_09",
+                    "name": "CIDR and basic subnetting"
+                },
+                {
+                    "id": "IT_02_10",
+                    "name": "IPv6, NAT and routing fundamentals"
+                },
+                {
+                    "id": "IT_02_11",
+                    "name": "LAN, MAN, WAN and VPN"
+                },
+                {
+                    "id": "IT_02_12",
+                    "name": "Topologies and transmission media"
+                },
+                {
+                    "id": "IT_02_13",
+                    "name": "Switching, multiplexing and communication modes"
+                },
+                {
+                    "id": "IT_02_14",
+                    "name": "Error detection, flow control and wireless basics"
+                }
+            ],
+            "completion_criteria": {
+                "Prelims": [
+                    "Map common protocols and devices to the correct layers.",
+                    "Recall at least 15 common port numbers.",
+                    "Solve basic IPv4 and CIDR questions within 60 seconds.",
+                    "Score at least 85 percent in two mixed topic tests."
+                ],
+                "Mains": [
+                    "Solve subnetting, CRC, flow-control and routing questions.",
+                    "Explain protocol operation and packet flow across layers.",
+                    "Analyze network security, performance and troubleshooting scenarios."
+                ],
+                "Interview": [
+                    "Explain how a banking transaction travels through a network.",
+                    "Discuss VPN, DNS, firewalls, routing and network troubleshooting.",
+                    "Compare TCP and UDP using practical banking use cases."
+                ]
+            }
+        },
+        {
+            "rank": 3,
+            "topic_id": "IT_03",
+            "topic": "Operating Systems and Linux Basics",
+            "priority": "P0",
+            "mandatory": true,
+            "subtopic_count": 10,
+            "prelims_depth": "moderate_to_deep",
+            "mains_depth": "deep",
+            "interview_depth": "practical_application",
+            "subtopics": [
+                {
+                    "id": "IT_03_01",
+                    "name": "OS types and functions"
+                },
+                {
+                    "id": "IT_03_02",
+                    "name": "Processes, threads, PCB and process states"
+                },
+                {
+                    "id": "IT_03_03",
+                    "name": "CPU scheduling algorithms and metrics"
+                },
+                {
+                    "id": "IT_03_04",
+                    "name": "Deadlock conditions and handling"
+                },
+                {
+                    "id": "IT_03_05",
+                    "name": "Synchronization, semaphore, mutex and race conditions"
+                },
+                {
+                    "id": "IT_03_06",
+                    "name": "Memory management, paging and segmentation"
+                },
+                {
+                    "id": "IT_03_07",
+                    "name": "Virtual memory and page replacement"
+                },
+                {
+                    "id": "IT_03_08",
+                    "name": "File systems and allocation methods"
+                },
+                {
+                    "id": "IT_03_09",
+                    "name": "Disk scheduling"
+                },
+                {
+                    "id": "IT_03_10",
+                    "name": "Linux commands, permissions and kernel basics"
+                }
+            ],
+            "completion_criteria": {
+                "Prelims": [
+                    "Distinguish processes, threads and process states.",
+                    "Solve basic scheduling and page-replacement questions.",
+                    "Recall deadlock conditions and memory-management distinctions.",
+                    "Recognize common Linux commands and permissions."
+                ],
+                "Mains": [
+                    "Solve scheduling, synchronization, deadlock and memory numericals.",
+                    "Analyze page-replacement and disk-scheduling sequences.",
+                    "Understand Linux process, file and permission management."
+                ],
+                "Interview": [
+                    "Explain process scheduling, deadlocks and virtual memory practically.",
+                    "Demonstrate familiarity with common Linux administration commands.",
+                    "Discuss OS reliability and security in server environments."
+                ]
+            }
+        },
+        {
+            "rank": 4,
+            "topic_id": "IT_04",
+            "topic": "Data Structures and Algorithms",
+            "priority": "P0",
+            "mandatory": true,
+            "subtopic_count": 12,
+            "prelims_depth": "moderate_to_deep",
+            "mains_depth": "very_deep",
+            "interview_depth": "problem_solving",
+            "subtopics": [
+                {
+                    "id": "IT_04_01",
+                    "name": "Arrays and address-calculation basics"
+                },
+                {
+                    "id": "IT_04_02",
+                    "name": "Linked lists"
+                },
+                {
+                    "id": "IT_04_03",
+                    "name": "Stacks and their applications"
+                },
+                {
+                    "id": "IT_04_04",
+                    "name": "Queues, circular queues and priority queues"
+                },
+                {
+                    "id": "IT_04_05",
+                    "name": "Trees and binary-tree properties"
+                },
+                {
+                    "id": "IT_04_06",
+                    "name": "BST and tree traversals"
+                },
+                {
+                    "id": "IT_04_07",
+                    "name": "Heaps and AVL fundamentals"
+                },
+                {
+                    "id": "IT_04_08",
+                    "name": "Graph representation, BFS and DFS"
+                },
+                {
+                    "id": "IT_04_09",
+                    "name": "Hashing and collision resolution"
+                },
+                {
+                    "id": "IT_04_10",
+                    "name": "Searching algorithms"
+                },
+                {
+                    "id": "IT_04_11",
+                    "name": "Sorting, complexity, stability and in-place property"
+                },
+                {
+                    "id": "IT_04_12",
+                    "name": "Big-O and basic algorithmic paradigms"
+                }
+            ],
+            "completion_criteria": {
+                "Prelims": [
+                    "Recall operation complexities of standard structures.",
+                    "Trace stack, queue, tree and graph operations.",
+                    "Recall sorting complexity, stability and in-place properties.",
+                    "Score at least 80 percent in two mixed tests."
+                ],
+                "Mains": [
+                    "Solve traversal, expression, hashing and graph problems.",
+                    "Analyze time and space complexity.",
+                    "Compare algorithmic paradigms and select appropriate structures."
+                ],
+                "Interview": [
+                    "Select suitable data structures for practical scenarios.",
+                    "Explain complexity and trade-offs clearly.",
+                    "Solve basic coding or algorithm-design questions verbally."
+                ]
+            }
+        },
+        {
+            "rank": 5,
+            "topic_id": "IT_05",
+            "topic": "Programming Concepts and OOP",
+            "priority": "P0",
+            "mandatory": true,
+            "subtopic_count": 8,
+            "prelims_depth": "moderate",
+            "mains_depth": "deep",
+            "interview_depth": "practical_and_project_based",
+            "subtopics": [
+                {
+                    "id": "IT_05_01",
+                    "name": "Data types, variables and operators"
+                },
+                {
+                    "id": "IT_05_02",
+                    "name": "Control flow, functions and recursion"
+                },
+                {
+                    "id": "IT_05_03",
+                    "name": "Scope, lifetime and parameter passing"
+                },
+                {
+                    "id": "IT_05_04",
+                    "name": "Pointers, references and memory basics"
+                },
+                {
+                    "id": "IT_05_05",
+                    "name": "Encapsulation, abstraction, inheritance and polymorphism"
+                },
+                {
+                    "id": "IT_05_06",
+                    "name": "Overloading versus overriding"
+                },
+                {
+                    "id": "IT_05_07",
+                    "name": "Constructors, static binding and dynamic binding"
+                },
+                {
+                    "id": "IT_05_08",
+                    "name": "Exceptions, interfaces, abstract classes and short output questions"
+                }
+            ],
+            "completion_criteria": {
+                "Prelims": [
+                    "Explain the four OOP pillars.",
+                    "Differentiate overloading from overriding.",
+                    "Trace short C, C++ or Java-style snippets.",
+                    "Recognize pointer, scope and exception concepts."
+                ],
+                "Mains": [
+                    "Analyze larger output questions and language-specific behavior.",
+                    "Apply OOP design concepts and memory-management principles.",
+                    "Solve recursion and pointer questions accurately."
+                ],
+                "Interview": [
+                    "Explain OOP using examples from personal projects.",
+                    "Discuss language choices, exception handling and maintainability.",
+                    "Write or explain short programs and debugging approaches."
+                ]
+            }
+        },
+        {
+            "rank": 6,
+            "topic_id": "IT_06",
+            "topic": "Cybersecurity and Cryptography",
+            "priority": "P0",
+            "mandatory": true,
+            "subtopic_count": 9,
+            "prelims_depth": "moderate",
+            "mains_depth": "deep",
+            "interview_depth": "banking_security_application",
+            "subtopics": [
+                {
+                    "id": "IT_06_01",
+                    "name": "CIA triad and security goals"
+                },
+                {
+                    "id": "IT_06_02",
+                    "name": "Authentication versus authorization and access control"
+                },
+                {
+                    "id": "IT_06_03",
+                    "name": "Symmetric versus asymmetric cryptography"
+                },
+                {
+                    "id": "IT_06_04",
+                    "name": "Hashing versus encryption"
+                },
+                {
+                    "id": "IT_06_05",
+                    "name": "Digital signatures, certificates and PKI"
+                },
+                {
+                    "id": "IT_06_06",
+                    "name": "SSL, TLS and HTTPS fundamentals"
+                },
+                {
+                    "id": "IT_06_07",
+                    "name": "Malware and social-engineering attacks"
+                },
+                {
+                    "id": "IT_06_08",
+                    "name": "Network and web attacks: DoS, MITM, SQL injection and XSS"
+                },
+                {
+                    "id": "IT_06_09",
+                    "name": "Firewalls, IDS, IPS, proxies, VPN and security hygiene"
+                }
+            ],
+            "completion_criteria": {
+                "Prelims": [
+                    "Differentiate encryption, hashing and digital signatures.",
+                    "Classify common attacks and malware from short scenarios.",
+                    "Understand certificates, authentication and security devices.",
+                    "Score at least 85 percent on direct security questions."
+                ],
+                "Mains": [
+                    "Analyze security architecture and attack-mitigation scenarios.",
+                    "Understand cryptographic algorithm use cases and PKI flow.",
+                    "Apply access-control and network-security concepts."
+                ],
+                "Interview": [
+                    "Discuss phishing, ransomware, fraud and data-protection controls.",
+                    "Explain secure digital banking and incident response.",
+                    "Connect security concepts with practical banking risks."
+                ]
+            }
+        },
+        {
+            "rank": 7,
+            "topic_id": "IT_07",
+            "topic": "Software Engineering",
+            "priority": "P1",
+            "mandatory": true,
+            "subtopic_count": 7,
+            "prelims_depth": "moderate",
+            "mains_depth": "deep",
+            "interview_depth": "project_and_process_application",
+            "subtopics": [
+                {
+                    "id": "IT_07_01",
+                    "name": "SDLC phases"
+                },
+                {
+                    "id": "IT_07_02",
+                    "name": "Waterfall, prototype, spiral, V-model and incremental models"
+                },
+                {
+                    "id": "IT_07_03",
+                    "name": "Agile and Scrum fundamentals"
+                },
+                {
+                    "id": "IT_07_04",
+                    "name": "Requirement engineering and SRS"
+                },
+                {
+                    "id": "IT_07_05",
+                    "name": "Verification, validation and testing types"
+                },
+                {
+                    "id": "IT_07_06",
+                    "name": "Coupling, cohesion and maintenance types"
+                },
+                {
+                    "id": "IT_07_07",
+                    "name": "UML, software metrics and quality basics"
+                }
+            ],
+            "completion_criteria": {
+                "Prelims": [
+                    "Match SDLC models with their defining characteristics.",
+                    "Differentiate verification, validation and testing types.",
+                    "Recall coupling, cohesion and maintenance classifications."
+                ],
+                "Mains": [
+                    "Apply models and testing methods to project scenarios.",
+                    "Understand software metrics, UML and quality models.",
+                    "Analyze requirement and maintenance questions."
+                ],
+                "Interview": [
+                    "Explain the development process used in personal projects.",
+                    "Discuss Agile, testing, documentation and deployment.",
+                    "Describe how requirements and defects are managed."
+                ]
+            }
+        },
+        {
+            "rank": 8,
+            "topic_id": "IT_08",
+            "topic": "Computer Organization and Digital Logic",
+            "priority": "P1",
+            "mandatory": true,
+            "subtopic_count": 8,
+            "prelims_depth": "selective_moderate",
+            "mains_depth": "deep",
+            "interview_depth": "conceptual",
+            "subtopics": [
+                {
+                    "id": "IT_08_01",
+                    "name": "Number systems and base conversions"
+                },
+                {
+                    "id": "IT_08_02",
+                    "name": "Signed numbers and complements"
+                },
+                {
+                    "id": "IT_08_03",
+                    "name": "Boolean algebra, gates and De Morgan's laws"
+                },
+                {
+                    "id": "IT_08_04",
+                    "name": "Combinational circuits"
+                },
+                {
+                    "id": "IT_08_05",
+                    "name": "Flip-flops, registers and counters"
+                },
+                {
+                    "id": "IT_08_06",
+                    "name": "CPU, instruction cycle and addressing modes"
+                },
+                {
+                    "id": "IT_08_07",
+                    "name": "RISC versus CISC and pipelining basics"
+                },
+                {
+                    "id": "IT_08_08",
+                    "name": "Memory hierarchy, cache, RAM and ROM"
+                }
+            ],
+            "completion_criteria": {
+                "Prelims": [
+                    "Perform standard base conversions.",
+                    "Recall logic gates, complements and memory hierarchy.",
+                    "Differentiate CPU, addressing and architecture concepts."
+                ],
+                "Mains": [
+                    "Solve Boolean, circuit, cache and pipeline questions.",
+                    "Analyze memory and processor organization.",
+                    "Understand combinational and sequential circuits."
+                ],
+                "Interview": [
+                    "Explain memory hierarchy and CPU operation.",
+                    "Compare RISC and CISC.",
+                    "Relate hardware concepts to system performance."
+                ]
+            }
+        },
+        {
+            "rank": 9,
+            "topic_id": "IT_09",
+            "topic": "Web Technologies",
+            "priority": "P2",
+            "mandatory": true,
+            "subtopic_count": 5,
+            "prelims_depth": "quick",
+            "mains_depth": "moderate",
+            "interview_depth": "practical_application",
+            "subtopics": [
+                {
+                    "id": "IT_09_01",
+                    "name": "Client-server and multi-tier architecture"
+                },
+                {
+                    "id": "IT_09_02",
+                    "name": "HTML, CSS and JavaScript basics"
+                },
+                {
+                    "id": "IT_09_03",
+                    "name": "HTTP methods and status codes"
+                },
+                {
+                    "id": "IT_09_04",
+                    "name": "Cookies, sessions, XML and JSON"
+                },
+                {
+                    "id": "IT_09_05",
+                    "name": "REST, SOAP, APIs, web server and application server"
+                }
+            ],
+            "completion_criteria": {
+                "Prelims": [
+                    "Recall common HTTP methods and status-code families.",
+                    "Differentiate cookies, sessions, XML and JSON.",
+                    "Recognize client-side, server-side and API concepts."
+                ],
+                "Mains": [
+                    "Analyze web architecture, sessions and API questions.",
+                    "Understand REST, SOAP and multi-tier systems.",
+                    "Apply basic web-security concepts."
+                ],
+                "Interview": [
+                    "Explain the architecture of a web application.",
+                    "Discuss APIs, authentication, sessions and deployment.",
+                    "Connect web concepts with digital banking platforms."
+                ]
+            }
+        },
+        {
+            "rank": 10,
+            "topic_id": "IT_10",
+            "topic": "Cloud, Virtualization, Storage and Disaster Recovery",
+            "priority": "P2",
+            "mandatory": true,
+            "subtopic_count": 6,
+            "prelims_depth": "quick",
+            "mains_depth": "moderate_to_deep",
+            "interview_depth": "banking_infrastructure_application",
+            "subtopics": [
+                {
+                    "id": "IT_10_01",
+                    "name": "IaaS, PaaS and SaaS"
+                },
+                {
+                    "id": "IT_10_02",
+                    "name": "Public, private, hybrid and community cloud"
+                },
+                {
+                    "id": "IT_10_03",
+                    "name": "Virtualization, virtual machines and hypervisors"
+                },
+                {
+                    "id": "IT_10_04",
+                    "name": "Scalability, elasticity and availability"
+                },
+                {
+                    "id": "IT_10_05",
+                    "name": "Storage types, RAID and backup methods"
+                },
+                {
+                    "id": "IT_10_06",
+                    "name": "Disaster recovery, RPO and RTO"
+                }
+            ],
+            "completion_criteria": {
+                "Prelims": [
+                    "Classify service and deployment models.",
+                    "Differentiate scalability, elasticity and availability.",
+                    "Recall basic RAID, backup, RPO and RTO concepts."
+                ],
+                "Mains": [
+                    "Analyze cloud architecture, virtualization and DR scenarios.",
+                    "Compare backup, storage and availability solutions.",
+                    "Understand cloud security and shared responsibility."
+                ],
+                "Interview": [
+                    "Explain a bank's cloud and disaster-recovery considerations.",
+                    "Discuss high availability, RTO, RPO and backup design.",
+                    "Compare on-premises, private-cloud and public-cloud trade-offs."
+                ]
+            }
+        },
+        {
+            "rank": 11,
+            "topic_id": "IT_11",
+            "topic": "Banking and Payment Technology",
+            "priority": "P1",
+            "mandatory": true,
+            "subtopic_count": 5,
+            "prelims_depth": "quick",
+            "mains_depth": "moderate_to_deep",
+            "interview_depth": "very_deep_practical",
+            "subtopics": [
+                {
+                    "id": "IT_11_01",
+                    "name": "Core Banking Solution and digital-banking channels"
+                },
+                {
+                    "id": "IT_11_02",
+                    "name": "NEFT, RTGS, IMPS and UPI concepts"
+                },
+                {
+                    "id": "IT_11_03",
+                    "name": "ATM, POS, cards and EMV"
+                },
+                {
+                    "id": "IT_11_04",
+                    "name": "Payment security, tokenization and two-factor authentication"
+                },
+                {
+                    "id": "IT_11_05",
+                    "name": "NACH, cheque truncation and fintech basics"
+                }
+            ],
+            "fact_verification": {
+                "stable_concepts": "mandatory",
+                "current_limits_and_rules": "Verify only from official RBI or NPCI sources.",
+                "old_coaching_figures": "Do not memorize without current official verification."
+            },
+            "completion_criteria": {
+                "Prelims": [
+                    "Differentiate the major payment systems conceptually.",
+                    "Understand CBS, digital channels, cards and payment security.",
+                    "Avoid unverified current limits and timing claims."
+                ],
+                "Mains": [
+                    "Understand payment-system architecture, settlement and security.",
+                    "Analyze digital-banking risks and operational scenarios.",
+                    "Study current official developments separately."
+                ],
+                "Interview": [
+                    "Explain payment flows and major digital-banking systems.",
+                    "Discuss fraud controls, availability and customer security.",
+                    "Connect banking technology with current official developments."
+                ]
+            }
+        },
+        {
+            "rank": 12,
+            "topic_id": "IT_12",
+            "topic": "AI, ML, Data Warehousing and Data Mining",
+            "priority": "P2",
+            "mandatory": true,
+            "subtopic_count": 4,
+            "prelims_depth": "quick",
+            "mains_depth": "moderate",
+            "interview_depth": "banking_use_cases",
+            "subtopics": [
+                {
+                    "id": "IT_12_01",
+                    "name": "AI and ML terminology"
+                },
+                {
+                    "id": "IT_12_02",
+                    "name": "Supervised, unsupervised and reinforcement learning"
+                },
+                {
+                    "id": "IT_12_03",
+                    "name": "OLTP versus OLAP, ETL, star and snowflake schemas"
+                },
+                {
+                    "id": "IT_12_04",
+                    "name": "Classification, clustering and association concepts"
+                }
+            ],
+            "completion_criteria": {
+                "Prelims": [
+                    "Classify common ML tasks.",
+                    "Differentiate OLTP, OLAP and ETL.",
+                    "Recognize star, snowflake, classification, clustering and association."
+                ],
+                "Mains": [
+                    "Understand model evaluation, preprocessing and warehouse architecture.",
+                    "Analyze basic data-mining and analytics scenarios.",
+                    "Connect data concepts with database knowledge."
+                ],
+                "Interview": [
+                    "Discuss AI use cases in fraud detection, credit risk and customer service.",
+                    "Explain limitations such as bias, privacy and explainability.",
+                    "Differentiate analytics, ML and traditional rule-based systems."
+                ]
+            }
+        },
+        {
+            "rank": 13,
+            "topic_id": "IT_13",
+            "topic": "Computer Fundamentals and IT Systems",
+            "priority": "P2",
+            "mandatory": true,
+            "subtopic_count": 2,
+            "prelims_depth": "quick",
+            "mains_depth": "moderate",
+            "interview_depth": "conceptual_and_organizational",
+            "subtopics": [
+                {
+                    "id": "IT_13_01",
+                    "name": "Hardware, software, storage units, generations and common abbreviations"
+                },
+                {
+                    "id": "IT_13_02",
+                    "name": "MIS, DSS, ERP, CRM, e-commerce and system types"
+                }
+            ],
+            "completion_criteria": {
+                "Prelims": [
+                    "Recall fundamental hardware, software and storage concepts.",
+                    "Differentiate MIS, DSS, ERP, CRM and e-commerce models."
+                ],
+                "Mains": [
+                    "Understand enterprise-system roles and information flow.",
+                    "Analyze system-type and organizational-use questions."
+                ],
+                "Interview": [
+                    "Explain how enterprise systems support banking operations.",
+                    "Discuss ERP, CRM and MIS with practical examples."
+                ]
+            }
+        }
+    ],
+    "optional_extensions": [
+        {
+            "topic_id": "OPT_01",
+            "topic": "Compiler Design and Language Processing",
+            "priority": "P3",
+            "prelims_policy": "Recognition pass or mock-repair only.",
+            "mains_policy": "Cover compiler phases, tokens, parsing basics and intermediate code if evidence supports it.",
+            "interview_policy": "Basic compiler versus interpreter understanding is sufficient unless tied to academic projects."
+        },
+        {
+            "topic_id": "OPT_02",
+            "topic": "Microprocessors and Electronics Basics",
+            "priority": "P3",
+            "prelims_policy": "Skip unless a reliable mock repeatedly exposes it.",
+            "mains_policy": "Cover processor versus microcontroller, bus width and basic architecture if required.",
+            "interview_policy": "Basic conceptual understanding only."
+        },
+        {
+            "topic_id": "OPT_03",
+            "topic": "Theory of Computation",
+            "priority": "P3",
+            "prelims_policy": "Not part of the mandatory first pass.",
+            "mains_policy": "Add finite automata and grammar fundamentals only if supported by paper evidence.",
+            "interview_policy": "Academic fundamentals only when relevant."
+        },
+        {
+            "topic_id": "OPT_04",
+            "topic": "Advanced Digital Logic and Circuit Design",
+            "priority": "P3",
+            "prelims_policy": "Do not study beyond recognition-level fundamentals.",
+            "mains_policy": "Deepen K-maps and circuit design only if required.",
+            "interview_policy": "Conceptual understanding is normally sufficient."
+        },
+        {
+            "topic_id": "OPT_05",
+            "topic": "Advanced Blockchain and AI Mathematics",
+            "priority": "P3",
+            "prelims_policy": "Awareness only.",
+            "mains_policy": "Study only after the complete mandatory syllabus.",
+            "interview_policy": "Focus on banking use cases, risks and limitations rather than mathematics."
+        },
+        {
+            "topic_id": "OPT_06",
+            "topic": "MS Office Shortcuts and Advanced Office Features",
+            "priority": "P3",
+            "prelims_policy": "Low priority unless mock evidence indicates inclusion.",
+            "mains_policy": "Not a core Specialist Officer area.",
+            "interview_policy": "Basic productivity-tool familiarity is sufficient."
+        }
+    ],
+    "prelims_execution_order": [
+        "IT_01",
+        "IT_02",
+        "IT_03",
+        "IT_04",
+        "IT_05",
+        "IT_06",
+        "IT_07",
+        "IT_08",
+        "IT_11",
+        "IT_09",
+        "IT_10",
+        "IT_12",
+        "IT_13"
+    ],
+    "mains_expansion_order": [
+        "IT_01",
+        "IT_02",
+        "IT_03",
+        "IT_04",
+        "IT_05",
+        "IT_06",
+        "IT_08",
+        "IT_07",
+        "IT_10",
+        "IT_11",
+        "IT_09",
+        "IT_12",
+        "IT_13"
+    ],
+    "interview_focus_order": [
+        "IT_11",
+        "IT_06",
+        "IT_02",
+        "IT_01",
+        "IT_10",
+        "IT_03",
+        "IT_09",
+        "IT_05",
+        "IT_07",
+        "IT_12",
+        "IT_04",
+        "IT_13",
+        "IT_08"
+    ],
+    "learning_workflow": {
+        "sequence": [
+            "Diagnostic MCQ test",
+            "Concise Markdown notes",
+            "Closed-book active recall",
+            "Topic-wise MCQs",
+            "Wrong and guessed-correct review",
+            "Timed mixed retest",
+            "Spaced revision",
+            "Sectional or stage-specific test"
+        ],
+        "notes_policy": {
+            "major_topic_max_pages_equivalent": 20,
+            "minor_topic_max_pages_equivalent": 8,
+            "required_sections": [
+                "Exam scope",
+                "Core concepts",
+                "Must-memorize tables",
+                "Decision rules",
+                "Worked examples",
+                "Common traps",
+                "Thirty-second recall",
+                "Active-recall prompts",
+                "Personal error additions"
+            ]
+        },
+        "mcq_policy": {
+            "one_unambiguous_correct_answer": true,
+            "explain_correct_option": true,
+            "explain_each_distractor": true,
+            "tag_topic_and_subtopic": true,
+            "tag_difficulty": true,
+            "flag_convention_dependent_questions": true,
+            "review_guessed_correct_answers": true,
+            "blind_guessing": false
+        }
+    },
+    "mastery_tracking": {
+        "allowed_statuses": [
+            "not_started",
+            "diagnosed",
+            "notes_completed",
+            "first_pass_completed",
+            "practice_in_progress",
+            "prelims_ready",
+            "mains_ready",
+            "interview_ready",
+            "revision_due"
+        ],
+        "accuracy_thresholds": {
+            "diagnostic_baseline": 70,
+            "first_pass_target": 80,
+            "prelims_ready": 85,
+            "mains_ready": 85,
+            "direct_factual_preferred": 90
+        },
+        "error_types": [
+            "concept_gap",
+            "memory_gap",
+            "calculation_error",
+            "question_misread",
+            "option_confusion",
+            "time_pressure",
+            "blind_guess",
+            "convention_ambiguity",
+            "outdated_fact"
+        ],
+        "progress_template": {
+            "topic_id": "",
+            "subtopic_id": "",
+            "stage": "Prelims",
+            "status": "not_started",
+            "notes_revision_count": 0,
+            "questions_attempted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "guessed_correct": 0,
+            "accuracy_percent": 0,
+            "average_time_seconds": 0,
+            "last_revised_on": null,
+            "next_revision_on": null,
+            "error_types": [],
+            "personal_notes": ""
+        }
+    },
+    "revision_policy": {
+        "after_first_study": [
+            "Same-day closed-book recall",
+            "Next-day short revision",
+            "Three-day revision",
+            "Seven-day mixed retest",
+            "Fourteen-day recall",
+            "Pre-exam rapid revision"
+        ],
+        "continuous_core_topics": [
+            "IT_01",
+            "IT_02",
+            "IT_03",
+            "IT_04",
+            "IT_06"
+        ],
+        "promotion_rule": "A topic becomes stage-ready only after reaching its accuracy threshold in at least two separate timed tests.",
+        "demotion_rule": "If a later mixed test falls below 80 percent or reveals repeated conceptual errors, set status to revision_due."
+    },
+    "current_prelims_rules": {
+        "target_accuracy_percent": {
+            "minimum": 85,
+            "preferred_for_direct_questions": 90
+        },
+        "attempt_strategy": "Use mock-calibrated attempts and avoid blind guessing.",
+        "negative_marking": {
+            "one_mark_question": 0.25,
+            "two_mark_it_question": 0.5,
+            "verification_status": "inferred_not_officially_confirmed",
+            "implementation_rule": "Keep configurable in the test engine until official wording is verified."
+        },
+        "volatile_banking_facts": "Use only current official RBI or NPCI material."
+    },
+    "lock_statement": {
+        "mandatory_inventory": "13 topics and 103 normalized subtopics",
+        "applies_until": "Completion of IBPS SO IT Officer Prelims, Mains and Interview preparation",
+        "change_control": "Changes require official evidence, reliable paper evidence, or repeated diagnostic evidence. Every change must preserve version history.",
+        "next_version": "Increment to 1.1.0 only after an approved syllabus change."
+    },
+    "summary": {
+        "mandatory_topic_count": 13,
+        "mandatory_subtopic_count": 103,
+        "optional_extension_count": 6,
+        "highest_priority_topics": [
+            "DBMS, SQL and Relational Algebra",
+            "Computer Networks and Data Communication",
+            "Operating Systems and Linux Basics",
+            "Data Structures and Algorithms",
+            "Programming Concepts and OOP",
+            "Cybersecurity and Cryptography"
+        ],
+        "prelims_objective": "Complete all mandatory topics at assigned Prelims depth and achieve at least 85 percent accuracy in separate timed tests.",
+        "mains_objective": "Expand the same locked syllabus to deeper conceptual, numerical and application-oriented coverage.",
+        "interview_objective": "Explain concepts clearly and connect them with banking systems, security, projects and practical operational scenarios.",
+        "single_source_of_truth": true
+    }
+}

@@ -1,0 +1,519 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://ibpspiyush.github.io/ibps-so-it-preparation/config/question_schema.json",
+    "title": "IBPS SO IT Question Bank Schema",
+    "description": "Schema for validating diagnostic, practice, mastery, mixed and sectional question-bank files.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "bank_id",
+        "schema_version",
+        "bank_version",
+        "exam",
+        "stage",
+        "title",
+        "test_type",
+        "settings",
+        "questions"
+    ],
+    "properties": {
+        "bank_id": {
+            "type": "string",
+            "pattern": "^[A-Z0-9_]+$",
+            "minLength": 3
+        },
+        "schema_version": {
+            "type": "string",
+            "const": "1.0.0"
+        },
+        "bank_version": {
+            "type": "string",
+            "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "status": {
+            "type": "string",
+            "enum": [
+                "draft",
+                "validated",
+                "locked",
+                "archived"
+            ],
+            "default": "draft"
+        },
+        "exam": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "organization",
+                "post"
+            ],
+            "properties": {
+                "organization": {
+                    "type": "string",
+                    "const": "IBPS"
+                },
+                "post": {
+                    "type": "string",
+                    "const": "IT Officer Scale-I"
+                }
+            }
+        },
+        "stage": {
+            "type": "string",
+            "enum": [
+                "Prelims",
+                "Mains",
+                "Interview"
+            ]
+        },
+        "title": {
+            "type": "string",
+            "minLength": 3
+        },
+        "description": {
+            "type": "string"
+        },
+        "language": {
+            "type": "string",
+            "enum": [
+                "English",
+                "Hindi",
+                "Hinglish"
+            ],
+            "default": "English"
+        },
+        "test_type": {
+            "type": "string",
+            "enum": [
+                "diagnostic",
+                "practice",
+                "mastery",
+                "mixed_mastery",
+                "topic_mixed",
+                "combined_topic_mixed",
+                "numerical",
+                "sectional",
+                "weekly_mixed",
+                "mock",
+                "retest"
+            ]
+        },
+        "topic_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+                "type": "string",
+                "pattern": "^IT_(0[1-9]|1[0-3])$"
+            }
+        },
+        "subtopic_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+                "type": "string",
+                "pattern": "^IT_(0[1-9]|1[0-3])_\\d{2}$"
+            }
+        },
+        "created_on": {
+            "type": "string",
+            "format": "date"
+        },
+        "updated_on": {
+            "type": [
+                "string",
+                "null"
+            ],
+            "format": "date"
+        },
+        "source_policy": {
+            "type": "string",
+            "enum": [
+                "original_exam_focused",
+                "official_source_based",
+                "previous_paper_adapted",
+                "mock_repair",
+                "mixed"
+            ],
+            "default": "original_exam_focused"
+        },
+        "settings": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "total_questions",
+                "default_marks",
+                "negative_marking",
+                "shuffle_questions",
+                "shuffle_options",
+                "allow_clear_response",
+                "allow_mark_for_review",
+                "show_explanations"
+            ],
+            "properties": {
+                "total_questions": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "time_limit_minutes": {
+                    "type": [
+                        "integer",
+                        "null"
+                    ],
+                    "minimum": 1
+                },
+                "default_marks": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "default": 1
+                },
+                "negative_marking": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "enabled",
+                        "mode",
+                        "value"
+                    ],
+                    "properties": {
+                        "enabled": {
+                            "type": "boolean"
+                        },
+                        "mode": {
+                            "type": "string",
+                            "enum": [
+                                "fixed",
+                                "fraction_of_marks",
+                                "none"
+                            ]
+                        },
+                        "value": {
+                            "type": "number",
+                            "minimum": 0
+                        },
+                        "verification_status": {
+                            "type": "string",
+                            "enum": [
+                                "officially_confirmed",
+                                "configurable_unverified",
+                                "not_applicable"
+                            ],
+                            "default": "configurable_unverified"
+                        }
+                    },
+                    "allOf": [
+                        {
+                            "if": {
+                                "properties": {
+                                    "enabled": {
+                                        "const": false
+                                    }
+                                },
+                                "required": [
+                                    "enabled"
+                                ]
+                            },
+                            "then": {
+                                "properties": {
+                                    "mode": {
+                                        "const": "none"
+                                    },
+                                    "value": {
+                                        "const": 0
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "shuffle_questions": {
+                    "type": "boolean"
+                },
+                "shuffle_options": {
+                    "type": "boolean"
+                },
+                "allow_clear_response": {
+                    "type": "boolean"
+                },
+                "allow_mark_for_review": {
+                    "type": "boolean"
+                },
+                "allow_previous_navigation": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "autosave": {
+                    "type": "boolean",
+                    "default": true
+                },
+                "show_explanations": {
+                    "type": "string",
+                    "enum": [
+                        "after_each_question",
+                        "after_submission",
+                        "never"
+                    ]
+                }
+            }
+        },
+        "questions": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+                "$ref": "#/$defs/question"
+            }
+        }
+    },
+    "$defs": {
+        "option": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "id",
+                "text"
+            ],
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "enum": [
+                        "A",
+                        "B",
+                        "C",
+                        "D"
+                    ]
+                },
+                "text": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "explanation": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            }
+        },
+        "source": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "type"
+            ],
+            "properties": {
+                "type": {
+                    "type": "string",
+                    "enum": [
+                        "original",
+                        "official",
+                        "textbook",
+                        "previous_paper_adapted",
+                        "mock_adapted"
+                    ]
+                },
+                "title": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "url": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "format": "uri"
+                },
+                "accessed_on": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "format": "date"
+                },
+                "note": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            }
+        },
+        "question": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "question_id",
+                "topic_id",
+                "subtopic_id",
+                "difficulty",
+                "question_type",
+                "question_text",
+                "options",
+                "correct_option",
+                "explanation",
+                "concept_rule",
+                "common_trap",
+                "estimated_time_seconds",
+                "marks",
+                "negative_marks"
+            ],
+            "properties": {
+                "question_id": {
+                    "type": "string",
+                    "pattern": "^[A-Z0-9_]+$",
+                    "minLength": 3
+                },
+                "topic_id": {
+                    "type": "string",
+                    "pattern": "^IT_(0[1-9]|1[0-3])$"
+                },
+                "subtopic_id": {
+                    "type": "string",
+                    "pattern": "^IT_(0[1-9]|1[0-3])_\\d{2}$"
+                },
+                "topic_name": {
+                    "type": "string"
+                },
+                "subtopic_name": {
+                    "type": "string"
+                },
+                "difficulty": {
+                    "type": "string",
+                    "enum": [
+                        "easy",
+                        "moderate",
+                        "hard"
+                    ]
+                },
+                "question_type": {
+                    "type": "string",
+                    "enum": [
+                        "single_correct",
+                        "statement_based",
+                        "assertion_reason",
+                        "match_based",
+                        "output_based",
+                        "numerical",
+                        "scenario_based"
+                    ]
+                },
+                "question_text": {
+                    "type": "string",
+                    "minLength": 5
+                },
+                "code_language": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "code_snippet": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "options": {
+                    "type": "array",
+                    "minItems": 4,
+                    "maxItems": 4,
+                    "items": {
+                        "$ref": "#/$defs/option"
+                    }
+                },
+                "correct_option": {
+                    "type": "string",
+                    "enum": [
+                        "A",
+                        "B",
+                        "C",
+                        "D"
+                    ]
+                },
+                "explanation": {
+                    "type": "string",
+                    "minLength": 5
+                },
+                "concept_rule": {
+                    "type": "string",
+                    "minLength": 3
+                },
+                "common_trap": {
+                    "type": "string",
+                    "minLength": 3
+                },
+                "estimated_time_seconds": {
+                    "type": "integer",
+                    "minimum": 10,
+                    "maximum": 600
+                },
+                "marks": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                },
+                "negative_marks": {
+                    "type": "number",
+                    "minimum": 0
+                },
+                "tags": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                },
+                "stage_relevance": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "string",
+                        "enum": [
+                            "Prelims",
+                            "Mains",
+                            "Interview"
+                        ]
+                    }
+                },
+                "convention_dependent": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "convention_note": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "volatile_fact": {
+                    "type": "boolean",
+                    "default": false
+                },
+                "verified_on": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "format": "date"
+                },
+                "source": {
+                    "$ref": "#/$defs/source"
+                },
+                "validation_status": {
+                    "type": "string",
+                    "enum": [
+                        "unreviewed",
+                        "reviewed",
+                        "validated",
+                        "rejected"
+                    ],
+                    "default": "unreviewed"
+                },
+                "validator_notes": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            }
+        }
+    }
+}
