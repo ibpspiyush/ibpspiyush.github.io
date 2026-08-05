@@ -1,0 +1,13 @@
+[
+  {
+    "id": 1,
+    "question": "Choose the correct synonym for 'BENEVOLENT':",
+    "options": [
+      "Kind",
+      "Cruel",
+      "Selfish",
+      "Greedy"
+    ],
+    "answer": 0
+  }
+]

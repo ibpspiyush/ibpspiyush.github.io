@@ -1,0 +1,13 @@
+[
+  {
+    "id": 1,
+    "question": "What does ACID stand for in DBMS?",
+    "options": [
+      "Atomicity, Consistency, Isolation, Durability",
+      "Accuracy, Consistency, Integrity, Data",
+      "Access, Control, Information, Database",
+      "Algorithm, Code, Interface, Data"
+    ],
+    "answer": 0
+  }
+]
