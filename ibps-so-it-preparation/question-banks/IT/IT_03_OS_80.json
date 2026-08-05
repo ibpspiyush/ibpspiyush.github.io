@@ -1,0 +1,1915 @@
+{
+    "question_bank_id": "IT_03_OS_80",
+    "version": "1.0.0",
+    "status": "locked",
+    "plan_id": "IBPS_SO_IT_WEEK_1_2026",
+    "stage": "Prelims",
+    "day_number": 4,
+    "date": "2026-08-09",
+    "topic_id": "IT_03",
+    "topic": "Operating Systems and Linux",
+    "focus": "OS fundamentals, processes, scheduling, synchronization, deadlocks, memory management, file systems, disk scheduling, Linux commands and permissions",
+    "subtopic_ids": [
+        "IT_03_01",
+        "IT_03_02",
+        "IT_03_03",
+        "IT_03_04",
+        "IT_03_05",
+        "IT_03_06",
+        "IT_03_07",
+        "IT_03_08",
+        "IT_03_09",
+        "IT_03_10"
+    ],
+    "source_notes_file": "../notes/IT_03_Operating_Systems_Linux.md",
+    "file_path": "../question-banks/IT/IT_03_OS_80.json",
+    "total_questions": 80,
+    "test_configuration": {
+        "test_id": "W1_D4_OS_CORE",
+        "type": "topic_mixed",
+        "questions_to_attempt": 60,
+        "time_minutes": 50,
+        "timing": "after_os_revision",
+        "selection_rule": "Select 60 questions while preserving the configured subtopic, difficulty and numerical-question distribution.",
+        "average_target_seconds_per_question": 50,
+        "direct_fact_target_seconds": 45,
+        "short_concept_target_seconds": 60,
+        "accuracy_gate_percent": 85,
+        "direct_fact_accuracy_target_percent": 90,
+        "minimum_correct_if_all_60_attempted": 51,
+        "blind_guessing_allowed": false,
+        "review_wrong_answers": true,
+        "review_guessed_correct_answers": true
+    },
+    "coverage": {
+        "IT_03_01": {
+            "name": "OS types and functions",
+            "question_ids": [
+                "IT03_OS_001",
+                "IT03_OS_002",
+                "IT03_OS_003",
+                "IT03_OS_004",
+                "IT03_OS_005",
+                "IT03_OS_006",
+                "IT03_OS_007",
+                "IT03_OS_008"
+            ]
+        },
+        "IT_03_02": {
+            "name": "Processes, threads, PCB and process states",
+            "question_ids": [
+                "IT03_OS_009",
+                "IT03_OS_010",
+                "IT03_OS_011",
+                "IT03_OS_012",
+                "IT03_OS_013",
+                "IT03_OS_014",
+                "IT03_OS_015",
+                "IT03_OS_016"
+            ]
+        },
+        "IT_03_03": {
+            "name": "CPU scheduling",
+            "question_ids": [
+                "IT03_OS_017",
+                "IT03_OS_018",
+                "IT03_OS_019",
+                "IT03_OS_020",
+                "IT03_OS_021",
+                "IT03_OS_022",
+                "IT03_OS_023",
+                "IT03_OS_024"
+            ]
+        },
+        "IT_03_04": {
+            "name": "Deadlocks",
+            "question_ids": [
+                "IT03_OS_025",
+                "IT03_OS_026",
+                "IT03_OS_027",
+                "IT03_OS_028",
+                "IT03_OS_029",
+                "IT03_OS_030",
+                "IT03_OS_031",
+                "IT03_OS_032"
+            ]
+        },
+        "IT_03_05": {
+            "name": "Synchronization",
+            "question_ids": [
+                "IT03_OS_033",
+                "IT03_OS_034",
+                "IT03_OS_035",
+                "IT03_OS_036",
+                "IT03_OS_037",
+                "IT03_OS_038",
+                "IT03_OS_039",
+                "IT03_OS_040"
+            ]
+        },
+        "IT_03_06": {
+            "name": "Paging and segmentation",
+            "question_ids": [
+                "IT03_OS_041",
+                "IT03_OS_042",
+                "IT03_OS_043",
+                "IT03_OS_044",
+                "IT03_OS_045",
+                "IT03_OS_046",
+                "IT03_OS_047",
+                "IT03_OS_048"
+            ]
+        },
+        "IT_03_07": {
+            "name": "Virtual memory and page replacement",
+            "question_ids": [
+                "IT03_OS_049",
+                "IT03_OS_050",
+                "IT03_OS_051",
+                "IT03_OS_052",
+                "IT03_OS_053",
+                "IT03_OS_054",
+                "IT03_OS_055",
+                "IT03_OS_056"
+            ]
+        },
+        "IT_03_08": {
+            "name": "File systems",
+            "question_ids": [
+                "IT03_OS_057",
+                "IT03_OS_058",
+                "IT03_OS_059",
+                "IT03_OS_060",
+                "IT03_OS_061",
+                "IT03_OS_062",
+                "IT03_OS_063",
+                "IT03_OS_064"
+            ]
+        },
+        "IT_03_09": {
+            "name": "Disk scheduling",
+            "question_ids": [
+                "IT03_OS_065",
+                "IT03_OS_066",
+                "IT03_OS_067",
+                "IT03_OS_068",
+                "IT03_OS_069",
+                "IT03_OS_070",
+                "IT03_OS_071",
+                "IT03_OS_072"
+            ]
+        },
+        "IT_03_10": {
+            "name": "Linux commands and permissions",
+            "question_ids": [
+                "IT03_OS_073",
+                "IT03_OS_074",
+                "IT03_OS_075",
+                "IT03_OS_076",
+                "IT03_OS_077",
+                "IT03_OS_078",
+                "IT03_OS_079",
+                "IT03_OS_080"
+            ]
+        }
+    },
+    "difficulty_distribution": {
+        "easy": 28,
+        "moderate": 40,
+        "hard": 12
+    },
+    "question_type_distribution": {
+        "single_correct_mcq": 80
+    },
+    "questions": [
+        {
+            "question_id": "IT03_OS_001",
+            "subtopic_id": "IT_03_01",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "Which component forms the core of an operating system and directly manages CPU, memory and devices?",
+            "options": {
+                "A": "Compiler",
+                "B": "Kernel",
+                "C": "Shell",
+                "D": "Text editor"
+            },
+            "correct_option": "B",
+            "correct_answer": "Kernel",
+            "explanation": "The kernel is the privileged core of an operating system. It manages processors, memory, devices and other system resources.",
+            "concept_tags": [
+                "kernel",
+                "OS fundamentals"
+            ],
+            "estimated_time_seconds": 20
+        },
+        {
+            "question_id": "IT03_OS_002",
+            "subtopic_id": "IT_03_01",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "What is the primary function of a shell?",
+            "options": {
+                "A": "Manage physical memory directly",
+                "B": "Interpret user commands",
+                "C": "Control disk rotation",
+                "D": "Replace the kernel"
+            },
+            "correct_option": "B",
+            "correct_answer": "Interpret user commands",
+            "explanation": "A shell accepts and interprets user commands, then requests appropriate operating-system services.",
+            "concept_tags": [
+                "shell",
+                "command interpreter"
+            ],
+            "estimated_time_seconds": 20
+        },
+        {
+            "question_id": "IT03_OS_003",
+            "subtopic_id": "IT_03_01",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "Which operating-system type processes groups of similar jobs with little or no user interaction during execution?",
+            "options": {
+                "A": "Batch OS",
+                "B": "Time-sharing OS",
+                "C": "Mobile OS",
+                "D": "Distributed OS"
+            },
+            "correct_option": "A",
+            "correct_answer": "Batch OS",
+            "explanation": "A batch operating system organizes similar jobs into batches and executes them without continuous user interaction.",
+            "concept_tags": [
+                "batch OS",
+                "OS types"
+            ],
+            "estimated_time_seconds": 25
+        },
+        {
+            "question_id": "IT03_OS_004",
+            "subtopic_id": "IT_03_01",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Which statement best differentiates multiprogramming from time sharing?",
+            "options": {
+                "A": "Multiprogramming improves CPU utilization, while time sharing emphasizes interactive responsiveness",
+                "B": "Multiprogramming uses one program only, while time sharing uses no CPU",
+                "C": "Multiprogramming requires multiple processors, while time sharing requires one processor",
+                "D": "They are unrelated to process scheduling"
+            },
+            "correct_option": "A",
+            "correct_answer": "Multiprogramming improves CPU utilization, while time sharing emphasizes interactive responsiveness",
+            "explanation": "Multiprogramming keeps several jobs in memory to keep the CPU occupied. Time sharing gives users or tasks short CPU slices to support interaction.",
+            "concept_tags": [
+                "multiprogramming",
+                "time sharing"
+            ],
+            "estimated_time_seconds": 35
+        },
+        {
+            "question_id": "IT03_OS_005",
+            "subtopic_id": "IT_03_01",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "In which operating-system type is missing a deadline considered unacceptable?",
+            "options": {
+                "A": "Batch operating system",
+                "B": "Hard real-time operating system",
+                "C": "Soft real-time operating system",
+                "D": "Network operating system"
+            },
+            "correct_option": "B",
+            "correct_answer": "Hard real-time operating system",
+            "explanation": "In a hard real-time system, correctness depends on both the computed result and meeting the specified deadline.",
+            "concept_tags": [
+                "hard real-time",
+                "deadlines"
+            ],
+            "estimated_time_seconds": 25
+        },
+        {
+            "question_id": "IT03_OS_006",
+            "subtopic_id": "IT_03_01",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Which operation normally requires kernel mode?",
+            "options": {
+                "A": "Adding two local variables",
+                "B": "Executing a privileged device-control instruction",
+                "C": "Formatting a string in an application",
+                "D": "Comparing two user-space values"
+            },
+            "correct_option": "B",
+            "correct_answer": "Executing a privileged device-control instruction",
+            "explanation": "Direct device control and other privileged instructions are restricted to kernel mode to protect the system.",
+            "concept_tags": [
+                "kernel mode",
+                "privileged instructions"
+            ],
+            "estimated_time_seconds": 35
+        },
+        {
+            "question_id": "IT03_OS_007",
+            "subtopic_id": "IT_03_01",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "What provides the formal interface through which an application requests an operating-system service?",
+            "options": {
+                "A": "System call",
+                "B": "Page frame",
+                "C": "Semaphore count",
+                "D": "Disk cylinder"
+            },
+            "correct_option": "A",
+            "correct_answer": "System call",
+            "explanation": "Applications use system calls to request services such as file access, process creation and memory management from the operating system.",
+            "concept_tags": [
+                "system calls",
+                "OS services"
+            ],
+            "estimated_time_seconds": 25
+        },
+        {
+            "question_id": "IT03_OS_008",
+            "subtopic_id": "IT_03_01",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Which statement correctly describes multiprocessing?",
+            "options": {
+                "A": "It uses multiple processors or cores to execute work",
+                "B": "It permits only one process in memory",
+                "C": "It is identical to batch processing",
+                "D": "It prevents all context switching"
+            },
+            "correct_option": "A",
+            "correct_answer": "It uses multiple processors or cores to execute work",
+            "explanation": "Multiprocessing systems use two or more processors or cores, potentially allowing actual parallel execution.",
+            "concept_tags": [
+                "multiprocessing",
+                "parallelism"
+            ],
+            "estimated_time_seconds": 30
+        },
+        {
+            "question_id": "IT03_OS_009",
+            "subtopic_id": "IT_03_02",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "Which statement correctly differentiates a program from a process?",
+            "options": {
+                "A": "A program is active, while a process is passive",
+                "B": "A program is a passive instruction set, while a process is an executing instance",
+                "C": "A process is stored only on disk",
+                "D": "A program always has a PCB"
+            },
+            "correct_option": "B",
+            "correct_answer": "A program is a passive instruction set, while a process is an executing instance",
+            "explanation": "A program is stored code, whereas a process is that program during execution with an execution state and allocated resources.",
+            "concept_tags": [
+                "program",
+                "process"
+            ],
+            "estimated_time_seconds": 25
+        },
+        {
+            "question_id": "IT03_OS_010",
+            "subtopic_id": "IT_03_02",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "Which structure stores a process's program counter, registers, state and scheduling information?",
+            "options": {
+                "A": "Inode",
+                "B": "PCB",
+                "C": "TLB",
+                "D": "Semaphore"
+            },
+            "correct_option": "B",
+            "correct_answer": "PCB",
+            "explanation": "The Process Control Block stores the operating-system information needed to manage and resume a process.",
+            "concept_tags": [
+                "PCB",
+                "process management"
+            ],
+            "estimated_time_seconds": 20
+        },
+        {
+            "question_id": "IT03_OS_011",
+            "subtopic_id": "IT_03_02",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "A process in the ready state is waiting for:",
+            "options": {
+                "A": "CPU allocation",
+                "B": "An I/O event only",
+                "C": "Permanent termination",
+                "D": "Disk formatting"
+            },
+            "correct_option": "A",
+            "correct_answer": "CPU allocation",
+            "explanation": "A ready process has the resources needed to execute except for the CPU.",
+            "concept_tags": [
+                "ready state",
+                "process states"
+            ],
+            "estimated_time_seconds": 20
+        },
+        {
+            "question_id": "IT03_OS_012",
+            "subtopic_id": "IT_03_02",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Which transition normally occurs when a running process requests an I/O operation?",
+            "options": {
+                "A": "Running to ready",
+                "B": "Running to waiting",
+                "C": "Ready to terminated",
+                "D": "Waiting to new"
+            },
+            "correct_option": "B",
+            "correct_answer": "Running to waiting",
+            "explanation": "A process that requests I/O cannot continue until the event completes, so it enters the waiting or blocked state.",
+            "concept_tags": [
+                "process transitions",
+                "waiting state"
+            ],
+            "estimated_time_seconds": 30
+        },
+        {
+            "question_id": "IT03_OS_013",
+            "subtopic_id": "IT_03_02",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Which resource is normally private to each thread of the same process?",
+            "options": {
+                "A": "Code segment",
+                "B": "Heap",
+                "C": "Open-file table",
+                "D": "Stack"
+            },
+            "correct_option": "D",
+            "correct_answer": "Stack",
+            "explanation": "Threads share code, data, heap and process resources, but each thread normally has its own stack, registers and program counter.",
+            "concept_tags": [
+                "threads",
+                "thread resources"
+            ],
+            "estimated_time_seconds": 30
+        },
+        {
+            "question_id": "IT03_OS_014",
+            "subtopic_id": "IT_03_02",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Why is a context switch considered operating-system overhead?",
+            "options": {
+                "A": "It permanently deletes the outgoing process",
+                "B": "It saves and restores execution state without directly advancing application work",
+                "C": "It always performs disk formatting",
+                "D": "It eliminates scheduling"
+            },
+            "correct_option": "B",
+            "correct_answer": "It saves and restores execution state without directly advancing application work",
+            "explanation": "During a context switch, the OS saves one execution context and restores another. This management work consumes CPU time.",
+            "concept_tags": [
+                "context switch",
+                "overhead"
+            ],
+            "estimated_time_seconds": 35
+        },
+        {
+            "question_id": "IT03_OS_015",
+            "subtopic_id": "IT_03_02",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "A process whose parent terminates while the process is still running is called:",
+            "options": {
+                "A": "Zombie",
+                "B": "Orphan",
+                "C": "Dispatcher",
+                "D": "Daemon only"
+            },
+            "correct_option": "B",
+            "correct_answer": "Orphan",
+            "explanation": "An orphan process continues running after its parent has terminated. A zombie has already terminated but has not been reaped.",
+            "concept_tags": [
+                "orphan process",
+                "process lifecycle"
+            ],
+            "estimated_time_seconds": 25
+        },
+        {
+            "question_id": "IT03_OS_016",
+            "subtopic_id": "IT_03_02",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "What is a zombie process?",
+            "options": {
+                "A": "A running child with no parent",
+                "B": "A terminated process whose exit status has not been collected",
+                "C": "A process currently waiting for I/O",
+                "D": "A process running in kernel mode"
+            },
+            "correct_option": "B",
+            "correct_answer": "A terminated process whose exit status has not been collected",
+            "explanation": "A zombie has finished execution but retains a process-table entry until its parent collects the termination status.",
+            "concept_tags": [
+                "zombie process",
+                "process table"
+            ],
+            "estimated_time_seconds": 25
+        },
+        {
+            "question_id": "IT03_OS_017",
+            "subtopic_id": "IT_03_03",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "Which CPU-scheduling algorithm is associated with the convoy effect?",
+            "options": {
+                "A": "FCFS",
+                "B": "SRTF",
+                "C": "Round Robin",
+                "D": "Multilevel Feedback Queue"
+            },
+            "correct_option": "A",
+            "correct_answer": "FCFS",
+            "explanation": "Under FCFS, short processes may be forced to wait behind a long CPU-bound process, producing the convoy effect.",
+            "concept_tags": [
+                "FCFS",
+                "convoy effect"
+            ],
+            "estimated_time_seconds": 20
+        },
+        {
+            "question_id": "IT03_OS_018",
+            "subtopic_id": "IT_03_03",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "Which algorithm is the preemptive form of Shortest Job First?",
+            "options": {
+                "A": "FCFS",
+                "B": "SRTF",
+                "C": "Round Robin",
+                "D": "SCAN"
+            },
+            "correct_option": "B",
+            "correct_answer": "SRTF",
+            "explanation": "Shortest Remaining Time First always selects the process with the shortest remaining CPU burst and may preempt the running process.",
+            "concept_tags": [
+                "SRTF",
+                "SJF"
+            ],
+            "estimated_time_seconds": 20
+        },
+        {
+            "question_id": "IT03_OS_019",
+            "subtopic_id": "IT_03_03",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Which scheduling problem is reduced by aging?",
+            "options": {
+                "A": "Deadlock",
+                "B": "Starvation",
+                "C": "Thrashing",
+                "D": "Internal fragmentation"
+            },
+            "correct_option": "B",
+            "correct_answer": "Starvation",
+            "explanation": "Aging gradually raises the priority of a waiting process so it does not remain postponed indefinitely.",
+            "concept_tags": [
+                "aging",
+                "starvation"
+            ],
+            "estimated_time_seconds": 25
+        },
+        {
+            "question_id": "IT03_OS_020",
+            "subtopic_id": "IT_03_03",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "What happens when the Round Robin time quantum becomes extremely large?",
+            "options": {
+                "A": "It approaches FCFS behavior",
+                "B": "It becomes SRTF",
+                "C": "It prevents every context switch",
+                "D": "It becomes a disk-scheduling algorithm"
+            },
+            "correct_option": "A",
+            "correct_answer": "It approaches FCFS behavior",
+            "explanation": "With a very large quantum, each process normally completes before its quantum expires, so Round Robin behaves approximately like FCFS.",
+            "concept_tags": [
+                "Round Robin",
+                "time quantum"
+            ],
+            "estimated_time_seconds": 30
+        },
+        {
+            "question_id": "IT03_OS_021",
+            "subtopic_id": "IT_03_03",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "A process arrives at time 3 and completes at time 12. What is its turnaround time?",
+            "options": {
+                "A": "3",
+                "B": "9",
+                "C": "12",
+                "D": "15"
+            },
+            "correct_option": "B",
+            "correct_answer": "9",
+            "explanation": "Turnaround time equals completion time minus arrival time: 12 - 3 = 9.",
+            "concept_tags": [
+                "turnaround time",
+                "scheduling metrics"
+            ],
+            "estimated_time_seconds": 30
+        },
+        {
+            "question_id": "IT03_OS_022",
+            "subtopic_id": "IT_03_03",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "A process has a turnaround time of 14 units and a CPU burst time of 9 units. What is its waiting time?",
+            "options": {
+                "A": "5",
+                "B": "9",
+                "C": "14",
+                "D": "23"
+            },
+            "correct_option": "A",
+            "correct_answer": "5",
+            "explanation": "Waiting time equals turnaround time minus burst time: 14 - 9 = 5.",
+            "concept_tags": [
+                "waiting time",
+                "scheduling metrics"
+            ],
+            "estimated_time_seconds": 30
+        },
+        {
+            "question_id": "IT03_OS_023",
+            "subtopic_id": "IT_03_03",
+            "difficulty": "hard",
+            "question_type": "single_correct_mcq",
+            "question": "All processes arrive at time 0. Under non-preemptive SJF, P1, P2, P3 and P4 have burst times 7, 2, 4 and 1. What is the average waiting time?",
+            "options": {
+                "A": "2.25",
+                "B": "2.75",
+                "C": "3.50",
+                "D": "4.25"
+            },
+            "correct_option": "B",
+            "correct_answer": "2.75",
+            "explanation": "The order is P4, P2, P3, P1. Their waiting times are 0, 1, 3 and 7. The average is 11 divided by 4, which is 2.75.",
+            "concept_tags": [
+                "SJF",
+                "average waiting time",
+                "numerical"
+            ],
+            "estimated_time_seconds": 75
+        },
+        {
+            "question_id": "IT03_OS_024",
+            "subtopic_id": "IT_03_03",
+            "difficulty": "hard",
+            "question_type": "single_correct_mcq",
+            "question": "All processes arrive at time 0. Round Robin uses a quantum of 2. Burst times are P1 = 4, P2 = 3 and P3 = 2. What is P2's completion time?",
+            "options": {
+                "A": "4",
+                "B": "6",
+                "C": "8",
+                "D": "9"
+            },
+            "correct_option": "D",
+            "correct_answer": "9",
+            "explanation": "The execution order is P1 from 0-2, P2 from 2-4, P3 from 4-6, P1 from 6-8 and P2 from 8-9. Therefore, P2 completes at time 9.",
+            "concept_tags": [
+                "Round Robin",
+                "completion time",
+                "numerical"
+            ],
+            "estimated_time_seconds": 80
+        },
+        {
+            "question_id": "IT03_OS_025",
+            "subtopic_id": "IT_03_04",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "Which condition is not one of the four necessary Coffman deadlock conditions?",
+            "options": {
+                "A": "Mutual exclusion",
+                "B": "Hold and wait",
+                "C": "No preemption",
+                "D": "Context switching"
+            },
+            "correct_option": "D",
+            "correct_answer": "Context switching",
+            "explanation": "The four necessary conditions are mutual exclusion, hold and wait, no preemption and circular wait.",
+            "concept_tags": [
+                "deadlock",
+                "Coffman conditions"
+            ],
+            "estimated_time_seconds": 25
+        },
+        {
+            "question_id": "IT03_OS_026",
+            "subtopic_id": "IT_03_04",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "Banker's algorithm is used for:",
+            "options": {
+                "A": "Deadlock prevention",
+                "B": "Deadlock avoidance",
+                "C": "CPU scheduling",
+                "D": "Disk formatting"
+            },
+            "correct_option": "B",
+            "correct_answer": "Deadlock avoidance",
+            "explanation": "Banker's algorithm grants a resource request only if doing so leaves the system in a safe state.",
+            "concept_tags": [
+                "Banker's algorithm",
+                "deadlock avoidance"
+            ],
+            "estimated_time_seconds": 20
+        },
+        {
+            "question_id": "IT03_OS_027",
+            "subtopic_id": "IT_03_04",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Which statement about safe and unsafe states is correct?",
+            "options": {
+                "A": "Every unsafe state is already deadlocked",
+                "B": "Every deadlocked state is unsafe",
+                "C": "Every safe state is deadlocked",
+                "D": "Safe and unsafe states are identical"
+            },
+            "correct_option": "B",
+            "correct_answer": "Every deadlocked state is unsafe",
+            "explanation": "A deadlocked state cannot have a safe completion sequence. An unsafe state, however, is not necessarily deadlocked yet.",
+            "concept_tags": [
+                "safe state",
+                "unsafe state",
+                "deadlock"
+            ],
+            "estimated_time_seconds": 35
+        },
+        {
+            "question_id": "IT03_OS_028",
+            "subtopic_id": "IT_03_04",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "In Banker's algorithm, how is a process's remaining resource need calculated?",
+            "options": {
+                "A": "Need = Allocation - Maximum",
+                "B": "Need = Maximum - Allocation",
+                "C": "Need = Available - Maximum",
+                "D": "Need = Maximum + Allocation"
+            },
+            "correct_option": "B",
+            "correct_answer": "Need = Maximum - Allocation",
+            "explanation": "The Need matrix records the resources a process may still request and is calculated by subtracting current allocation from maximum demand.",
+            "concept_tags": [
+                "Banker's algorithm",
+                "Need matrix"
+            ],
+            "estimated_time_seconds": 25
+        },
+        {
+            "question_id": "IT03_OS_029",
+            "subtopic_id": "IT_03_04",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Which deadlock-prevention method directly breaks the circular-wait condition?",
+            "options": {
+                "A": "Assign a total ordering to resource types and require requests in that order",
+                "B": "Increase the Round Robin quantum",
+                "C": "Use demand paging",
+                "D": "Replace FIFO with LRU"
+            },
+            "correct_option": "A",
+            "correct_answer": "Assign a total ordering to resource types and require requests in that order",
+            "explanation": "A fixed resource ordering prevents processes from forming a circular chain of resource requests.",
+            "concept_tags": [
+                "deadlock prevention",
+                "circular wait"
+            ],
+            "estimated_time_seconds": 40
+        },
+        {
+            "question_id": "IT03_OS_030",
+            "subtopic_id": "IT_03_04",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Which approach permits deadlocks to occur and then identifies them?",
+            "options": {
+                "A": "Prevention",
+                "B": "Avoidance",
+                "C": "Detection and recovery",
+                "D": "Aging"
+            },
+            "correct_option": "C",
+            "correct_answer": "Detection and recovery",
+            "explanation": "Detection and recovery allows allocation without continuous avoidance checks, detects deadlock and then terminates processes or preempts resources.",
+            "concept_tags": [
+                "deadlock detection",
+                "recovery"
+            ],
+            "estimated_time_seconds": 30
+        },
+        {
+            "question_id": "IT03_OS_031",
+            "subtopic_id": "IT_03_04",
+            "difficulty": "hard",
+            "question_type": "single_correct_mcq",
+            "question": "A system has one resource type. P1 has Allocation = 1 and Maximum = 3; P2 has Allocation = 1 and Maximum = 2; P3 has Allocation = 1 and Maximum = 4. Available = 1. Which is a safe sequence?",
+            "options": {
+                "A": "P1, P3, P2",
+                "B": "P2, P1, P3",
+                "C": "P3, P2, P1",
+                "D": "No safe sequence exists"
+            },
+            "correct_option": "B",
+            "correct_answer": "P2, P1, P3",
+            "explanation": "Needs are P1 = 2, P2 = 1 and P3 = 3. P2 can finish first, making Available 2. P1 then finishes, making Available 3, after which P3 can finish.",
+            "concept_tags": [
+                "Banker's algorithm",
+                "safe sequence",
+                "numerical"
+            ],
+            "estimated_time_seconds": 75
+        },
+        {
+            "question_id": "IT03_OS_032",
+            "subtopic_id": "IT_03_04",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Which condition describes processes that remain active and repeatedly react to one another but make no useful progress?",
+            "options": {
+                "A": "Deadlock",
+                "B": "Starvation",
+                "C": "Livelock",
+                "D": "Thrashing"
+            },
+            "correct_option": "C",
+            "correct_answer": "Livelock",
+            "explanation": "In livelock, processes continue changing state or responding to each other without completing useful work.",
+            "concept_tags": [
+                "livelock",
+                "deadlock comparison"
+            ],
+            "estimated_time_seconds": 30
+        },
+        {
+            "question_id": "IT03_OS_033",
+            "subtopic_id": "IT_03_05",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "A race condition occurs when:",
+            "options": {
+                "A": "The result depends on the unpredictable order of concurrent operations",
+                "B": "Every process executes sequentially",
+                "C": "A process terminates normally",
+                "D": "The disk head reaches track zero"
+            },
+            "correct_option": "A",
+            "correct_answer": "The result depends on the unpredictable order of concurrent operations",
+            "explanation": "A race condition exists when concurrent access to shared data produces results dependent on execution interleaving.",
+            "concept_tags": [
+                "race condition",
+                "concurrency"
+            ],
+            "estimated_time_seconds": 25
+        },
+        {
+            "question_id": "IT03_OS_034",
+            "subtopic_id": "IT_03_05",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "Which is not a standard critical-section requirement?",
+            "options": {
+                "A": "Mutual exclusion",
+                "B": "Progress",
+                "C": "Bounded waiting",
+                "D": "Circular wait"
+            },
+            "correct_option": "D",
+            "correct_answer": "Circular wait",
+            "explanation": "A correct critical-section solution requires mutual exclusion, progress and bounded waiting. Circular wait is a deadlock condition.",
+            "concept_tags": [
+                "critical section",
+                "synchronization requirements"
+            ],
+            "estimated_time_seconds": 25
+        },
+        {
+            "question_id": "IT03_OS_035",
+            "subtopic_id": "IT_03_05",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Which synchronization primitive can control access to several identical resource instances?",
+            "options": {
+                "A": "Counting semaphore",
+                "B": "Program counter",
+                "C": "PCB",
+                "D": "TLB"
+            },
+            "correct_option": "A",
+            "correct_answer": "Counting semaphore",
+            "explanation": "A counting semaphore represents the number of available instances of a resource.",
+            "concept_tags": [
+                "counting semaphore",
+                "resource management"
+            ],
+            "estimated_time_seconds": 25
+        },
+        {
+            "question_id": "IT03_OS_036",
+            "subtopic_id": "IT_03_05",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Which statement best differentiates a mutex from a semaphore?",
+            "options": {
+                "A": "A mutex normally has ownership semantics, while a semaphore can be used for signaling or counting",
+                "B": "A mutex counts unlimited resources, while a semaphore stores files",
+                "C": "A semaphore must always be unlocked by the thread that waited on it",
+                "D": "They are disk-scheduling algorithms"
+            },
+            "correct_option": "A",
+            "correct_answer": "A mutex normally has ownership semantics, while a semaphore can be used for signaling or counting",
+            "explanation": "A mutex is primarily an ownership-based mutual-exclusion mechanism. A semaphore can signal events or track multiple available resources.",
+            "concept_tags": [
+                "mutex",
+                "semaphore"
+            ],
+            "estimated_time_seconds": 40
+        },
+        {
+            "question_id": "IT03_OS_037",
+            "subtopic_id": "IT_03_05",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "For a producer-consumer buffer of size 10, which initial semaphore values are appropriate?",
+            "options": {
+                "A": "mutex = 0, empty = 0, full = 10",
+                "B": "mutex = 1, empty = 10, full = 0",
+                "C": "mutex = 10, empty = 1, full = 0",
+                "D": "mutex = 1, empty = 0, full = 10"
+            },
+            "correct_option": "B",
+            "correct_answer": "mutex = 1, empty = 10, full = 0",
+            "explanation": "Initially the critical-section mutex is available, all 10 buffer positions are empty and no positions are full.",
+            "concept_tags": [
+                "producer-consumer",
+                "semaphores"
+            ],
+            "estimated_time_seconds": 40
+        },
+        {
+            "question_id": "IT03_OS_038",
+            "subtopic_id": "IT_03_05",
+            "question": "Which construct combines shared data, procedures, automatic mutual exclusion and condition variables?",
+            "options": {
+                "A": "Monitor",
+                "B": "Page table",
+                "C": "Inode",
+                "D": "Dispatcher"
+            },
+            "correct_option": "A",
+            "correct_answer": "Monitor",
+            "explanation": "A monitor is a high-level synchronization construct that encapsulates shared data and procedures while providing automatic mutual exclusion and condition variables.",
+            "concept_tags": [
+                "monitor",
+                "condition variables"
+            ],
+            "estimated_time_seconds": 30
+        },
+        {
+            "question_id": "IT03_OS_039",
+            "subtopic_id": "IT_03_05",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "In the readers-writers problem, what access can normally be allowed simultaneously when no writer is active?",
+            "options": {
+                "A": "Multiple readers",
+                "B": "Multiple writers",
+                "C": "One writer and unlimited readers",
+                "D": "No process"
+            },
+            "correct_option": "A",
+            "correct_answer": "Multiple readers",
+            "explanation": "Multiple readers can safely access shared data concurrently, but a writer generally requires exclusive access.",
+            "concept_tags": [
+                "readers-writers",
+                "shared access"
+            ],
+            "estimated_time_seconds": 30
+        },
+        {
+            "question_id": "IT03_OS_040",
+            "subtopic_id": "IT_03_05",
+            "difficulty": "hard",
+            "question_type": "single_correct_mcq",
+            "question": "Two threads concurrently execute counter = counter + 1 on a shared counter initially equal to 10, without synchronization. Which final value demonstrates a lost-update race condition?",
+            "options": {
+                "A": "10",
+                "B": "11",
+                "C": "12",
+                "D": "20"
+            },
+            "correct_option": "B",
+            "correct_answer": "11",
+            "explanation": "Both threads may read 10 and independently write 11. One update is then lost, even though the expected synchronized result is 12.",
+            "concept_tags": [
+                "race condition",
+                "lost update",
+                "numerical"
+            ],
+            "estimated_time_seconds": 45
+        },
+        {
+            "question_id": "IT03_OS_041",
+            "subtopic_id": "IT_03_06",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "Paging divides physical memory into fixed-size units called:",
+            "options": {
+                "A": "Pages",
+                "B": "Frames",
+                "C": "Segments",
+                "D": "Cylinders"
+            },
+            "correct_option": "B",
+            "correct_answer": "Frames",
+            "explanation": "Logical memory is divided into pages, while physical memory is divided into equal-size frames.",
+            "concept_tags": [
+                "paging",
+                "frames"
+            ],
+            "estimated_time_seconds": 20
+        },
+        {
+            "question_id": "IT03_OS_042",
+            "subtopic_id": "IT_03_06",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "Which type of fragmentation may occur in paging?",
+            "options": {
+                "A": "External fragmentation only",
+                "B": "Internal fragmentation",
+                "C": "Neither internal nor external fragmentation",
+                "D": "Directory fragmentation only"
+            },
+            "correct_option": "B",
+            "correct_answer": "Internal fragmentation",
+            "explanation": "Because memory is allocated in fixed-size frames, part of the final allocated frame may remain unused.",
+            "concept_tags": [
+                "paging",
+                "internal fragmentation"
+            ],
+            "estimated_time_seconds": 20
+        },
+        {
+            "question_id": "IT03_OS_043",
+            "subtopic_id": "IT_03_06",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "Which memory-management technique divides a program into variable-size logical units?",
+            "options": {
+                "A": "Paging",
+                "B": "Segmentation",
+                "C": "Fixed partitioning",
+                "D": "Spooling"
+            },
+            "correct_option": "B",
+            "correct_answer": "Segmentation",
+            "explanation": "Segmentation represents a program using variable-size logical units such as code, data, stack and heap.",
+            "concept_tags": [
+                "segmentation",
+                "logical units"
+            ],
+            "estimated_time_seconds": 20
+        },
+        {
+            "question_id": "IT03_OS_044",
+            "subtopic_id": "IT_03_06",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "A system uses a page size of 4 KB. How many bits are required for the page offset?",
+            "options": {
+                "A": "10",
+                "B": "12",
+                "C": "16",
+                "D": "20"
+            },
+            "correct_option": "B",
+            "correct_answer": "12",
+            "explanation": "4 KB equals 4096 bytes, or 2^12 bytes. Therefore, 12 bits are needed to identify a byte within a page.",
+            "concept_tags": [
+                "page size",
+                "offset bits",
+                "numerical"
+            ],
+            "estimated_time_seconds": 35
+        },
+        {
+            "question_id": "IT03_OS_045",
+            "subtopic_id": "IT_03_06",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "A system has a 32-bit logical address and a page size of 4 KB. How many bits form the page number?",
+            "options": {
+                "A": "12",
+                "B": "16",
+                "C": "20",
+                "D": "24"
+            },
+            "correct_option": "C",
+            "correct_answer": "20",
+            "explanation": "A 4 KB page requires 12 offset bits. The remaining 32 - 12 = 20 bits form the page number.",
+            "concept_tags": [
+                "logical address",
+                "page-number bits",
+                "numerical"
+            ],
+            "estimated_time_seconds": 40
+        },
+        {
+            "question_id": "IT03_OS_046",
+            "subtopic_id": "IT_03_06",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "What does a Translation Lookaside Buffer store?",
+            "options": {
+                "A": "Recently used page-table entries",
+                "B": "Entire executable programs",
+                "C": "Disk-scheduling requests",
+                "D": "Only file permissions"
+            },
+            "correct_option": "A",
+            "correct_answer": "Recently used page-table entries",
+            "explanation": "A TLB is a fast associative cache containing recently used virtual-page to physical-frame mappings.",
+            "concept_tags": [
+                "TLB",
+                "page-table entries"
+            ],
+            "estimated_time_seconds": 25
+        },
+        {
+            "question_id": "IT03_OS_047",
+            "subtopic_id": "IT_03_06",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Which statement correctly differentiates a TLB miss from a page fault?",
+            "options": {
+                "A": "A TLB miss means the page is absent from RAM, while a page fault means the mapping is not cached",
+                "B": "A TLB miss means the mapping is not cached, while a page fault means the page is absent from RAM",
+                "C": "Both always mean the page is absent from RAM",
+                "D": "Both refer only to disk scheduling"
+            },
+            "correct_option": "B",
+            "correct_answer": "A TLB miss means the mapping is not cached, while a page fault means the page is absent from RAM",
+            "explanation": "On a TLB miss, the page-table mapping may still exist in memory. A page fault specifically indicates that the referenced page is not currently resident in physical memory.",
+            "concept_tags": [
+                "TLB miss",
+                "page fault"
+            ],
+            "estimated_time_seconds": 40
+        },
+        {
+            "question_id": "IT03_OS_048",
+            "subtopic_id": "IT_03_06",
+            "difficulty": "hard",
+            "question_type": "single_correct_mcq",
+            "question": "TLB lookup time is 10 ns, memory access time is 100 ns and the TLB hit ratio is 0.8. A hit requires one TLB lookup and one memory access; a miss requires one TLB lookup and two memory accesses. What is the effective access time?",
+            "options": {
+                "A": "110 ns",
+                "B": "120 ns",
+                "C": "130 ns",
+                "D": "210 ns"
+            },
+            "correct_option": "C",
+            "correct_answer": "130 ns",
+            "explanation": "Effective access time is 0.8(10 + 100) + 0.2(10 + 200) = 88 + 42 = 130 ns.",
+            "concept_tags": [
+                "TLB",
+                "effective access time",
+                "numerical"
+            ],
+            "estimated_time_seconds": 75
+        },
+        {
+            "question_id": "IT03_OS_049",
+            "subtopic_id": "IT_03_07",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "A page fault occurs when:",
+            "options": {
+                "A": "The required page is absent from physical memory",
+                "B": "A TLB lookup succeeds",
+                "C": "A process enters the ready state",
+                "D": "The CPU quantum expires"
+            },
+            "correct_option": "A",
+            "correct_answer": "The required page is absent from physical memory",
+            "explanation": "A reference to a valid virtual page that is not resident in RAM triggers a page fault and transfers control to the operating system.",
+            "concept_tags": [
+                "page fault",
+                "virtual memory"
+            ],
+            "estimated_time_seconds": 20
+        },
+        {
+            "question_id": "IT03_OS_050",
+            "subtopic_id": "IT_03_07",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "Which page-replacement algorithm may exhibit Belady's anomaly?",
+            "options": {
+                "A": "Optimal",
+                "B": "LRU",
+                "C": "FIFO",
+                "D": "SJF"
+            },
+            "correct_option": "C",
+            "correct_answer": "FIFO",
+            "explanation": "Under FIFO, increasing the number of frames can sometimes increase the number of page faults, which is called Belady's anomaly.",
+            "concept_tags": [
+                "FIFO",
+                "Belady's anomaly"
+            ],
+            "estimated_time_seconds": 20
+        },
+        {
+            "question_id": "IT03_OS_051",
+            "subtopic_id": "IT_03_07",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "Which page-replacement algorithm produces the theoretical minimum number of faults for a fixed reference string?",
+            "options": {
+                "A": "FIFO",
+                "B": "Optimal",
+                "C": "Clock",
+                "D": "Random"
+            },
+            "correct_option": "B",
+            "correct_answer": "Optimal",
+            "explanation": "Optimal replacement removes the page whose next use is farthest in the future, providing the theoretical minimum fault count.",
+            "concept_tags": [
+                "Optimal replacement",
+                "minimum page faults"
+            ],
+            "estimated_time_seconds": 20
+        },
+        {
+            "question_id": "IT03_OS_052",
+            "subtopic_id": "IT_03_07",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Why cannot Optimal page replacement be implemented perfectly in a general-purpose operating system?",
+            "options": {
+                "A": "It requires exact knowledge of future page references",
+                "B": "It always causes external fragmentation",
+                "C": "It requires every page to remain in RAM",
+                "D": "It works only with segmentation"
+            },
+            "correct_option": "A",
+            "correct_answer": "It requires exact knowledge of future page references",
+            "explanation": "The operating system generally cannot know the exact future reference sequence, so Optimal is mainly used as a benchmark.",
+            "concept_tags": [
+                "Optimal replacement",
+                "future references"
+            ],
+            "estimated_time_seconds": 30
+        },
+        {
+            "question_id": "IT03_OS_053",
+            "subtopic_id": "IT_03_07",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "What is thrashing?",
+            "options": {
+                "A": "The system spends most of its time handling page faults instead of useful execution",
+                "B": "The CPU executes without context switching",
+                "C": "All files become contiguous",
+                "D": "Disk requests are serviced in arrival order"
+            },
+            "correct_option": "A",
+            "correct_answer": "The system spends most of its time handling page faults instead of useful execution",
+            "explanation": "Thrashing occurs when insufficient frames and excessive active memory demands cause continuous paging and poor CPU utilization.",
+            "concept_tags": [
+                "thrashing",
+                "page faults"
+            ],
+            "estimated_time_seconds": 30
+        },
+        {
+            "question_id": "IT03_OS_054",
+            "subtopic_id": "IT_03_07",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "The working set of a process is:",
+            "options": {
+                "A": "The pages actively used during a recent time window",
+                "B": "Every page stored on the disk",
+                "C": "Only the process's code page",
+                "D": "The set of terminated processes"
+            },
+            "correct_option": "A",
+            "correct_answer": "The pages actively used during a recent time window",
+            "explanation": "The working-set model estimates the locality currently needed by a process and helps allocate enough frames to control thrashing.",
+            "concept_tags": [
+                "working set",
+                "locality"
+            ],
+            "estimated_time_seconds": 30
+        },
+        {
+            "question_id": "IT03_OS_055",
+            "subtopic_id": "IT_03_07",
+            "difficulty": "hard",
+            "question_type": "single_correct_mcq",
+            "question": "Using FIFO with three initially empty frames, how many page faults occur for the reference string 1, 2, 3, 1, 2, 4, 1?",
+            "options": {
+                "A": "4",
+                "B": "5",
+                "C": "6",
+                "D": "7"
+            },
+            "correct_option": "B",
+            "correct_answer": "5",
+            "explanation": "Faults occur for 1, 2, 3, 4 and the final 1. The two middle references to 1 and 2 are hits before page 1 is replaced by 4.",
+            "concept_tags": [
+                "FIFO",
+                "page faults",
+                "numerical"
+            ],
+            "estimated_time_seconds": 80
+        },
+        {
+            "question_id": "IT03_OS_056",
+            "subtopic_id": "IT_03_07",
+            "difficulty": "hard",
+            "question_type": "single_correct_mcq",
+            "question": "Using LRU with three initially empty frames, how many page faults occur for the reference string 1, 2, 3, 1, 2, 4, 1?",
+            "options": {
+                "A": "4",
+                "B": "5",
+                "C": "6",
+                "D": "7"
+            },
+            "correct_option": "A",
+            "correct_answer": "4",
+            "explanation": "The initial references 1, 2 and 3 fault. References 1 and 2 are hits. Page 4 replaces least-recently-used page 3, and the final reference to 1 is a hit.",
+            "concept_tags": [
+                "LRU",
+                "page faults",
+                "numerical"
+            ],
+            "estimated_time_seconds": 80
+        },
+        {
+            "question_id": "IT03_OS_057",
+            "subtopic_id": "IT_03_08",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "Which file-allocation method stores pointers to data blocks in a separate index block?",
+            "options": {
+                "A": "Contiguous allocation",
+                "B": "Linked allocation",
+                "C": "Indexed allocation",
+                "D": "Stack allocation"
+            },
+            "correct_option": "C",
+            "correct_answer": "Indexed allocation",
+            "explanation": "Indexed allocation uses an index block that contains the addresses of the file's data blocks.",
+            "concept_tags": [
+                "indexed allocation",
+                "file allocation"
+            ],
+            "estimated_time_seconds": 20
+        },
+        {
+            "question_id": "IT03_OS_058",
+            "subtopic_id": "IT_03_08",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Which is a major limitation of contiguous file allocation?",
+            "options": {
+                "A": "Poor sequential access",
+                "B": "External fragmentation and difficult file growth",
+                "C": "It cannot support direct access",
+                "D": "Every block requires a pointer to the next block"
+            },
+            "correct_option": "B",
+            "correct_answer": "External fragmentation and difficult file growth",
+            "explanation": "Contiguous allocation offers fast access but requires consecutive blocks, which can cause external fragmentation and make expansion difficult.",
+            "concept_tags": [
+                "contiguous allocation",
+                "external fragmentation"
+            ],
+            "estimated_time_seconds": 35
+        },
+        {
+            "question_id": "IT03_OS_059",
+            "subtopic_id": "IT_03_08",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Which information is not normally stored in a Unix inode?",
+            "options": {
+                "A": "File permissions",
+                "B": "File owner",
+                "C": "Data-block pointers",
+                "D": "Filename"
+            },
+            "correct_option": "D",
+            "correct_answer": "Filename",
+            "explanation": "The inode stores metadata and data-block pointers. The filename is stored in a directory entry that maps the name to an inode number.",
+            "concept_tags": [
+                "inode",
+                "filename"
+            ],
+            "estimated_time_seconds": 30
+        },
+        {
+            "question_id": "IT03_OS_060",
+            "subtopic_id": "IT_03_08",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Which statement about hard links is correct?",
+            "options": {
+                "A": "A hard link is a separate pathname file that always has a different inode",
+                "B": "A hard link is another directory entry referring to the same inode",
+                "C": "A hard link normally crosses file-system boundaries",
+                "D": "A hard link always becomes dangling when the original name is deleted"
+            },
+            "correct_option": "B",
+            "correct_answer": "A hard link is another directory entry referring to the same inode",
+            "explanation": "Hard-linked names refer to the same inode and file data. Deleting one name does not remove the data while another hard link remains.",
+            "concept_tags": [
+                "hard links",
+                "inode"
+            ],
+            "estimated_time_seconds": 35
+        },
+        {
+            "question_id": "IT03_OS_061",
+            "subtopic_id": "IT_03_08",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Which statement about symbolic links is correct?",
+            "options": {
+                "A": "They must share the target's inode",
+                "B": "They cannot point to directories",
+                "C": "They contain a pathname and can become dangling",
+                "D": "They cannot cross file-system boundaries"
+            },
+            "correct_option": "C",
+            "correct_answer": "They contain a pathname and can become dangling",
+            "explanation": "A symbolic link is a separate file containing a path to its target. If the target is removed or moved, the link may become dangling.",
+            "concept_tags": [
+                "symbolic links",
+                "dangling links"
+            ],
+            "estimated_time_seconds": 30
+        },
+        {
+            "question_id": "IT03_OS_062",
+            "subtopic_id": "IT_03_08",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "What does mounting a file system mean?",
+            "options": {
+                "A": "Deleting every file in it",
+                "B": "Attaching it to a directory in the file-system hierarchy",
+                "C": "Converting it into virtual memory",
+                "D": "Changing all files into hard links"
+            },
+            "correct_option": "B",
+            "correct_answer": "Attaching it to a directory in the file-system hierarchy",
+            "explanation": "Mounting makes a file system accessible at a selected directory called a mount point.",
+            "concept_tags": [
+                "mounting",
+                "mount point"
+            ],
+            "estimated_time_seconds": 25
+        },
+        {
+            "question_id": "IT03_OS_063",
+            "subtopic_id": "IT_03_08",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Which file access method uses an index to locate blocks or records?",
+            "options": {
+                "A": "Sequential access",
+                "B": "Indexed access",
+                "C": "FIFO access",
+                "D": "Round Robin access"
+            },
+            "correct_option": "B",
+            "correct_answer": "Indexed access",
+            "explanation": "Indexed access maintains an index that maps keys or logical positions to the relevant file blocks or records.",
+            "concept_tags": [
+                "indexed access",
+                "file access methods"
+            ],
+            "estimated_time_seconds": 25
+        },
+        {
+            "question_id": "IT03_OS_064",
+            "subtopic_id": "IT_03_08",
+            "difficulty": "hard",
+            "question_type": "single_correct_mcq",
+            "question": "Which pairing of file-allocation method and property is correct?",
+            "options": {
+                "A": "Contiguous allocation - poor direct access",
+                "B": "Linked allocation - efficient random access without traversal",
+                "C": "Indexed allocation - supports direct access with index-block overhead",
+                "D": "Linked allocation - requires all blocks to be consecutive"
+            },
+            "correct_option": "C",
+            "correct_answer": "Indexed allocation - supports direct access with index-block overhead",
+            "explanation": "Indexed allocation enables direct block lookup through an index, but the index itself consumes storage and may require additional access.",
+            "concept_tags": [
+                "file allocation",
+                "indexed allocation"
+            ],
+            "estimated_time_seconds": 45
+        },
+        {
+            "question_id": "IT03_OS_065",
+            "subtopic_id": "IT_03_09",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "Which disk-scheduling algorithm selects the nearest pending request?",
+            "options": {
+                "A": "FCFS",
+                "B": "SSTF",
+                "C": "SCAN",
+                "D": "C-SCAN"
+            },
+            "correct_option": "B",
+            "correct_answer": "SSTF",
+            "explanation": "Shortest Seek Time First chooses the pending request requiring the least movement from the current head position.",
+            "concept_tags": [
+                "SSTF",
+                "disk scheduling"
+            ],
+            "estimated_time_seconds": 20
+        },
+        {
+            "question_id": "IT03_OS_066",
+            "subtopic_id": "IT_03_09",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "Which disk-scheduling algorithm moves in both directions like an elevator?",
+            "options": {
+                "A": "SCAN",
+                "B": "C-SCAN",
+                "C": "FCFS",
+                "D": "SJF"
+            },
+            "correct_option": "A",
+            "correct_answer": "SCAN",
+            "explanation": "SCAN services requests while moving in one direction, reaches the end, and then reverses to service requests in the other direction.",
+            "concept_tags": [
+                "SCAN",
+                "elevator algorithm"
+            ],
+            "estimated_time_seconds": 20
+        },
+        {
+            "question_id": "IT03_OS_067",
+            "subtopic_id": "IT_03_09",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Which statement correctly differentiates SCAN and C-SCAN?",
+            "options": {
+                "A": "SCAN services requests in both directions, while C-SCAN services in one direction and returns without servicing",
+                "B": "SCAN always chooses the nearest request, while C-SCAN uses arrival order",
+                "C": "SCAN and C-SCAN are page-replacement algorithms",
+                "D": "C-SCAN services requests in both directions, while SCAN services in one direction only"
+            },
+            "correct_option": "A",
+            "correct_answer": "SCAN services requests in both directions, while C-SCAN services in one direction and returns without servicing",
+            "explanation": "SCAN services requests during both outward and return movements. C-SCAN services requests in one direction and then jumps back to the beginning without servicing requests during the return.",
+            "concept_tags": [
+                "SCAN",
+                "C-SCAN",
+                "disk scheduling"
+            ],
+            "estimated_time_seconds": 35
+        },
+        {
+            "question_id": "IT03_OS_068",
+            "subtopic_id": "IT_03_09",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Which disk-scheduling algorithm reverses direction at the last pending request instead of continuing to the physical end of the disk?",
+            "options": {
+                "A": "FCFS",
+                "B": "SSTF",
+                "C": "LOOK",
+                "D": "C-SCAN"
+            },
+            "correct_option": "C",
+            "correct_answer": "LOOK",
+            "explanation": "LOOK operates like SCAN but reverses at the furthest pending request in the current direction rather than at the physical disk boundary.",
+            "concept_tags": [
+                "LOOK",
+                "disk scheduling"
+            ],
+            "estimated_time_seconds": 25
+        },
+        {
+            "question_id": "IT03_OS_069",
+            "subtopic_id": "IT_03_09",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Which disk-scheduling algorithm can cause starvation of requests far from the current head position?",
+            "options": {
+                "A": "FCFS",
+                "B": "SSTF",
+                "C": "SCAN",
+                "D": "C-SCAN"
+            },
+            "correct_option": "B",
+            "correct_answer": "SSTF",
+            "explanation": "SSTF repeatedly selects the nearest request. A distant request may wait indefinitely if closer requests continue arriving.",
+            "concept_tags": [
+                "SSTF",
+                "starvation"
+            ],
+            "estimated_time_seconds": 25
+        },
+        {
+            "question_id": "IT03_OS_070",
+            "subtopic_id": "IT_03_09",
+            "difficulty": "hard",
+            "question_type": "single_correct_mcq",
+            "question": "Under FCFS, the disk head starts at track 20 and the request queue is 40, 10, 50. What is the total head movement?",
+            "options": {
+                "A": "70 tracks",
+                "B": "80 tracks",
+                "C": "90 tracks",
+                "D": "100 tracks"
+            },
+            "correct_option": "C",
+            "correct_answer": "90 tracks",
+            "explanation": "The movement is |40 - 20| + |10 - 40| + |50 - 10| = 20 + 30 + 40 = 90 tracks.",
+            "concept_tags": [
+                "FCFS disk scheduling",
+                "head movement",
+                "numerical"
+            ],
+            "estimated_time_seconds": 55
+        },
+        {
+            "question_id": "IT03_OS_071",
+            "subtopic_id": "IT_03_09",
+            "difficulty": "hard",
+            "question_type": "single_correct_mcq",
+            "question": "The disk head starts at track 50. Pending requests are 10, 20, 55 and 90. Under SSTF, which request order is selected?",
+            "options": {
+                "A": "10, 20, 55, 90",
+                "B": "55, 20, 10, 90",
+                "C": "55, 90, 20, 10",
+                "D": "90, 55, 20, 10"
+            },
+            "correct_option": "B",
+            "correct_answer": "55, 20, 10, 90",
+            "explanation": "From 50, the nearest request is 55. From 55, request 20 is nearer than 90 or 10. From 20, request 10 is nearest, leaving 90 last.",
+            "concept_tags": [
+                "SSTF",
+                "request order",
+                "numerical"
+            ],
+            "estimated_time_seconds": 65
+        },
+        {
+            "question_id": "IT03_OS_072",
+            "subtopic_id": "IT_03_09",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Which statement about C-LOOK is correct?",
+            "options": {
+                "A": "It services requests in both directions until reaching physical disk ends",
+                "B": "It services requests in one direction up to the last pending request and then jumps to the first pending request",
+                "C": "It always selects the closest request",
+                "D": "It processes requests strictly in arrival order"
+            },
+            "correct_option": "B",
+            "correct_answer": "It services requests in one direction up to the last pending request and then jumps to the first pending request",
+            "explanation": "C-LOOK is the circular form of LOOK. It services in one direction only and jumps between the highest and lowest pending requests without traveling to physical disk boundaries.",
+            "concept_tags": [
+                "C-LOOK",
+                "LOOK",
+                "disk scheduling"
+            ],
+            "estimated_time_seconds": 35
+        },
+        {
+            "question_id": "IT03_OS_073",
+            "subtopic_id": "IT_03_10",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "Which Linux command displays the current working directory?",
+            "options": {
+                "A": "ls",
+                "B": "pwd",
+                "C": "cd",
+                "D": "mkdir"
+            },
+            "correct_option": "B",
+            "correct_answer": "pwd",
+            "explanation": "The pwd command prints the absolute pathname of the current working directory.",
+            "concept_tags": [
+                "pwd",
+                "Linux navigation"
+            ],
+            "estimated_time_seconds": 15
+        },
+        {
+            "question_id": "IT03_OS_074",
+            "subtopic_id": "IT_03_10",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "Which command searches text for lines matching a pattern?",
+            "options": {
+                "A": "grep",
+                "B": "chmod",
+                "C": "mkdir",
+                "D": "ps"
+            },
+            "correct_option": "A",
+            "correct_answer": "grep",
+            "explanation": "The grep command searches input or files and prints lines matching a specified pattern.",
+            "concept_tags": [
+                "grep",
+                "text processing"
+            ],
+            "estimated_time_seconds": 15
+        },
+        {
+            "question_id": "IT03_OS_075",
+            "subtopic_id": "IT_03_10",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "What is the numeric representation of the permissions rwxr-xr--?",
+            "options": {
+                "A": "644",
+                "B": "740",
+                "C": "754",
+                "D": "764"
+            },
+            "correct_option": "C",
+            "correct_answer": "754",
+            "explanation": "Owner rwx equals 7, group r-x equals 5 and others r-- equals 4. Therefore, the numeric mode is 754.",
+            "concept_tags": [
+                "Linux permissions",
+                "numeric mode"
+            ],
+            "estimated_time_seconds": 30
+        },
+        {
+            "question_id": "IT03_OS_076",
+            "subtopic_id": "IT_03_10",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Which symbolic permissions correspond to numeric mode 640?",
+            "options": {
+                "A": "rw-r-----",
+                "B": "rwxr-----",
+                "C": "rw-r--r--",
+                "D": "r--r-----"
+            },
+            "correct_option": "A",
+            "correct_answer": "rw-r-----",
+            "explanation": "The owner has read and write permissions, the group has read permission and others have no permissions.",
+            "concept_tags": [
+                "Linux permissions",
+                "symbolic mode"
+            ],
+            "estimated_time_seconds": 30
+        },
+        {
+            "question_id": "IT03_OS_077",
+            "subtopic_id": "IT_03_10",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "What are the resulting permissions for a newly created regular file when the base mode is 666 and the umask is 027?",
+            "options": {
+                "A": "600",
+                "B": "640",
+                "C": "650",
+                "D": "750"
+            },
+            "correct_option": "B",
+            "correct_answer": "640",
+            "explanation": "The umask clears group write and all permissions for others from the regular-file base mode 666, producing 640.",
+            "concept_tags": [
+                "umask",
+                "file permissions"
+            ],
+            "estimated_time_seconds": 40
+        },
+        {
+            "question_id": "IT03_OS_078",
+            "subtopic_id": "IT_03_10",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "Which operator appends standard output to a file?",
+            "options": {
+                "A": ">",
+                "B": ">>",
+                "C": "<",
+                "D": "|"
+            },
+            "correct_option": "B",
+            "correct_answer": ">>",
+            "explanation": "The >> operator appends output to a file, while > overwrites or creates the destination file.",
+            "concept_tags": [
+                "redirection",
+                "append operator"
+            ],
+            "estimated_time_seconds": 15
+        },
+        {
+            "question_id": "IT03_OS_079",
+            "subtopic_id": "IT_03_10",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Which Linux command displays listening TCP and UDP sockets using numeric addresses and port numbers?",
+            "options": {
+                "A": "ss -tuln",
+                "B": "df -h",
+                "C": "ps aux",
+                "D": "ip route"
+            },
+            "correct_option": "A",
+            "correct_answer": "ss -tuln",
+            "explanation": "With ss, -t selects TCP, -u selects UDP, -l selects listening sockets and -n disables name resolution.",
+            "concept_tags": [
+                "ss",
+                "Linux networking"
+            ],
+            "estimated_time_seconds": 25
+        },
+        {
+            "question_id": "IT03_OS_080",
+            "subtopic_id": "IT_03_10",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Which statement correctly differentiates systemctl start and systemctl enable?",
+            "options": {
+                "A": "start runs a service now, while enable configures it to start automatically at boot",
+                "B": "start configures boot behavior, while enable stops the current service",
+                "C": "Both commands only display service status",
+                "D": "Both commands permanently delete the service"
+            },
+            "correct_option": "A",
+            "correct_answer": "start runs a service now, while enable configures it to start automatically at boot",
+            "explanation": "systemctl start changes the service's current runtime state. systemctl enable creates the configuration needed for automatic startup during boot.",
+            "concept_tags": [
+                "systemctl",
+                "service management"
+            ],
+            "estimated_time_seconds": 30
+        }
+    ],
+    "result_tracking_schema": {
+        "attempted": "boolean",
+        "selected_option": "A|B|C|D|null",
+        "is_correct": "boolean|null",
+        "marked_for_review": "boolean",
+        "was_guessed": "boolean",
+        "guessed_correct": "boolean",
+        "confidence": "low|medium|high|null",
+        "time_seconds": "integer|null",
+        "error_type": "concept_gap|recall_failure|formula_error|scheduling_trace_error|page_replacement_error|deadlock_state_error|permission_conversion_error|command_confusion|arithmetic_error|reading_error|time_pressure_error|guessing_error|null",
+        "review_notes": "string|null",
+        "retest_required": "boolean"
+    },
+    "analysis_requirements": [
+        "Calculate overall accuracy from attempted questions.",
+        "Calculate accuracy separately for all ten OS subtopics.",
+        "Calculate average time per attempted question.",
+        "Flag direct-fact questions taking more than 45 seconds.",
+        "Flag short conceptual questions taking more than 60 seconds.",
+        "Review every wrong answer.",
+        "Review every guessed-correct answer.",
+        "Prioritize high-confidence wrong answers.",
+        "Classify every subtopic as strong, gate passed, repair needed or urgent repair.",
+        "Schedule weak concepts for D+1, D+3 and D+7 revision."
+    ],
+    "completion_gate": [
+        "Attempt 60 selected questions in 50 minutes.",
+        "Score at least 51 correct if all 60 questions are attempted.",
+        "Reach at least 85 percent overall accuracy.",
+        "Reach approximately 90 percent accuracy on direct OS and Linux facts.",
+        "Differentiate CPU-scheduling algorithms and metrics.",
+        "Recall all four necessary deadlock conditions.",
+        "Solve standard page-replacement questions.",
+        "Recognize common Linux commands and permissions.",
+        "Review every wrong and guessed-correct response.",
+        "Update the Day 4 error log and spaced-revision schedule."
+    ]
+}

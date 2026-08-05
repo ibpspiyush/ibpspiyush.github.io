@@ -1,0 +1,984 @@
+{
+    "question_bank_id": "IT_02_SUBNETTING_40",
+    "version": "1.0.0",
+    "status": "locked",
+    "plan_id": "IBPS_SO_IT_WEEK_1_2026",
+    "stage": "Prelims",
+    "day_number": 4,
+    "date": "2026-08-09",
+    "topic_id": "IT_02",
+    "topic": "Computer Networks",
+    "focus": "IPv4 addressing, CIDR, subnetting, IPv6, NAT and routing fundamentals",
+    "subtopic_ids": [
+        "IT_02_08",
+        "IT_02_09",
+        "IT_02_10"
+    ],
+    "source_notes_file": "../notes/IT_02_IP_Subnetting.md",
+    "file_path": "../question-banks/IT/IT_02_SUBNETTING_40.json",
+    "total_questions": 40,
+    "test_configuration": {
+        "test_id": "W1_D4_SUBNETTING",
+        "type": "numerical",
+        "questions_to_attempt": 30,
+        "time_minutes": 30,
+        "timing": "after_subnetting_revision",
+        "selection_rule": "Select 30 questions while preserving the configured difficulty and subtopic distribution.",
+        "target_seconds_per_question": 60,
+        "accuracy_gate_percent": 85,
+        "direct_fact_accuracy_target_percent": 90,
+        "minimum_correct_if_all_30_attempted": 26,
+        "blind_guessing_allowed": false,
+        "review_wrong_answers": true,
+        "review_guessed_correct_answers": true
+    },
+    "coverage": {
+        "IT_02_08": {
+            "name": "IPv4 classes, private ranges and subnet masks",
+            "question_ids": [
+                "IT02_SUB_001",
+                "IT02_SUB_002",
+                "IT02_SUB_003",
+                "IT02_SUB_004",
+                "IT02_SUB_005",
+                "IT02_SUB_006",
+                "IT02_SUB_007",
+                "IT02_SUB_008"
+            ]
+        },
+        "IT_02_09": {
+            "name": "CIDR and basic subnetting",
+            "question_ids": [
+                "IT02_SUB_009",
+                "IT02_SUB_010",
+                "IT02_SUB_011",
+                "IT02_SUB_012",
+                "IT02_SUB_013",
+                "IT02_SUB_014",
+                "IT02_SUB_015",
+                "IT02_SUB_016",
+                "IT02_SUB_017",
+                "IT02_SUB_018",
+                "IT02_SUB_019",
+                "IT02_SUB_020",
+                "IT02_SUB_021",
+                "IT02_SUB_022",
+                "IT02_SUB_023",
+                "IT02_SUB_024",
+                "IT02_SUB_025",
+                "IT02_SUB_026",
+                "IT02_SUB_027",
+                "IT02_SUB_028",
+                "IT02_SUB_029",
+                "IT02_SUB_030",
+                "IT02_SUB_031",
+                "IT02_SUB_032"
+            ]
+        },
+        "IT_02_10": {
+            "name": "IPv6, NAT and routing fundamentals",
+            "question_ids": [
+                "IT02_SUB_033",
+                "IT02_SUB_034",
+                "IT02_SUB_035",
+                "IT02_SUB_036",
+                "IT02_SUB_037",
+                "IT02_SUB_038",
+                "IT02_SUB_039",
+                "IT02_SUB_040"
+            ]
+        }
+    },
+    "difficulty_distribution": {
+        "easy": 14,
+        "moderate": 20,
+        "hard": 6
+    },
+    "question_type_distribution": {
+        "single_correct_mcq": 40
+    },
+    "questions": [
+        {
+            "question_id": "IT02_SUB_001",
+            "subtopic_id": "IT_02_08",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "Which IPv4 address belongs to Class B under classful addressing?",
+            "options": {
+                "A": "10.20.30.40",
+                "B": "150.10.20.30",
+                "C": "200.10.20.30",
+                "D": "230.10.20.30"
+            },
+            "correct_option": "B",
+            "correct_answer": "150.10.20.30",
+            "explanation": "Class B addresses have a first octet from 128 through 191. The first octet of 150.10.20.30 is 150.",
+            "concept_tags": [
+                "IPv4 classes",
+                "classful addressing"
+            ],
+            "estimated_time_seconds": 25
+        },
+        {
+            "question_id": "IT02_SUB_002",
+            "subtopic_id": "IT_02_08",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "Which IPv4 address is private?",
+            "options": {
+                "A": "172.15.20.10",
+                "B": "172.20.20.10",
+                "C": "172.32.20.10",
+                "D": "192.169.1.10"
+            },
+            "correct_option": "B",
+            "correct_answer": "172.20.20.10",
+            "explanation": "The private 172 block extends from 172.16.0.0 through 172.31.255.255.",
+            "concept_tags": [
+                "private IPv4",
+                "private ranges"
+            ],
+            "estimated_time_seconds": 25
+        },
+        {
+            "question_id": "IT02_SUB_003",
+            "subtopic_id": "IT_02_08",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "An automatically assigned address in the 169.254.0.0/16 range generally indicates which condition?",
+            "options": {
+                "A": "Successful public DNS registration",
+                "B": "DHCP address acquisition failed",
+                "C": "The host received an IPv6 address",
+                "D": "The host is acting as a router"
+            },
+            "correct_option": "B",
+            "correct_answer": "DHCP address acquisition failed",
+            "explanation": "IPv4 link-local addresses in 169.254.0.0/16 are commonly assigned through APIPA when DHCP configuration is unavailable.",
+            "concept_tags": [
+                "APIPA",
+                "link-local IPv4"
+            ],
+            "estimated_time_seconds": 25
+        },
+        {
+            "question_id": "IT02_SUB_004",
+            "subtopic_id": "IT_02_08",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "What is the subnet mask corresponding to /21?",
+            "options": {
+                "A": "255.255.240.0",
+                "B": "255.255.248.0",
+                "C": "255.255.252.0",
+                "D": "255.255.254.0"
+            },
+            "correct_option": "B",
+            "correct_answer": "255.255.248.0",
+            "explanation": "A /21 prefix has 16 full network bits and 5 network bits in the third octet. Binary 11111000 equals 248.",
+            "concept_tags": [
+                "CIDR mask conversion",
+                "subnet masks"
+            ],
+            "estimated_time_seconds": 30
+        },
+        {
+            "question_id": "IT02_SUB_005",
+            "subtopic_id": "IT_02_08",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "Which CIDR prefix corresponds to the subnet mask 255.255.255.240?",
+            "options": {
+                "A": "/26",
+                "B": "/27",
+                "C": "/28",
+                "D": "/29"
+            },
+            "correct_option": "C",
+            "correct_answer": "/28",
+            "explanation": "The first three octets provide 24 network bits, and 240 contains four leading 1 bits. Therefore, the prefix is /28.",
+            "concept_tags": [
+                "subnet mask",
+                "CIDR prefix"
+            ],
+            "estimated_time_seconds": 25
+        },
+        {
+            "question_id": "IT02_SUB_006",
+            "subtopic_id": "IT_02_08",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Which address is a valid host address in the subnet 192.168.10.64/26?",
+            "options": {
+                "A": "192.168.10.64",
+                "B": "192.168.10.65",
+                "C": "192.168.10.127",
+                "D": "192.168.10.128"
+            },
+            "correct_option": "B",
+            "correct_answer": "192.168.10.65",
+            "explanation": "The subnet spans 192.168.10.64 through 192.168.10.127. The network address is .64, the broadcast address is .127, and usable hosts are .65 through .126.",
+            "concept_tags": [
+                "valid host",
+                "network address",
+                "broadcast address"
+            ],
+            "estimated_time_seconds": 40
+        },
+        {
+            "question_id": "IT02_SUB_007",
+            "subtopic_id": "IT_02_08",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "Which IPv4 address is commonly used as the loopback address?",
+            "options": {
+                "A": "0.0.0.0",
+                "B": "127.0.0.1",
+                "C": "169.254.0.1",
+                "D": "255.255.255.255"
+            },
+            "correct_option": "B",
+            "correct_answer": "127.0.0.1",
+            "explanation": "127.0.0.1 is the standard IPv4 localhost or loopback address.",
+            "concept_tags": [
+                "loopback",
+                "special IPv4 addresses"
+            ],
+            "estimated_time_seconds": 20
+        },
+        {
+            "question_id": "IT02_SUB_008",
+            "subtopic_id": "IT_02_08",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Which statement about 192.168.25.10 is correct?",
+            "options": {
+                "A": "It is a public Class B address",
+                "B": "It is a private Class C address under classful terminology",
+                "C": "It is a multicast address",
+                "D": "It is an IPv4 loopback address"
+            },
+            "correct_option": "B",
+            "correct_answer": "It is a private Class C address under classful terminology",
+            "explanation": "192.168.0.0/16 is private, and a first octet from 192 through 223 belongs to Class C under classful addressing.",
+            "concept_tags": [
+                "private IPv4",
+                "class identification"
+            ],
+            "estimated_time_seconds": 35
+        },
+        {
+            "question_id": "IT02_SUB_009",
+            "subtopic_id": "IT_02_09",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "How many traditionally usable host addresses are available in a /27 subnet?",
+            "options": {
+                "A": "14",
+                "B": "30",
+                "C": "32",
+                "D": "62"
+            },
+            "correct_option": "B",
+            "correct_answer": "30",
+            "explanation": "A /27 leaves 5 host bits. It has 2^5 = 32 total addresses and 30 traditionally usable host addresses.",
+            "concept_tags": [
+                "host count",
+                "/27"
+            ],
+            "estimated_time_seconds": 30
+        },
+        {
+            "question_id": "IT02_SUB_010",
+            "subtopic_id": "IT_02_09",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "What is the network address of 192.168.5.77/26?",
+            "options": {
+                "A": "192.168.5.0",
+                "B": "192.168.5.64",
+                "C": "192.168.5.77",
+                "D": "192.168.5.128"
+            },
+            "correct_option": "B",
+            "correct_answer": "192.168.5.64",
+            "explanation": "A /26 has block size 64. The fourth-octet blocks begin at 0, 64, 128 and 192. The value 77 belongs to the 64-127 block.",
+            "concept_tags": [
+                "network address",
+                "block-size method"
+            ],
+            "estimated_time_seconds": 50
+        },
+        {
+            "question_id": "IT02_SUB_011",
+            "subtopic_id": "IT_02_09",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "What is the broadcast address of 192.168.10.145/28?",
+            "options": {
+                "A": "192.168.10.143",
+                "B": "192.168.10.144",
+                "C": "192.168.10.159",
+                "D": "192.168.10.160"
+            },
+            "correct_option": "C",
+            "correct_answer": "192.168.10.159",
+            "explanation": "A /28 has block size 16. The address 145 belongs to the 144-159 block, so .159 is its broadcast address.",
+            "concept_tags": [
+                "broadcast address",
+                "/28"
+            ],
+            "estimated_time_seconds": 50
+        },
+        {
+            "question_id": "IT02_SUB_012",
+            "subtopic_id": "IT_02_09",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "What is the usable host range for 10.10.10.77/28?",
+            "options": {
+                "A": "10.10.10.64 through 10.10.10.79",
+                "B": "10.10.10.65 through 10.10.10.78",
+                "C": "10.10.10.77 through 10.10.10.92",
+                "D": "10.10.10.81 through 10.10.10.94"
+            },
+            "correct_option": "B",
+            "correct_answer": "10.10.10.65 through 10.10.10.78",
+            "explanation": "For /28, the block size is 16. The containing subnet is 10.10.10.64-79, making the usable range .65-.78.",
+            "concept_tags": [
+                "usable host range",
+                "network and broadcast"
+            ],
+            "estimated_time_seconds": 55
+        },
+        {
+            "question_id": "IT02_SUB_013",
+            "subtopic_id": "IT_02_09",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Which is the smallest prefix that supports at least 50 usable hosts?",
+            "options": {
+                "A": "/25",
+                "B": "/26",
+                "C": "/27",
+                "D": "/28"
+            },
+            "correct_option": "B",
+            "correct_answer": "/26",
+            "explanation": "A /27 supplies only 30 usable hosts. A /26 supplies 62 usable hosts and is the smallest suitable network.",
+            "concept_tags": [
+                "host requirement",
+                "prefix selection"
+            ],
+            "estimated_time_seconds": 45
+        },
+        {
+            "question_id": "IT02_SUB_014",
+            "subtopic_id": "IT_02_09",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Which is the smallest prefix that supports at least 500 usable hosts?",
+            "options": {
+                "A": "/21",
+                "B": "/22",
+                "C": "/23",
+                "D": "/24"
+            },
+            "correct_option": "C",
+            "correct_answer": "/23",
+            "explanation": "A /24 provides 254 usable hosts, which is insufficient. A /23 provides 510 usable hosts.",
+            "concept_tags": [
+                "host requirement",
+                "/23"
+            ],
+            "estimated_time_seconds": 45
+        },
+        {
+            "question_id": "IT02_SUB_015",
+            "subtopic_id": "IT_02_09",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Are 10.1.1.65/26 and 10.1.1.120/26 in the same subnet?",
+            "options": {
+                "A": "Yes, both belong to 10.1.1.0/26",
+                "B": "Yes, both belong to 10.1.1.64/26",
+                "C": "No, the first belongs to 10.1.1.64/26 and the second to 10.1.1.128/26",
+                "D": "No, because they have different host portions"
+            },
+            "correct_option": "B",
+            "correct_answer": "Yes, both belong to 10.1.1.64/26",
+            "explanation": "A /26 has blocks of 64. Both 65 and 120 fall within the 64-127 subnet.",
+            "concept_tags": [
+                "same subnet",
+                "/26"
+            ],
+            "estimated_time_seconds": 50
+        },
+        {
+            "question_id": "IT02_SUB_016",
+            "subtopic_id": "IT_02_09",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "What is the network address of 192.168.2.250/29?",
+            "options": {
+                "A": "192.168.2.240",
+                "B": "192.168.2.248",
+                "C": "192.168.2.249",
+                "D": "192.168.2.255"
+            },
+            "correct_option": "B",
+            "correct_answer": "192.168.2.248",
+            "explanation": "A /29 has block size 8. The address 250 lies in the 248-255 block.",
+            "concept_tags": [
+                "network address",
+                "/29"
+            ],
+            "estimated_time_seconds": 50
+        },
+        {
+            "question_id": "IT02_SUB_017",
+            "subtopic_id": "IT_02_09",
+            "difficulty": "hard",
+            "question_type": "single_correct_mcq",
+            "question": "What is the broadcast address of 10.20.140.7/18?",
+            "options": {
+                "A": "10.20.127.255",
+                "B": "10.20.159.255",
+                "C": "10.20.191.255",
+                "D": "10.20.255.255"
+            },
+            "correct_option": "C",
+            "correct_answer": "10.20.191.255",
+            "explanation": "A /18 mask is 255.255.192.0, giving third-octet blocks of 64. The value 140 belongs to the 128-191 block.",
+            "concept_tags": [
+                "broadcast address",
+                "third-octet subnetting",
+                "/18"
+            ],
+            "estimated_time_seconds": 60
+        },
+        {
+            "question_id": "IT02_SUB_018",
+            "subtopic_id": "IT_02_09",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "How many /27 subnets can be created from one /24 network?",
+            "options": {
+                "A": "4",
+                "B": "8",
+                "C": "16",
+                "D": "32"
+            },
+            "correct_option": "B",
+            "correct_answer": "8",
+            "explanation": "Three additional subnet bits are used because 27 - 24 = 3. Therefore, 2^3 = 8 subnets are created.",
+            "concept_tags": [
+                "number of subnets",
+                "borrowed bits"
+            ],
+            "estimated_time_seconds": 35
+        },
+        {
+            "question_id": "IT02_SUB_019",
+            "subtopic_id": "IT_02_09",
+            "difficulty": "hard",
+            "question_type": "single_correct_mcq",
+            "question": "What is the network address of 172.20.200.15/19?",
+            "options": {
+                "A": "172.20.160.0",
+                "B": "172.20.192.0",
+                "C": "172.20.200.0",
+                "D": "172.20.224.0"
+            },
+            "correct_option": "B",
+            "correct_answer": "172.20.192.0",
+            "explanation": "A /19 mask is 255.255.224.0, giving a third-octet block size of 32. The value 200 lies in the 192-223 block.",
+            "concept_tags": [
+                "network address",
+                "third-octet subnetting",
+                "/19"
+            ],
+            "estimated_time_seconds": 60
+        },
+        {
+            "question_id": "IT02_SUB_020",
+            "subtopic_id": "IT_02_09",
+            "difficulty": "hard",
+            "question_type": "single_correct_mcq",
+            "question": "What is the usable host range for 172.16.35.123/20?",
+            "options": {
+                "A": "172.16.16.1 through 172.16.31.254",
+                "B": "172.16.32.1 through 172.16.47.254",
+                "C": "172.16.35.1 through 172.16.35.254",
+                "D": "172.16.32.0 through 172.16.47.255"
+            },
+            "correct_option": "B",
+            "correct_answer": "172.16.32.1 through 172.16.47.254",
+            "explanation": "For /20, the third-octet block size is 16. The value 35 belongs to the 32-47 block. Excluding the network and broadcast addresses gives .32.1 through .47.254.",
+            "concept_tags": [
+                "usable host range",
+                "/20",
+                "third-octet subnetting"
+            ],
+            "estimated_time_seconds": 60
+        },
+        {
+            "question_id": "IT02_SUB_021",
+            "subtopic_id": "IT_02_09",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "What is the broadcast address of 192.168.10.190/26?",
+            "options": {
+                "A": "192.168.10.127",
+                "B": "192.168.10.190",
+                "C": "192.168.10.191",
+                "D": "192.168.10.255"
+            },
+            "correct_option": "C",
+            "correct_answer": "192.168.10.191",
+            "explanation": "A /26 has block size 64. The value 190 belongs to the 128-191 block, whose broadcast address is .191.",
+            "concept_tags": [
+                "broadcast address",
+                "/26"
+            ],
+            "estimated_time_seconds": 50
+        },
+        {
+            "question_id": "IT02_SUB_022",
+            "subtopic_id": "IT_02_09",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "What is the last usable host address in the subnet 192.168.10.128/27?",
+            "options": {
+                "A": "192.168.10.157",
+                "B": "192.168.10.158",
+                "C": "192.168.10.159",
+                "D": "192.168.10.160"
+            },
+            "correct_option": "B",
+            "correct_answer": "192.168.10.158",
+            "explanation": "The subnet range is .128-.159. The broadcast is .159, so the last usable host is .158.",
+            "concept_tags": [
+                "last usable host",
+                "/27"
+            ],
+            "estimated_time_seconds": 45
+        },
+        {
+            "question_id": "IT02_SUB_023",
+            "subtopic_id": "IT_02_09",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Which pair belongs to the same /28 subnet?",
+            "options": {
+                "A": "192.168.1.15 and 192.168.1.16",
+                "B": "192.168.1.17 and 192.168.1.30",
+                "C": "192.168.1.30 and 192.168.1.32",
+                "D": "192.168.1.47 and 192.168.1.48"
+            },
+            "correct_option": "B",
+            "correct_answer": "192.168.1.17 and 192.168.1.30",
+            "explanation": "A /28 uses blocks of 16. Both 17 and 30 belong to the 16-31 block.",
+            "concept_tags": [
+                "same subnet",
+                "/28"
+            ],
+            "estimated_time_seconds": 55
+        },
+        {
+            "question_id": "IT02_SUB_024",
+            "subtopic_id": "IT_02_09",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "How many total addresses are present in a /22 network?",
+            "options": {
+                "A": "512",
+                "B": "1022",
+                "C": "1024",
+                "D": "2048"
+            },
+            "correct_option": "C",
+            "correct_answer": "1024",
+            "explanation": "A /22 leaves 10 host bits, producing 2^10 = 1024 total addresses.",
+            "concept_tags": [
+                "total addresses",
+                "/22"
+            ],
+            "estimated_time_seconds": 30
+        },
+        {
+            "question_id": "IT02_SUB_025",
+            "subtopic_id": "IT_02_09",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "How many /22 subnets can be created from a classful Class B /16 network?",
+            "options": {
+                "A": "16",
+                "B": "32",
+                "C": "64",
+                "D": "128"
+            },
+            "correct_option": "C",
+            "correct_answer": "64",
+            "explanation": "Six bits are borrowed because 22 - 16 = 6. The number of subnets is 2^6 = 64.",
+            "concept_tags": [
+                "borrowed bits",
+                "number of subnets",
+                "classful subnetting"
+            ],
+            "estimated_time_seconds": 45
+        },
+        {
+            "question_id": "IT02_SUB_026",
+            "subtopic_id": "IT_02_09",
+            "difficulty": "hard",
+            "question_type": "single_correct_mcq",
+            "question": "A company owns 192.168.8.0/24 through 192.168.11.0/24. Which route summarizes all four networks?",
+            "options": {
+                "A": "192.168.8.0/21",
+                "B": "192.168.8.0/22",
+                "C": "192.168.8.0/23",
+                "D": "192.168.11.0/22"
+            },
+            "correct_option": "B",
+            "correct_answer": "192.168.8.0/22",
+            "explanation": "Four contiguous /24 networks require two fewer prefix bits, giving /22. The starting third octet 8 is aligned to a /22 boundary.",
+            "concept_tags": [
+                "route aggregation",
+                "CIDR summarization"
+            ],
+            "estimated_time_seconds": 60
+        },
+        {
+            "question_id": "IT02_SUB_027",
+            "subtopic_id": "IT_02_09",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "What is the network address produced by applying 255.255.255.192 to 192.168.1.70?",
+            "options": {
+                "A": "192.168.1.0",
+                "B": "192.168.1.64",
+                "C": "192.168.1.70",
+                "D": "192.168.1.127"
+            },
+            "correct_option": "B",
+            "correct_answer": "192.168.1.64",
+            "explanation": "The mask is /26, which creates blocks of 64. A bitwise AND places address 70 in network 64.",
+            "concept_tags": [
+                "binary AND",
+                "network address"
+            ],
+            "estimated_time_seconds": 50
+        },
+        {
+            "question_id": "IT02_SUB_028",
+            "subtopic_id": "IT_02_09",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "What is the block size for the subnet mask 255.255.255.224?",
+            "options": {
+                "A": "16",
+                "B": "32",
+                "C": "64",
+                "D": "224"
+            },
+            "correct_option": "B",
+            "correct_answer": "32",
+            "explanation": "Block size is 256 - 224 = 32.",
+            "concept_tags": [
+                "block size",
+                "subnet mask"
+            ],
+            "estimated_time_seconds": 25
+        },
+        {
+            "question_id": "IT02_SUB_029",
+            "subtopic_id": "IT_02_09",
+            "difficulty": "hard",
+            "question_type": "single_correct_mcq",
+            "question": "Which subnet contains the host 192.168.100.201/27?",
+            "options": {
+                "A": "192.168.100.160/27",
+                "B": "192.168.100.192/27",
+                "C": "192.168.100.200/27",
+                "D": "192.168.100.224/27"
+            },
+            "correct_option": "B",
+            "correct_answer": "192.168.100.192/27",
+            "explanation": "A /27 has block size 32. The fourth-octet blocks include 160-191, 192-223 and 224-255. Address 201 is in the 192-223 block.",
+            "concept_tags": [
+                "subnet identification",
+                "/27"
+            ],
+            "estimated_time_seconds": 60
+        },
+        {
+            "question_id": "IT02_SUB_030",
+            "subtopic_id": "IT_02_09",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "A /24 network is divided into /26 subnets. How many subnets and traditionally usable hosts per subnet are produced?",
+            "options": {
+                "A": "2 subnets and 126 hosts",
+                "B": "4 subnets and 62 hosts",
+                "C": "8 subnets and 30 hosts",
+                "D": "16 subnets and 14 hosts"
+            },
+            "correct_option": "B",
+            "correct_answer": "4 subnets and 62 hosts",
+            "explanation": "Two bits are borrowed, producing 4 subnets. Six host bits remain, producing 64 total and 62 traditionally usable addresses per subnet.",
+            "concept_tags": [
+                "number of subnets",
+                "usable hosts"
+            ],
+            "estimated_time_seconds": 50
+        },
+        {
+            "question_id": "IT02_SUB_031",
+            "subtopic_id": "IT_02_09",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Which is the smallest subnet that can accommodate 100 usable hosts?",
+            "options": {
+                "A": "255.255.255.0",
+                "B": "255.255.255.128",
+                "C": "255.255.255.192",
+                "D": "255.255.255.224"
+            },
+            "correct_option": "B",
+            "correct_answer": "255.255.255.128",
+            "explanation": "A /25 mask provides 126 usable hosts. A /26 provides only 62, so 255.255.255.128 is the smallest suitable mask.",
+            "concept_tags": [
+                "host requirement",
+                "subnet-mask selection"
+            ],
+            "estimated_time_seconds": 45
+        },
+        {
+            "question_id": "IT02_SUB_032",
+            "subtopic_id": "IT_02_09",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Which statement about /31 and /32 is correct?",
+            "options": {
+                "A": "/31 always provides two traditional broadcast-capable LAN hosts",
+                "B": "/32 represents an entire Class C network",
+                "C": "/31 can be used on point-to-point links, while /32 identifies one address",
+                "D": "/31 and /32 both have subnet mask 255.255.255.252"
+            },
+            "correct_option": "C",
+            "correct_answer": "/31 can be used on point-to-point links, while /32 identifies one address",
+            "explanation": "A /31 contains two addresses and is used in point-to-point contexts. A /32 identifies one IPv4 address or host route.",
+            "concept_tags": [
+                "/31",
+                "/32",
+                "point-to-point"
+            ],
+            "estimated_time_seconds": 45
+        },
+        {
+            "question_id": "IT02_SUB_033",
+            "subtopic_id": "IT_02_10",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "Which IPv6 address represents loopback?",
+            "options": {
+                "A": "::",
+                "B": "::1",
+                "C": "fe80::1",
+                "D": "ff00::1"
+            },
+            "correct_option": "B",
+            "correct_answer": "::1",
+            "explanation": "::1 is the IPv6 loopback address. The address :: is unspecified.",
+            "concept_tags": [
+                "IPv6",
+                "loopback"
+            ],
+            "estimated_time_seconds": 20
+        },
+        {
+            "question_id": "IT02_SUB_034",
+            "subtopic_id": "IT_02_10",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "Which prefix identifies IPv6 link-local addresses?",
+            "options": {
+                "A": "2000::/3",
+                "B": "fc00::/7",
+                "C": "fe80::/10",
+                "D": "ff00::/8"
+            },
+            "correct_option": "C",
+            "correct_answer": "fe80::/10",
+            "explanation": "IPv6 link-local unicast addresses use the fe80::/10 prefix.",
+            "concept_tags": [
+                "IPv6 link-local",
+                "IPv6 prefixes"
+            ],
+            "estimated_time_seconds": 25
+        },
+        {
+            "question_id": "IT02_SUB_035",
+            "subtopic_id": "IT_02_10",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "Which communication type is not used by IPv6?",
+            "options": {
+                "A": "Unicast",
+                "B": "Multicast",
+                "C": "Anycast",
+                "D": "Broadcast"
+            },
+            "correct_option": "D",
+            "correct_answer": "Broadcast",
+            "explanation": "IPv6 does not use broadcast. It uses unicast, multicast and anycast delivery.",
+            "concept_tags": [
+                "IPv6",
+                "broadcast"
+            ],
+            "estimated_time_seconds": 20
+        },
+        {
+            "question_id": "IT02_SUB_036",
+            "subtopic_id": "IT_02_10",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Which is the correctly compressed form of 2001:0db8:0000:0000:0000:ff00:0042:8329?",
+            "options": {
+                "A": "2001:db8::ff00:42:8329",
+                "B": "2001::db8::ff00:42:8329",
+                "C": "2001:db8:ff00::42:8329",
+                "D": "2001:0db8:0:0:0:ff00:0042"
+            },
+            "correct_option": "A",
+            "correct_answer": "2001:db8::ff00:42:8329",
+            "explanation": "Leading zeros may be removed, and one continuous sequence of zero groups may be represented by ::. The double-colon abbreviation may appear only once.",
+            "concept_tags": [
+                "IPv6 compression",
+                "IPv6 notation"
+            ],
+            "estimated_time_seconds": 45
+        },
+        {
+            "question_id": "IT02_SUB_037",
+            "subtopic_id": "IT_02_10",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "Which NAT method enables many private hosts to share one public IPv4 address by using different port numbers?",
+            "options": {
+                "A": "Static NAT",
+                "B": "Dynamic NAT",
+                "C": "PAT",
+                "D": "Route aggregation"
+            },
+            "correct_option": "C",
+            "correct_answer": "PAT",
+            "explanation": "Port Address Translation distinguishes multiple internal sessions by translating transport-layer port numbers.",
+            "concept_tags": [
+                "PAT",
+                "NAT overload",
+                "port translation"
+            ],
+            "estimated_time_seconds": 25
+        },
+        {
+            "question_id": "IT02_SUB_038",
+            "subtopic_id": "IT_02_10",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "A router contains routes 10.0.0.0/8, 10.20.0.0/16, 10.20.30.0/24 and 0.0.0.0/0. Which route will it select for destination 10.20.30.50?",
+            "options": {
+                "A": "0.0.0.0/0",
+                "B": "10.0.0.0/8",
+                "C": "10.20.0.0/16",
+                "D": "10.20.30.0/24"
+            },
+            "correct_option": "D",
+            "correct_answer": "10.20.30.0/24",
+            "explanation": "Routers use longest-prefix matching. Although all four routes match the destination, /24 is the longest and most specific matching prefix.",
+            "concept_tags": [
+                "routing",
+                "longest-prefix matching"
+            ],
+            "estimated_time_seconds": 35
+        },
+        {
+            "question_id": "IT02_SUB_039",
+            "subtopic_id": "IT_02_10",
+            "difficulty": "easy",
+            "question_type": "single_correct_mcq",
+            "question": "Which routing protocol uses hop count as its metric and treats a hop count of 16 as unreachable?",
+            "options": {
+                "A": "OSPF",
+                "B": "RIP",
+                "C": "BGP",
+                "D": "ARP"
+            },
+            "correct_option": "B",
+            "correct_answer": "RIP",
+            "explanation": "RIP is a distance-vector routing protocol that uses hop count. Its maximum usable hop count is 15, while 16 represents an unreachable network.",
+            "concept_tags": [
+                "RIP",
+                "hop count",
+                "routing protocols"
+            ],
+            "estimated_time_seconds": 25
+        },
+        {
+            "question_id": "IT02_SUB_040",
+            "subtopic_id": "IT_02_10",
+            "difficulty": "moderate",
+            "question_type": "single_correct_mcq",
+            "question": "Which routing-protocol classification is correct?",
+            "options": {
+                "A": "RIP is link-state, OSPF is path-vector and BGP is distance-vector",
+                "B": "RIP is distance-vector, OSPF is link-state and BGP is path-vector",
+                "C": "RIP is path-vector, OSPF is distance-vector and BGP is link-state",
+                "D": "RIP, OSPF and BGP are all link-state protocols"
+            },
+            "correct_option": "B",
+            "correct_answer": "RIP is distance-vector, OSPF is link-state and BGP is path-vector",
+            "explanation": "RIP is a distance-vector IGP, OSPF is a link-state IGP, and BGP is a path-vector protocol used between autonomous systems.",
+            "concept_tags": [
+                "RIP",
+                "OSPF",
+                "BGP",
+                "routing-protocol classification"
+            ],
+            "estimated_time_seconds": 35
+        }
+    ],
+    "result_tracking_schema": {
+        "attempted": "boolean",
+        "selected_option": "A|B|C|D|null",
+        "is_correct": "boolean|null",
+        "marked_for_review": "boolean",
+        "was_guessed": "boolean",
+        "guessed_correct": "boolean",
+        "confidence": "low|medium|high|null",
+        "time_seconds": "integer|null",
+        "error_type": "concept_gap|recall_failure|mask_conversion_error|block_size_error|host_broadcast_confusion|range_selection_error|arithmetic_error|reading_error|time_pressure_error|guessing_error|null",
+        "review_notes": "string|null",
+        "retest_required": "boolean"
+    },
+    "analysis_requirements": [
+        "Calculate overall accuracy from attempted questions.",
+        "Calculate accuracy separately for IT_02_08, IT_02_09 and IT_02_10.",
+        "Calculate average time per attempted question.",
+        "Flag every basic CIDR question taking more than 60 seconds.",
+        "Review every wrong answer.",
+        "Review every guessed-correct answer.",
+        "Prioritize high-confidence wrong answers.",
+        "Schedule weak concepts for D+1, D+3 and D+7 revision."
+    ],
+    "completion_gate": [
+        "Attempt 30 selected questions in 30 minutes.",
+        "Score at least 26 correct if all 30 questions are attempted.",
+        "Solve basic CIDR questions within 60 seconds.",
+        "Reach at least 85 percent overall accuracy.",
+        "Reach approximately 90 percent accuracy on direct facts.",
+        "Review every wrong and guessed-correct response.",
+        "Update the Day 4 error log and spaced-revision schedule."
+    ]
+}
