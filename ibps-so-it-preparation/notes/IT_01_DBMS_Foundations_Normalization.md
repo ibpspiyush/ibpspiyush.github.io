@@ -1,1 +1,1746 @@
-# DBMS Foundations, Functional Dependencies and Normalization\n\n**Topic ID:** `IT_01`  \n**Covered subtopics:** `IT_01_01` to `IT_01_07`  \n**Exam:** IBPS SO IT Officer Scale-I  \n**Purpose:** Concise first-pass notes for conceptual MCQs, dependency analysis and normalization problems.\n\n---\n\n## 1. DBMS Fundamentals\n\nA **Database Management System (DBMS)** is software used to define, create, store, retrieve, update and control access to data.\n\nA database stores related data systematically, while a DBMS provides the mechanisms needed to manage that data.\n\n### DBMS responsibilities\n\n- **Data definition:** Creating schemas, tables, constraints and relationships.\n- **Data manipulation:** Inserting, updating, deleting and retrieving records.\n- **Security:** Controlling access through authentication and authorization.\n- **Integrity:** Ensuring that stored data follows defined rules.\n- **Concurrency control:** Coordinating simultaneous database operations.\n- **Recovery:** Restoring consistent data after a failure.\n- **Data independence:** Allowing changes at one schema level without unnecessarily affecting higher levels.\n\n### DBMS versus file system\n\n| Basis | File system | DBMS |\n|---|---|---|\n| Redundancy | Usually higher | Controlled |\n| Consistency | Difficult to maintain | Enforced using centralized rules |\n| Concurrency | Limited control | Transaction and locking support |\n| Security | Primarily file-level | Fine-grained access control |\n| Integrity | Application-dependent | Constraints supported |\n| Recovery | Usually manual or limited | Backup, logging and recovery mechanisms |\n| Data independence | Weak | Supported through schema levels |\n| Query capability | Custom programs required | Declarative query languages available |\n\n**Exam trap:** A DBMS reduces redundancy, but it does not necessarily eliminate every duplicate value. Some redundancy may be intentional for performance or availability.\n\n---\n\n## 2. Data Abstraction\n\nData abstraction hides unnecessary implementation details from users.\n\nThe three principal abstraction levels are:\n\n1. **Physical level**\n2. **Logical level**\n3. **View level**\n\n### Physical or internal level\n\nThe physical level describes **how data is actually stored**.\n\nIt may include:\n\n- File organization\n- Record placement\n- Indexes\n- Storage blocks\n- Access paths\n- Compression and partitioning details\n\n### Logical or conceptual level\n\nThe logical level describes **what data is stored and how different data items are related**.\n\nIt includes:\n\n- Entities\n- Attributes\n- Relationships\n- Tables\n- Constraints\n- Overall database structure\n\n### View or external level\n\nThe view level describes the **portion of the database visible to a particular user or application**.\n\nDifferent users may have different views of the same conceptual database.\n\n### Quick comparison\n\n| Level | Main question | Example |\n|---|---|---|\n| Physical | How is data stored? | Index, data page, file organization |\n| Logical | What is stored? | Employee relation and its attributes |\n| View | What can a user see? | Payroll view visible only to HR |\n\n**Memory rule:** Physical means *how*, logical means *what*, and view means *which portion*.\n\n---\n\n## 3. Three-Schema Architecture\n\nThe ANSI/SPARC architecture separates a database into three schemas.\n\n```text\nExternal schemas\n       |\n       v\nConceptual schema\n       |\n       v\n Internal schema\n       |\n       v\n Physical storage\n```\n\n### External schema\n\nAn external schema defines a user-specific database view. A database may have multiple external schemas.\n\n### Conceptual schema\n\nThe conceptual schema defines the complete logical structure of the database. There is normally one global conceptual schema for the database.\n\n### Internal schema\n\nThe internal schema defines storage structures, file organizations and access paths.\n\n### Mappings\n\nTwo important mappings connect these schemas:\n\n- **External-conceptual mapping:** Connects user views with the conceptual schema.\n- **Conceptual-internal mapping:** Connects the logical structure with physical storage.\n\nThese mappings help provide data independence.\n\n---\n\n## 4. Data Independence\n\n**Data independence** is the ability to modify one schema level without requiring unnecessary changes at the next higher level.\n\n### Physical data independence\n\nPhysical data independence allows the **internal schema** to change without changing the conceptual schema or application programs.\n\nExamples:\n\n- Creating or removing an index\n- Changing file organization\n- Moving data to different storage\n- Changing block size\n- Introducing partitioning without changing the logical model\n\n### Logical data independence\n\nLogical data independence allows the **conceptual schema** to change without changing external schemas or application programs.\n\nExamples:\n\n- Adding a new attribute\n- Adding a new relation\n- Splitting an existing relation while preserving compatible views\n- Modifying a relationship at the logical level\n\n### Comparison\n\n| Property | Physical data independence | Logical data independence |\n|---|---|---|\n| Changed level | Internal schema | Conceptual schema |\n| Protected level | Conceptual and external levels | External schemas and applications |\n| Typical change | Index or file organization | Table, attribute or relationship |\n| Relative difficulty | Easier to achieve | Harder to achieve |\n\n**Exam trap:** Logical data independence is generally harder to achieve because applications and views often depend directly on the logical structure.\n\n---\n\n## 5. Database Models\n\nA **data model** defines the concepts used to describe data, relationships and constraints.\n\nCommon models include:\n\n- **Hierarchical model:** Organizes records as a tree.\n- **Network model:** Supports graph-like records with multiple parent relationships.\n- **Relational model:** Organizes data into relations or tables.\n- **Entity-relationship model:** Represents a database conceptually using entities, attributes and relationships.\n- **Object-oriented model:** Stores data as objects with state and behavior.\n\nFor most IBPS-level questions, the **relational model and ER model** are the most important.\n\n---\n\n# ER Model\n\n## 6. Entity and Entity Set\n\nAn **entity** is a distinguishable real-world object about which data is stored.\n\nExamples:\n\n- A particular customer\n- A particular bank account\n- A specific employee\n\nAn **entity set** is a collection of similar entities.\n\nExamples:\n\n- All customers\n- All accounts\n- All employees\n\n### Strong entity\n\nA strong entity has its own primary key and can be uniquely identified independently.\n\n### Weak entity\n\nA weak entity:\n\n- Does not have a complete key of its own.\n- Depends on an owner or strong entity for identification.\n- Has a **partial key**, also called a discriminator.\n- Participates totally in its identifying relationship.\n\nThe key of a weak entity is usually formed by combining:\n\n```text\nOwner entity's primary key + weak entity's partial key\n```\n\n**Exam trap:** A weak entity may have attributes, including a partial key, but it lacks a sufficient independent primary key.\n\n---\n\n## 7. Attributes\n\nAn **attribute** represents a property of an entity or relationship.\n\n### Simple attribute\n\nA simple or atomic attribute cannot be meaningfully divided.\n\nExample: `Salary`\n\n### Composite attribute\n\nA composite attribute can be divided into smaller components.\n\nExample:\n\n```text\nAddress -> House number, Street, City, PIN code\n```\n\n### Single-valued attribute\n\nA single-valued attribute has one value for an entity.\n\nExample: `DateOfBirth`\n\n### Multivalued attribute\n\nA multivalued attribute may have multiple values for one entity.\n\nExample: `PhoneNumber`\n\nIn ER notation, a multivalued attribute is represented by a **double ellipse**.\n\n### Derived attribute\n\nA derived attribute is computed from other attributes.\n\nExample:\n\n```text\nAge derived from DateOfBirth\n```\n\nA derived attribute is generally shown using a **dashed ellipse**.\n\n### Key attribute\n\nA key attribute uniquely identifies entities in an entity set. It is generally underlined in an ER diagram.\n\n### Stored versus derived attributes\n\nA stored attribute is physically retained, while a derived attribute is calculated when required.\n\n**Common trap:** Composite and multivalued describe different properties. An address can be composite but single-valued; phone numbers can be simple but multivalued.\n\n---\n\n## 8. Relationships\n\nA **relationship** represents an association among entities.\n\nExamples:\n\n- Customer owns Account.\n- Employee works for Department.\n- Student enrolls in Course.\n\nA **relationship set** is a collection of similar relationships.\n\n### Relationship degree\n\nThe degree of a relationship is the number of participating entity sets.\n\n| Degree | Name | Example |\n|---:|---|---|\n| 1 | Unary or recursive | Employee supervises Employee |\n| 2 | Binary | Customer owns Account |\n| 3 | Ternary | Supplier supplies Part to Project |\n\n**Exam trap:** The degree of a relationship is not the same as the degree of a relation. In the relational model, degree means the number of attributes.\n\n---\n\n## 9. Cardinality Ratios\n\nCardinality describes the maximum number of entities that may participate in a relationship.\n\n### One-to-one\n\nEach entity in one set is related to at most one entity in the other set, and vice versa.\n\n```text\nPerson 1 ----- 1 Passport\n```\n\n### One-to-many\n\nOne entity from the first set may be associated with multiple entities from the second set.\n\n```text\nDepartment 1 ----- N Employee\n```\n\n### Many-to-one\n\nMultiple entities from the first set may be associated with one entity in the second set.\n\n```text\nEmployee N ----- 1 Department\n```\n\n### Many-to-many\n\nMultiple entities on both sides may be associated.\n\n```text\nStudent M ----- N Course\n```\n\nA many-to-many relationship is usually implemented using an **associative or junction relation** containing foreign keys from both participating relations.\n\n---\n\n## 10. Participation Constraints\n\nParticipation specifies the minimum participation of an entity set in a relationship.\n\n### Total participation\n\nEvery entity in the entity set must participate in the relationship.\n\nIt is represented by a **double line** in traditional ER notation.\n\nExample: Every dependent must be related to an employee.\n\n### Partial participation\n\nSome entities may not participate in the relationship.\n\nIt is represented by a **single line**.\n\n### Cardinality versus participation\n\n| Constraint | Describes |\n|---|---|\n| Cardinality | Maximum participation |\n| Participation | Minimum participation |\n\n**Exam trap:** One-to-many describes maximum participation, whereas total or partial describes minimum participation.\n\n---\n\n## 11. Generalization, Specialization and Aggregation\n\n### Specialization\n\nSpecialization is a **top-down** process in which a general entity is divided into more specific subentities.\n\n```text\nEmployee\n  -> Manager\n  -> Engineer\n```\n\n### Generalization\n\nGeneralization is a **bottom-up** process in which similar lower-level entities are combined into a general supertype.\n\n```text\nSavingsAccount + CurrentAccount -> Account\n```\n\n### Inheritance\n\nSubentities inherit attributes and relationships from their superentity.\n\n### Disjoint versus overlapping\n\n- **Disjoint:** An entity may belong to only one subtype.\n- **Overlapping:** An entity may belong to more than one subtype.\n\n### Total versus partial specialization\n\n- **Total specialization:** Every supertype entity must belong to at least one subtype.\n- **Partial specialization:** A supertype entity may belong to no subtype.\n\n### Aggregation\n\nAggregation treats a relationship set as a higher-level entity so that it can participate in another relationship.\n\n**Memory rule:** Specialization splits; generalization combines.\n\n---\n\n# Relational Model\n\n## 12. Relational Terminology\n\nA **relation** is a table-like logical structure consisting of tuples and attributes.\n\n| Relational term | Common equivalent |\n|---|---|\n| Relation | Table |\n| Tuple | Row or record |\n| Attribute | Column or field |\n| Domain | Set of permitted values |\n| Relation schema | Relation name plus attribute definitions |\n| Relation instance | Current set of tuples |\n| Degree or arity | Number of attributes |\n| Cardinality | Number of tuples |\n\nSuppose:\n\n```text\nEMPLOYEE(EmpID, Name, Department, Salary)\n```\n\nIf the relation contains 100 tuples:\n\n- Degree = 4\n- Cardinality = 100\n\n**Exam trap:** In an ER relationship, cardinality means one-to-one, one-to-many and similar participation limits. In a relation, cardinality means the number of tuples.\n\n---\n\n## 13. Properties of a Relation\n\nUnder the formal relational model:\n\n- Each cell contains one atomic value.\n- Values in a column come from the same domain.\n- Attribute names within a relation are distinct.\n- Duplicate tuples are not allowed.\n- Tuple order has no logical significance.\n- Attribute order has no logical significance.\n- A relation represents a set of tuples.\n\nPractical SQL tables can behave differently because SQL may permit duplicate rows unless constraints or `DISTINCT` are used. Relational theory and SQL implementation should not be treated as perfectly identical.\n\n---\n\n## 14. Schema, Instance and Database State\n\n### Relation schema\n\nA relation schema describes the relation's structure.\n\nExample:\n\n```text\nSTUDENT(StudentID, Name, CourseID)\n```\n\n### Relation instance\n\nA relation instance is the actual set of tuples present at a particular time.\n\n### Database schema\n\nThe database schema is the overall logical design and changes relatively infrequently.\n\n### Database state\n\nThe database state is the current content of the database and changes as operations are performed.\n\n**Memory rule:** Schema is the design; instance or state is the current data.\n\n---\n\n## 15. NULL Values\n\nA `NULL` value may represent:\n\n- Unknown information\n- Unavailable information\n- Not-yet-recorded information\n- Inapplicable information\n\n`NULL` is not automatically equivalent to:\n\n- Zero\n- An empty string\n- False\n- A blank character\n\nIn SQL, comparisons involving `NULL` use three-valued logic and often produce `UNKNOWN`. SQL-related details are covered more fully in the Day 2 notes.\n\n---\n\n# Keys\n\n## 16. Super Key\n\nA **super key** is any set of one or more attributes that uniquely identifies each tuple in a relation.\n\nIf `EmpID` uniquely identifies employees, then all of these may be super keys:\n\n```text\n{EmpID}\n{EmpID, Name}\n{EmpID, Department}\n```\n\nA super key may contain unnecessary attributes.\n\n---\n\n## 17. Candidate Key\n\nA **candidate key** is a minimal super key.\n\nIt must satisfy:\n\n1. **Uniqueness:** It uniquely identifies every tuple.\n2. **Minimality:** Removing any attribute destroys uniqueness.\n\nA relation may have multiple candidate keys.\n\n**Exam trap:** Minimal does not mean the fewest characters or smallest numeric value. It means no proper subset remains a super key.\n\n---\n\n## 18. Primary and Alternate Keys\n\nA **primary key** is the candidate key selected as the principal identifier.\n\nProperties normally expected from a primary key:\n\n- Unique\n- Not `NULL`\n- Stable\n- Minimal\n\nCandidate keys not selected as the primary key are called **alternate keys**.\n\n```text\nCandidate keys = Primary key + Alternate keys\n```\n\n---\n\n## 19. Composite Key\n\nA **composite key** contains more than one attribute.\n\nExample:\n\n```text\nENROLLMENT(StudentID, CourseID, Semester)\n```\n\nIf a student can enroll in a course once per semester, the key may be:\n\n```text\n{StudentID, CourseID, Semester}\n```\n\nA composite key can be a candidate key, primary key, alternate key or foreign key, depending on its role.\n\n---\n\n## 20. Foreign Key\n\nA **foreign key** is an attribute or set of attributes in one relation that references a candidate key, usually the primary key, of another relation or sometimes the same relation.\n\nExample:\n\n```text\nDEPARTMENT(DeptID, DeptName)\nEMPLOYEE(EmpID, Name, DeptID)\n```\n\n`EMPLOYEE.DeptID` is a foreign key referencing `DEPARTMENT.DeptID`.\n\nImportant facts:\n\n- Foreign-key values may repeat.\n- A foreign key is not required to be unique.\n- A foreign key may be `NULL` unless prohibited by another constraint.\n- A foreign key may be composite.\n- A self-referencing foreign key is possible.\n\nExample of self-reference:\n\n```text\nEMPLOYEE(EmpID, Name, ManagerID)\n```\n\n`ManagerID` may reference `EmpID` in the same relation.\n\n---\n\n## 21. Surrogate and Natural Keys\n\n### Natural key\n\nA natural key uses attributes with real-world meaning.\n\nExamples:\n\n- Account number\n- Employee code\n- Email address, if guaranteed unique and stable\n\n### Surrogate key\n\nA surrogate key is an artificial identifier created specifically for the database.\n\nExamples:\n\n- Auto-incremented ID\n- Generated UUID\n\nA surrogate key can simplify references, but it does not automatically enforce the uniqueness of real-world business attributes. Such attributes may still need a `UNIQUE` constraint.\n\n---\n\n## 22. Prime and Non-Prime Attributes\n\nA **prime attribute** belongs to at least one candidate key.\n\nA **non-prime attribute** does not belong to any candidate key.\n\nThis distinction is essential for 2NF, 3NF and BCNF questions.\n\n**Exam trap:** A prime attribute need not belong to the selected primary key. Membership in any candidate key is sufficient.\n\n---\n\n## 23. Key Summary\n\n| Key | Definition |\n|---|---|\n| Super key | Any attribute set that uniquely identifies tuples |\n| Candidate key | Minimal super key |\n| Primary key | Chosen candidate key |\n| Alternate key | Candidate key not chosen as primary |\n| Composite key | Key containing multiple attributes |\n| Foreign key | Attribute set referencing a key in another or the same relation |\n| Natural key | Meaningful real-world identifier |\n| Surrogate key | Artificially generated identifier |\n\n---\n\n# Integrity Constraints\n\n## 24. Domain Constraint\n\nA domain constraint requires an attribute value to come from its permitted domain.\n\nA domain may define:\n\n- Data type\n- Range\n- Format\n- Permitted value set\n\nExamples:\n\n```text\nAge must be an integer from 18 to 60.\nStatus must be one of ACTIVE, INACTIVE or CLOSED.\n```\n\n---\n\n## 25. Key Constraint\n\nA key constraint requires candidate-key values to be unique.\n\nNo two distinct tuples can have the same value for a candidate key.\n\n---\n\n## 26. Entity Integrity\n\nThe **entity-integrity constraint** requires every component of a primary key to be non-`NULL`.\n\nReason: A primary key identifies each tuple. An unknown primary-key value would make identification unreliable.\n\n**Exam trap:** Entity integrity specifically concerns the primary key, not every attribute.\n\n---\n\n## 27. Referential Integrity\n\nReferential integrity requires each non-`NULL` foreign-key value to match an existing referenced key value.\n\nIf:\n\n```text\nEMPLOYEE.DeptID -> DEPARTMENT.DeptID\n```\n\nthen an employee's non-`NULL` `DeptID` must exist in `DEPARTMENT`.\n\nA valid foreign-key value is normally either:\n\n- A matching referenced-key value, or\n- `NULL`, when `NULL` is allowed\n\n---\n\n## 28. Cascading and Referential Actions\n\nWhen a referenced row is updated or deleted, the DBMS can apply a referential action.\n\n| Action | Effect |\n|---|---|\n| `CASCADE` | Propagates the update or deletion to referencing rows |\n| `SET NULL` | Sets the foreign-key value to `NULL` |\n| `SET DEFAULT` | Replaces the foreign-key value with its default |\n| `RESTRICT` | Rejects the operation when dependent rows exist |\n| `NO ACTION` | Requires the constraint to be satisfied; timing can depend on the DBMS |\n\n### Example\n\nIf a department is deleted:\n\n- `ON DELETE CASCADE`: Employees referencing it may also be deleted.\n- `ON DELETE SET NULL`: Their `DeptID` becomes `NULL`.\n- `ON DELETE RESTRICT`: Deletion is rejected while employees reference it.\n\n**Common trap:** `CASCADE` does not always mean update only. Separate actions can be specified for `ON UPDATE` and `ON DELETE`.\n\n---\n\n# Functional Dependencies\n\n## 29. Functional Dependency\n\nFor a relation schema `R`, a functional dependency:\n\n$$\nX \\rightarrow Y\n$$\n\nmeans that if two valid tuples agree on all attributes in `X`, they must also agree on all attributes in `Y`.\n\n`X` is called the **determinant**, and `Y` is functionally dependent on `X`.\n\nExample:\n\n$$\nEmployeeID \\rightarrow EmployeeName, Department\n$$\n\nThe dependency is a rule about all valid relation states, not merely a pattern noticed accidentally in the current sample data.\n\n---\n\n## 30. Trivial and Non-Trivial Dependencies\n\n### Trivial functional dependency\n\nA functional dependency is trivial when:\n\n$$\nY \\subseteq X\n$$\n\nExamples:\n\n$$\n\\{A,B\\} \\rightarrow A\n$$\n\n$$\n\\{A,B\\} \\rightarrow \\{A,B\\}\n$$\n\n### Non-trivial functional dependency\n\nA functional dependency is non-trivial when:\n\n$$\nY \\nsubseteq X\n$$\n\nExample:\n\n$$\nA \\rightarrow B\n$$\n\n### Completely non-trivial dependency\n\nA dependency is completely non-trivial when:\n\n$$\nX \\cap Y = \\varnothing\n$$\n\nExample:\n\n$$\n\\{A,B\\} \\rightarrow \\{C,D\\}\n$$\n\n---\n\n## 31. Full Functional Dependency\n\n`Y` is fully functionally dependent on `X` when:\n\n- $$X \\rightarrow Y$$ holds, and\n- No proper subset of `X` determines `Y`.\n\nExample:\n\n$$\n\\{StudentID, CourseID\\} \\rightarrow Grade\n$$\n\nIf neither `StudentID` nor `CourseID` alone determines `Grade`, then `Grade` is fully dependent on the composite determinant.\n\n---\n\n## 32. Partial Dependency\n\nA partial dependency exists when a non-prime attribute depends on a proper subset of a composite candidate key.\n\nSuppose:\n\n```text\nENROLLMENT(StudentID, CourseID, StudentName, CourseName, Grade)\n```\n\nCandidate key:\n\n$$\n\\{StudentID, CourseID\\}\n$$\n\nDependencies:\n\n$$\nStudentID \\rightarrow StudentName\n$$\n\n$$\nCourseID \\rightarrow CourseName\n$$\n\n$$\n\\{StudentID, CourseID\\} \\rightarrow Grade\n$$\n\n`StudentName` and `CourseName` are partially dependent on the composite key.\n\n**Key point:** Partial dependency is relevant when a candidate key is composite. A single-attribute key has no non-empty proper subset.\n\n---\n\n## 33. Transitive Dependency\n\nA transitive dependency occurs when one attribute determines another through an intermediate attribute.\n\nIf:\n\n$$\nX \\rightarrow Y\n$$\n\nand:\n\n$$\nY \\rightarrow Z\n$$\n\nthen:\n\n$$\nX \\rightarrow Z\n$$\n\nby transitivity.\n\nExample:\n\n$$\nEmployeeID \\rightarrow DeptID\n$$\n\n$$\nDeptID \\rightarrow DeptName\n$$\n\nTherefore:\n\n$$\nEmployeeID \\rightarrow DeptName\n$$\n\nFor 3NF analysis, the problematic pattern usually involves a non-prime attribute determining another non-prime attribute.\n\n---\n\n## 34. Armstrong's Axioms\n\nArmstrong's axioms are sound and complete inference rules for functional dependencies.\n\n### Reflexivity\n\nIf:\n\n$$\nY \\subseteq X\n$$\n\nthen:\n\n$$\nX \\rightarrow Y\n$$\n\n### Augmentation\n\nIf:\n\n$$\nX \\rightarrow Y\n$$\n\nthen:\n\n$$\nXZ \\rightarrow YZ\n$$\n\n### Transitivity\n\nIf:\n\n$$\nX \\rightarrow Y\n$$\n\nand:\n\n$$\nY \\rightarrow Z\n$$\n\nthen:\n\n$$\nX \\rightarrow Z\n$$\n\n### Derived rules\n\n#### Union\n\nIf:\n\n$$\nX \\rightarrow Y\n$$\n\nand:\n\n$$\nX \\rightarrow Z\n$$\n\nthen:\n\n$$\nX \\rightarrow YZ\n$$\n\n#### Decomposition\n\nIf:\n\n$$\nX \\rightarrow YZ\n$$\n\nthen:\n\n$$\nX \\rightarrow Y\n$$\n\nand:\n\n$$\nX \\rightarrow Z\n$$\n\n#### Pseudotransitivity\n\nIf:\n\n$$\nX \\rightarrow Y\n$$\n\nand:\n\n$$\nWY \\rightarrow Z\n$$\n\nthen:\n\n$$\nWX \\rightarrow Z\n$$\n\n---\n\n## 35. Attribute Closure\n\nThe closure of an attribute set `X`, written as:\n\n$$\nX^+\n$$\n\nis the set of all attributes functionally determined by `X` under a given set of dependencies.\n\n### Uses of closure\n\n- Checking whether `X` is a super key\n- Finding candidate keys\n- Testing whether a functional dependency is implied\n- Supporting normalization analysis\n\n### Closure procedure\n\n1. Initialize $$X^+ = X$$.\n2. Find every dependency $$A \\rightarrow B$$ for which $$A \\subseteq X^+$$.\n3. Add `B` to $$X^+$$.\n4. Repeat until no new attribute can be added.\n\n### Solved example\n\nLet:\n\n```text\nR(A, B, C, D, E)\n```\n\nand:\n\n$$\nF = \\{A \\rightarrow B,\\ B \\rightarrow C,\\ AC \\rightarrow D,\\ D \\rightarrow E\\}\n$$\n\nFind $$A^+$$.\n\nStart:\n\n$$\nA^+ = \\{A\\}\n$$\n\nUsing $$A \\rightarrow B$$:\n\n$$\nA^+ = \\{A,B\\}\n$$\n\nUsing $$B \\rightarrow C$$:\n\n$$\nA^+ = \\{A,B,C\\}\n$$\n\nBecause `A` and `C` are now available, use $$AC \\rightarrow D$$:\n\n$$\nA^+ = \\{A,B,C,D\\}\n$$\n\nUsing $$D \\rightarrow E$$:\n\n$$\nA^+ = \\{A,B,C,D,E\\}\n$$\n\nTherefore, `A` determines every attribute and is a **super key**. Since no proper subset of `{A}` exists except the empty set, `A` is also a candidate key if the empty set does not determine all attributes.\n\n---\n\n## 36. Finding Candidate Keys\n\nA candidate key must be:\n\n- A super key\n- Minimal\n\n### Practical method\n\n1. Identify attributes that never appear on the right-hand side of any non-trivial FD. Such attributes generally must be included in every candidate key.\n2. Compute closure.\n3. Add necessary attributes until the closure includes all relation attributes.\n4. Remove attributes one at a time to verify minimality.\n5. Explore alternatives that can determine one another.\n\n### Solved example\n\nLet:\n\n```text\nR(A, B, C, D)\n```\n\nwith:\n\n$$\nF = \\{A \\rightarrow B,\\ B \\rightarrow A,\\ C \\rightarrow D\\}\n$$\n\n`C` never appears on a right-hand side, so every candidate key must include `C`.\n\nCheck `{A,C}`:\n\n- `A` gives `B`.\n- `C` gives `D`.\n- Therefore:\n\n$$\n(AC)^+ = \\{A,B,C,D\\}\n$$\n\nSo `{A,C}` is a candidate key.\n\nCheck `{B,C}`:\n\n- `B` gives `A`.\n- `C` gives `D`.\n- Therefore:\n\n$$\n(BC)^+ = \\{A,B,C,D\\}\n$$\n\nSo `{B,C}` is also a candidate key.\n\nCandidate keys:\n\n$$\n\\{A,C\\},\\{B,C\\}\n$$\n\nPrime attributes are `A`, `B` and `C`. `D` is non-prime.\n\n---\n\n## 37. Equivalence and Minimal Cover\n\nTwo FD sets are equivalent if they imply the same dependencies.\n\nA **minimal cover**, also called a canonical cover in many exam contexts, is an equivalent FD set having:\n\n- A single attribute on the right side of each FD\n- No extraneous attribute on any left side\n- No redundant FD\n\n### General procedure\n\n1. Split right-hand sides.\n2. Remove extraneous left-hand-side attributes.\n3. Remove redundant dependencies.\n4. Optionally combine dependencies with the same determinant for presentation.\n\nExample:\n\n$$\nA \\rightarrow BC\n$$\n\nis first split into:\n\n$$\nA \\rightarrow B\n$$\n\n$$\nA \\rightarrow C\n$$\n\n---\n\n# Normalization\n\n## 38. Purpose of Normalization\n\nNormalization organizes relations to reduce undesirable redundancy and prevent anomalies.\n\n### Insertion anomaly\n\nA fact cannot be stored without storing an unrelated fact.\n\n### Update anomaly\n\nThe same fact appears in multiple tuples and must be changed in every location.\n\n### Deletion anomaly\n\nDeleting one fact unintentionally removes another useful fact.\n\nNormalization decomposes a relation into smaller relations while aiming to preserve correctness.\n\n---\n\n## 39. First Normal Form\n\nA relation is in **First Normal Form (1NF)** when each attribute contains atomic values and repeating groups are absent.\n\nA cell should not contain:\n\n```text\nPhoneNumbers = \"9876..., 9123...\"\n```\n\nA typical correction is to create a separate relation:\n\n```text\nCUSTOMER(CustomerID, Name)\nCUSTOMER_PHONE(CustomerID, PhoneNumber)\n```\n\n### Important nuance\n\nAtomicity depends on the intended domain and usage. For exam purposes, a value that stores multiple independent values in one cell generally violates 1NF.\n\n**1NF removes:** Repeating groups and multivalued cells.  \n**1NF does not automatically remove:** Partial or transitive dependencies.\n\n---\n\n## 40. Second Normal Form\n\nA relation is in **Second Normal Form (2NF)** if:\n\n1. It is in 1NF.\n2. Every non-prime attribute is fully functionally dependent on every candidate key.\n\n2NF eliminates problematic **partial dependencies** of non-prime attributes on candidate keys.\n\n### Automatic 2NF case\n\nIf every candidate key is a single attribute, partial dependency on a proper subset cannot occur. Therefore, a 1NF relation with only single-attribute candidate keys is automatically in 2NF.\n\n### Solved decomposition\n\nRelation:\n\n```text\nENROLLMENT(StudentID, CourseID, StudentName, CourseName, Grade)\n```\n\nDependencies:\n\n$$\nStudentID \\rightarrow StudentName\n$$\n\n$$\nCourseID \\rightarrow CourseName\n$$\n\n$$\n\\{StudentID,CourseID\\} \\rightarrow Grade\n$$\n\nCandidate key:\n\n$$\n\\{StudentID,CourseID\\}\n$$\n\nPartial dependencies violate 2NF.\n\nDecompose into:\n\n```text\nSTUDENT(StudentID, StudentName)\nCOURSE(CourseID, CourseName)\nENROLLMENT(StudentID, CourseID, Grade)\n```\n\n---\n\n## 41. Third Normal Form\n\nA relation is in **Third Normal Form (3NF)** if, for every non-trivial functional dependency:\n\n$$\nX \\rightarrow A\n$$\n\nat least one of the following is true:\n\n- `X` is a super key, or\n- `A` is a prime attribute.\n\nThis is the formal 3NF test.\n\nA common simplified statement is:\n\n> A relation is in 2NF and has no transitive dependency of a non-prime attribute on a candidate key.\n\nThe formal test is safer when multiple candidate keys exist.\n\n### Solved decomposition\n\nRelation:\n\n```text\nEMPLOYEE(EmpID, EmpName, DeptID, DeptName)\n```\n\nDependencies:\n\n$$\nEmpID \\rightarrow EmpName, DeptID\n$$\n\n$$\nDeptID \\rightarrow DeptName\n$$\n\nCandidate key: `EmpID`\n\nThere is a transitive dependency:\n\n$$\nEmpID \\rightarrow DeptID \\rightarrow DeptName\n$$\n\nDecompose into:\n\n```text\nEMPLOYEE(EmpID, EmpName, DeptID)\nDEPARTMENT(DeptID, DeptName)\n```\n\n---\n\n## 42. Boyce-Codd Normal Form\n\nA relation is in **Boyce-Codd Normal Form (BCNF)** if, for every non-trivial dependency:\n\n$$\nX \\rightarrow Y\n$$\n\n`X` is a super key.\n\nBCNF is stricter than 3NF.\n\n```text\nBCNF => 3NF => 2NF => 1NF\n```\n\nThe reverse implications do not necessarily hold.\n\n---\n\n## 43. 3NF versus BCNF\n\n| Condition | 3NF | BCNF |\n|---|---|---|\n| Determinant must be a super key | Not always | Yes |\n| Prime attribute exception | Allowed | Not allowed |\n| Strength | Weaker | Stronger |\n| Dependency preservation | Often easier | May be lost during decomposition |\n| Redundancy removal | Strong | Stronger |\n\n### Classic 3NF but not BCNF example\n\nLet:\n\n```text\nR(Student, Course, Instructor)\n```\n\nwith dependencies:\n\n$$\n\\{Student,Course\\} \\rightarrow Instructor\n$$\n\n$$\nInstructor \\rightarrow Course\n$$\n\nCandidate keys:\n\n$$\n\\{Student,Course\\}\n$$\n\nand:\n\n$$\n\\{Student,Instructor\\}\n$$\n\nEvery attribute is prime because each belongs to at least one candidate key.\n\nFor:\n\n$$\nInstructor \\rightarrow Course\n$$\n\n- `Instructor` is not a super key.\n- `Course` is prime.\n\nTherefore, the dependency satisfies 3NF but violates BCNF.\n\n**Exam trap:** A relation can satisfy 3NF even when a determinant is not a super key, provided the dependent attribute is prime.\n\n---\n\n## 44. Highest Normal Form Method\n\nWhen asked to find the highest normal form:\n\n1. Identify all candidate keys.\n2. Mark prime and non-prime attributes.\n3. Confirm 1NF.\n4. Check partial dependencies for 2NF.\n5. Apply the formal 3NF test to every non-trivial FD.\n6. Apply the BCNF test to every non-trivial FD.\n7. Stop at the first violated normal form.\n\n### Quick decision table\n\n| Check | If violated |\n|---|---|\n| Atomic values | Not in 1NF |\n| Non-prime attribute partially depends on a candidate key | Not in 2NF |\n| Determinant is not a super key and dependent attribute is non-prime | Not in 3NF |\n| Determinant is not a super key | Not in BCNF |\n\n---\n\n# Decomposition\n\n## 45. Lossless-Join Decomposition\n\nA decomposition is **lossless** when joining the decomposed relations reconstructs exactly the original relation without creating spurious tuples or losing valid tuples.\n\nFor a binary decomposition of `R` into `R1` and `R2`, the decomposition is lossless with respect to `F` if at least one holds:\n\n$$\n(R_1 \\cap R_2) \\rightarrow R_1\n$$\n\nor:\n\n$$\n(R_1 \\cap R_2) \\rightarrow R_2\n$$\n\nIn other words, the common attributes must functionally determine all attributes of at least one component.\n\n### Example\n\nSuppose:\n\n```text\nR(A, B, C)\n```\n\nwith:\n\n$$\nA \\rightarrow B\n$$\n\nDecompose into:\n\n```text\nR1(A, B)\nR2(A, C)\n```\n\nThe intersection is `{A}`.\n\nBecause:\n\n$$\nA \\rightarrow AB\n$$\n\nthe common attribute determines `R1`, so the binary decomposition is lossless.\n\n---\n\n## 46. Lossy Decomposition\n\nA decomposition is lossy if joining its components may produce **spurious tuples** that were not present in the original relation.\n\nLossy decomposition can produce incorrect reconstructed information and is therefore undesirable.\n\n**Exam trap:** Decomposing a relation does not automatically guarantee a lossless join.\n\n---\n\n## 47. Dependency Preservation\n\nA decomposition is **dependency preserving** when all original dependencies can be enforced by checking individual decomposed relations without joining them.\n\nFormally, dependencies projected onto the decomposed relations should collectively imply the original FD set.\n\n### Why it matters\n\nWithout dependency preservation, validating a dependency may require an expensive join.\n\n### Trade-off\n\nA BCNF decomposition is always intended to be lossless when performed correctly, but it may fail to preserve every dependency.\n\nA standard 3NF synthesis can generally provide:\n\n- Lossless join\n- Dependency preservation\n\n---\n\n## 48. Lossless Join versus Dependency Preservation\n\n| Property | Main objective |\n|---|---|\n| Lossless join | Reconstruct the original relation correctly |\n| Dependency preservation | Enforce original dependencies locally |\n| Are they equivalent? | No |\n| Can one hold without the other? | Yes |\n\nBoth are desirable, but losslessness is essential for correct reconstruction.\n\n---\n\n## 49. Normalization Solved Example\n\nConsider:\n\n```text\nR(A, B, C, D)\n```\n\nwith:\n\n$$\nF = \\{A \\rightarrow B,\\ B \\rightarrow C,\\ A \\rightarrow D\\}\n$$\n\n### Step 1: Find the candidate key\n\nCompute:\n\n$$\nA^+\n$$\n\nFrom $$A \\rightarrow B$$, obtain `B`.\n\nFrom $$B \\rightarrow C$$, obtain `C`.\n\nFrom $$A \\rightarrow D$$, obtain `D`.\n\nTherefore:\n\n$$\nA^+ = \\{A,B,C,D\\}\n$$\n\n`A` is a candidate key.\n\n### Step 2: Check 2NF\n\nThe candidate key has one attribute, so partial dependency is impossible. The relation is in 2NF.\n\n### Step 3: Check 3NF\n\nConsider:\n\n$$\nB \\rightarrow C\n$$\n\n`B` is not a super key, and `C` is non-prime. This violates 3NF.\n\n### Step 4: Decompose\n\n```text\nR1(B, C)\nR2(A, B, D)\n```\n\nIn `R1`, `B` is a key. In `R2`, `A` is a key. Both component relations satisfy BCNF.\n\n---\n\n## 50. Common Normalization Traps\n\n- **Prime attribute** means part of any candidate key, not only the primary key.\n- **Partial dependency** concerns a proper subset of a composite candidate key.\n- A relation with a single-attribute candidate key can still violate 3NF or BCNF.\n- 3NF permits a non-super-key determinant when the right-hand-side attribute is prime.\n- BCNF has no prime-attribute exception.\n- A relation can have multiple candidate keys.\n- Every candidate key is a super key, but every super key is not a candidate key.\n- Decomposition should be checked for lossless join.\n- BCNF decomposition may sacrifice dependency preservation.\n- Current sample data alone cannot prove that a functional dependency is a business rule.\n- Removing duplicate rows is not the complete meaning of normalization.\n- 1NF does not mean that every attribute must be numeric or indivisible at the character level.\n\n---\n\n# Rapid Revision Tables\n\n## 51. Dependency Types\n\n| Dependency | Identification |\n|---|---|\n| Trivial | RHS is a subset of LHS |\n| Non-trivial | RHS is not a subset of LHS |\n| Full | No proper subset of determinant determines the RHS |\n| Partial | A proper subset of a composite candidate key determines a non-prime attribute |\n| Transitive | Determination occurs through an intermediate attribute |\n\n## 52. Normal Forms\n\n| Normal form | Main requirement |\n|---|---|\n| 1NF | Atomic values and no repeating groups |\n| 2NF | 1NF plus no problematic partial dependency |\n| 3NF | For every non-trivial $$X \\rightarrow A$$, `X` is a super key or `A` is prime |\n| BCNF | Every non-trivial determinant is a super key |\n\n## 53. Essential Memory Lines\n\n```text\nSuper key = unique, possibly non-minimal.\nCandidate key = minimal super key.\nPrimary key = selected candidate key.\nAlternate key = unselected candidate key.\nPrime attribute = member of any candidate key.\n\nPhysical independence = storage changes hidden.\nLogical independence = logical-schema changes hidden.\n\n2NF targets partial dependency.\n3NF targets prohibited transitive dependency.\nBCNF requires every determinant to be a super key.\n\nLossless join protects reconstruction.\nDependency preservation protects local constraint enforcement.\n```\n\n---\n\n# Closed-Book Active Recall\n\nAnswer these without reading the notes.\n\n1. What is the difference between physical and logical data independence?\n2. What are the three levels of data abstraction?\n3. Why is logical data independence harder to achieve?\n4. What distinguishes a weak entity from a strong entity?\n5. What is the difference between relationship cardinality and participation?\n6. What is the difference between relation degree and relation cardinality?\n7. Can a foreign key contain duplicate values?\n8. Can a foreign key be `NULL`?\n9. What two properties make a super key a candidate key?\n10. Can a prime attribute exist outside the primary key?\n11. What is entity integrity?\n12. What is referential integrity?\n13. When is a functional dependency trivial?\n14. How is attribute closure used to test a super key?\n15. What is a partial dependency?\n16. Why is a single-attribute candidate key not subject to partial dependency?\n17. What is a transitive dependency?\n18. State the formal 3NF condition.\n19. State the BCNF condition.\n20. Why can a relation be in 3NF but not BCNF?\n21. What does a lossless decomposition guarantee?\n22. What does dependency preservation guarantee?\n23. Can a BCNF decomposition lose dependency preservation?\n24. What anomalies does normalization address?\n25. In what order should the highest normal form be tested?\n\n---\n\n# Completion Gate\n\nBefore proceeding to the Day 1 practice bank, you should be able to:\n\n- Explain all major key types without notes.\n- Distinguish physical, logical and view levels.\n- Distinguish physical and logical data independence.\n- Interpret ER cardinality and participation.\n- Calculate simple attribute closures.\n- Identify candidate keys from functional dependencies.\n- Distinguish trivial, full, partial and transitive dependencies.\n- Determine whether a relation satisfies 1NF, 2NF, 3NF or BCNF.\n- Explain lossless join and dependency preservation.\n- Solve standard decomposition questions without relying on memorized labels.\n\n
+# DBMS Foundations, Functional Dependencies and Normalization
+
+**Topic ID:** `IT_01`  
+**Covered subtopics:** `IT_01_01` to `IT_01_07`  
+**Exam:** IBPS SO IT Officer Scale-I  
+**Purpose:** Concise first-pass notes for conceptual MCQs, dependency analysis and normalization problems.
+
+---
+
+## 1. DBMS Fundamentals
+
+A **Database Management System (DBMS)** is software used to define, create, store, retrieve, update and control access to data.
+
+A database stores related data systematically, while a DBMS provides the mechanisms needed to manage that data.
+
+### DBMS responsibilities
+
+- **Data definition:** Creating schemas, tables, constraints and relationships.
+- **Data manipulation:** Inserting, updating, deleting and retrieving records.
+- **Security:** Controlling access through authentication and authorization.
+- **Integrity:** Ensuring that stored data follows defined rules.
+- **Concurrency control:** Coordinating simultaneous database operations.
+- **Recovery:** Restoring consistent data after a failure.
+- **Data independence:** Allowing changes at one schema level without unnecessarily affecting higher levels.
+
+### DBMS versus file system
+
+| Basis | File system | DBMS |
+|---|---|---|
+| Redundancy | Usually higher | Controlled |
+| Consistency | Difficult to maintain | Enforced using centralized rules |
+| Concurrency | Limited control | Transaction and locking support |
+| Security | Primarily file-level | Fine-grained access control |
+| Integrity | Application-dependent | Constraints supported |
+| Recovery | Usually manual or limited | Backup, logging and recovery mechanisms |
+| Data independence | Weak | Supported through schema levels |
+| Query capability | Custom programs required | Declarative query languages available |
+
+**Exam trap:** A DBMS reduces redundancy, but it does not necessarily eliminate every duplicate value. Some redundancy may be intentional for performance or availability.
+
+---
+
+## 2. Data Abstraction
+
+Data abstraction hides unnecessary implementation details from users.
+
+The three principal abstraction levels are:
+
+1. **Physical level**
+2. **Logical level**
+3. **View level**
+
+### Physical or internal level
+
+The physical level describes **how data is actually stored**.
+
+It may include:
+
+- File organization
+- Record placement
+- Indexes
+- Storage blocks
+- Access paths
+- Compression and partitioning details
+
+### Logical or conceptual level
+
+The logical level describes **what data is stored and how different data items are related**.
+
+It includes:
+
+- Entities
+- Attributes
+- Relationships
+- Tables
+- Constraints
+- Overall database structure
+
+### View or external level
+
+The view level describes the **portion of the database visible to a particular user or application**.
+
+Different users may have different views of the same conceptual database.
+
+### Quick comparison
+
+| Level | Main question | Example |
+|---|---|---|
+| Physical | How is data stored? | Index, data page, file organization |
+| Logical | What is stored? | Employee relation and its attributes |
+| View | What can a user see? | Payroll view visible only to HR |
+
+**Memory rule:** Physical means *how*, logical means *what*, and view means *which portion*.
+
+---
+
+## 3. Three-Schema Architecture
+
+The ANSI/SPARC architecture separates a database into three schemas.
+
+```text
+External schemas
+       |
+       v
+Conceptual schema
+       |
+       v
+ Internal schema
+       |
+       v
+ Physical storage
+```
+
+### External schema
+
+An external schema defines a user-specific database view. A database may have multiple external schemas.
+
+### Conceptual schema
+
+The conceptual schema defines the complete logical structure of the database. There is normally one global conceptual schema for the database.
+
+### Internal schema
+
+The internal schema defines storage structures, file organizations and access paths.
+
+### Mappings
+
+Two important mappings connect these schemas:
+
+- **External-conceptual mapping:** Connects user views with the conceptual schema.
+- **Conceptual-internal mapping:** Connects the logical structure with physical storage.
+
+These mappings help provide data independence.
+
+---
+
+## 4. Data Independence
+
+**Data independence** is the ability to modify one schema level without requiring unnecessary changes at the next higher level.
+
+### Physical data independence
+
+Physical data independence allows the **internal schema** to change without changing the conceptual schema or application programs.
+
+Examples:
+
+- Creating or removing an index
+- Changing file organization
+- Moving data to different storage
+- Changing block size
+- Introducing partitioning without changing the logical model
+
+### Logical data independence
+
+Logical data independence allows the **conceptual schema** to change without changing external schemas or application programs.
+
+Examples:
+
+- Adding a new attribute
+- Adding a new relation
+- Splitting an existing relation while preserving compatible views
+- Modifying a relationship at the logical level
+
+### Comparison
+
+| Property | Physical data independence | Logical data independence |
+|---|---|---|
+| Changed level | Internal schema | Conceptual schema |
+| Protected level | Conceptual and external levels | External schemas and applications |
+| Typical change | Index or file organization | Table, attribute or relationship |
+| Relative difficulty | Easier to achieve | Harder to achieve |
+
+**Exam trap:** Logical data independence is generally harder to achieve because applications and views often depend directly on the logical structure.
+
+---
+
+## 5. Database Models
+
+A **data model** defines the concepts used to describe data, relationships and constraints.
+
+Common models include:
+
+- **Hierarchical model:** Organizes records as a tree.
+- **Network model:** Supports graph-like records with multiple parent relationships.
+- **Relational model:** Organizes data into relations or tables.
+- **Entity-relationship model:** Represents a database conceptually using entities, attributes and relationships.
+- **Object-oriented model:** Stores data as objects with state and behavior.
+
+For most IBPS-level questions, the **relational model and ER model** are the most important.
+
+---
+
+# ER Model
+
+## 6. Entity and Entity Set
+
+An **entity** is a distinguishable real-world object about which data is stored.
+
+Examples:
+
+- A particular customer
+- A particular bank account
+- A specific employee
+
+An **entity set** is a collection of similar entities.
+
+Examples:
+
+- All customers
+- All accounts
+- All employees
+
+### Strong entity
+
+A strong entity has its own primary key and can be uniquely identified independently.
+
+### Weak entity
+
+A weak entity:
+
+- Does not have a complete key of its own.
+- Depends on an owner or strong entity for identification.
+- Has a **partial key**, also called a discriminator.
+- Participates totally in its identifying relationship.
+
+The key of a weak entity is usually formed by combining:
+
+```text
+Owner entity's primary key + weak entity's partial key
+```
+
+**Exam trap:** A weak entity may have attributes, including a partial key, but it lacks a sufficient independent primary key.
+
+---
+
+## 7. Attributes
+
+An **attribute** represents a property of an entity or relationship.
+
+### Simple attribute
+
+A simple or atomic attribute cannot be meaningfully divided.
+
+Example: `Salary`
+
+### Composite attribute
+
+A composite attribute can be divided into smaller components.
+
+Example:
+
+```text
+Address -> House number, Street, City, PIN code
+```
+
+### Single-valued attribute
+
+A single-valued attribute has one value for an entity.
+
+Example: `DateOfBirth`
+
+### Multivalued attribute
+
+A multivalued attribute may have multiple values for one entity.
+
+Example: `PhoneNumber`
+
+In ER notation, a multivalued attribute is represented by a **double ellipse**.
+
+### Derived attribute
+
+A derived attribute is computed from other attributes.
+
+Example:
+
+```text
+Age derived from DateOfBirth
+```
+
+A derived attribute is generally shown using a **dashed ellipse**.
+
+### Key attribute
+
+A key attribute uniquely identifies entities in an entity set. It is generally underlined in an ER diagram.
+
+### Stored versus derived attributes
+
+A stored attribute is physically retained, while a derived attribute is calculated when required.
+
+**Common trap:** Composite and multivalued describe different properties. An address can be composite but single-valued; phone numbers can be simple but multivalued.
+
+---
+
+## 8. Relationships
+
+A **relationship** represents an association among entities.
+
+Examples:
+
+- Customer owns Account.
+- Employee works for Department.
+- Student enrolls in Course.
+
+A **relationship set** is a collection of similar relationships.
+
+### Relationship degree
+
+The degree of a relationship is the number of participating entity sets.
+
+| Degree | Name | Example |
+|---:|---|---|
+| 1 | Unary or recursive | Employee supervises Employee |
+| 2 | Binary | Customer owns Account |
+| 3 | Ternary | Supplier supplies Part to Project |
+
+**Exam trap:** The degree of a relationship is not the same as the degree of a relation. In the relational model, degree means the number of attributes.
+
+---
+
+## 9. Cardinality Ratios
+
+Cardinality describes the maximum number of entities that may participate in a relationship.
+
+### One-to-one
+
+Each entity in one set is related to at most one entity in the other set, and vice versa.
+
+```text
+Person 1 ----- 1 Passport
+```
+
+### One-to-many
+
+One entity from the first set may be associated with multiple entities from the second set.
+
+```text
+Department 1 ----- N Employee
+```
+
+### Many-to-one
+
+Multiple entities from the first set may be associated with one entity in the second set.
+
+```text
+Employee N ----- 1 Department
+```
+
+### Many-to-many
+
+Multiple entities on both sides may be associated.
+
+```text
+Student M ----- N Course
+```
+
+A many-to-many relationship is usually implemented using an **associative or junction relation** containing foreign keys from both participating relations.
+
+---
+
+## 10. Participation Constraints
+
+Participation specifies the minimum participation of an entity set in a relationship.
+
+### Total participation
+
+Every entity in the entity set must participate in the relationship.
+
+It is represented by a **double line** in traditional ER notation.
+
+Example: Every dependent must be related to an employee.
+
+### Partial participation
+
+Some entities may not participate in the relationship.
+
+It is represented by a **single line**.
+
+### Cardinality versus participation
+
+| Constraint | Describes |
+|---|---|
+| Cardinality | Maximum participation |
+| Participation | Minimum participation |
+
+**Exam trap:** One-to-many describes maximum participation, whereas total or partial describes minimum participation.
+
+---
+
+## 11. Generalization, Specialization and Aggregation
+
+### Specialization
+
+Specialization is a **top-down** process in which a general entity is divided into more specific subentities.
+
+```text
+Employee
+  -> Manager
+  -> Engineer
+```
+
+### Generalization
+
+Generalization is a **bottom-up** process in which similar lower-level entities are combined into a general supertype.
+
+```text
+SavingsAccount + CurrentAccount -> Account
+```
+
+### Inheritance
+
+Subentities inherit attributes and relationships from their superentity.
+
+### Disjoint versus overlapping
+
+- **Disjoint:** An entity may belong to only one subtype.
+- **Overlapping:** An entity may belong to more than one subtype.
+
+### Total versus partial specialization
+
+- **Total specialization:** Every supertype entity must belong to at least one subtype.
+- **Partial specialization:** A supertype entity may belong to no subtype.
+
+### Aggregation
+
+Aggregation treats a relationship set as a higher-level entity so that it can participate in another relationship.
+
+**Memory rule:** Specialization splits; generalization combines.
+
+---
+
+# Relational Model
+
+## 12. Relational Terminology
+
+A **relation** is a table-like logical structure consisting of tuples and attributes.
+
+| Relational term | Common equivalent |
+|---|---|
+| Relation | Table |
+| Tuple | Row or record |
+| Attribute | Column or field |
+| Domain | Set of permitted values |
+| Relation schema | Relation name plus attribute definitions |
+| Relation instance | Current set of tuples |
+| Degree or arity | Number of attributes |
+| Cardinality | Number of tuples |
+
+Suppose:
+
+```text
+EMPLOYEE(EmpID, Name, Department, Salary)
+```
+
+If the relation contains 100 tuples:
+
+- Degree = 4
+- Cardinality = 100
+
+**Exam trap:** In an ER relationship, cardinality means one-to-one, one-to-many and similar participation limits. In a relation, cardinality means the number of tuples.
+
+---
+
+## 13. Properties of a Relation
+
+Under the formal relational model:
+
+- Each cell contains one atomic value.
+- Values in a column come from the same domain.
+- Attribute names within a relation are distinct.
+- Duplicate tuples are not allowed.
+- Tuple order has no logical significance.
+- Attribute order has no logical significance.
+- A relation represents a set of tuples.
+
+Practical SQL tables can behave differently because SQL may permit duplicate rows unless constraints or `DISTINCT` are used. Relational theory and SQL implementation should not be treated as perfectly identical.
+
+---
+
+## 14. Schema, Instance and Database State
+
+### Relation schema
+
+A relation schema describes the relation's structure.
+
+Example:
+
+```text
+STUDENT(StudentID, Name, CourseID)
+```
+
+### Relation instance
+
+A relation instance is the actual set of tuples present at a particular time.
+
+### Database schema
+
+The database schema is the overall logical design and changes relatively infrequently.
+
+### Database state
+
+The database state is the current content of the database and changes as operations are performed.
+
+**Memory rule:** Schema is the design; instance or state is the current data.
+
+---
+
+## 15. NULL Values
+
+A `NULL` value may represent:
+
+- Unknown information
+- Unavailable information
+- Not-yet-recorded information
+- Inapplicable information
+
+`NULL` is not automatically equivalent to:
+
+- Zero
+- An empty string
+- False
+- A blank character
+
+In SQL, comparisons involving `NULL` use three-valued logic and often produce `UNKNOWN`. SQL-related details are covered more fully in the Day 2 notes.
+
+---
+
+# Keys
+
+## 16. Super Key
+
+A **super key** is any set of one or more attributes that uniquely identifies each tuple in a relation.
+
+If `EmpID` uniquely identifies employees, then all of these may be super keys:
+
+```text
+{EmpID}
+{EmpID, Name}
+{EmpID, Department}
+```
+
+A super key may contain unnecessary attributes.
+
+---
+
+## 17. Candidate Key
+
+A **candidate key** is a minimal super key.
+
+It must satisfy:
+
+1. **Uniqueness:** It uniquely identifies every tuple.
+2. **Minimality:** Removing any attribute destroys uniqueness.
+
+A relation may have multiple candidate keys.
+
+**Exam trap:** Minimal does not mean the fewest characters or smallest numeric value. It means no proper subset remains a super key.
+
+---
+
+## 18. Primary and Alternate Keys
+
+A **primary key** is the candidate key selected as the principal identifier.
+
+Properties normally expected from a primary key:
+
+- Unique
+- Not `NULL`
+- Stable
+- Minimal
+
+Candidate keys not selected as the primary key are called **alternate keys**.
+
+```text
+Candidate keys = Primary key + Alternate keys
+```
+
+---
+
+## 19. Composite Key
+
+A **composite key** contains more than one attribute.
+
+Example:
+
+```text
+ENROLLMENT(StudentID, CourseID, Semester)
+```
+
+If a student can enroll in a course once per semester, the key may be:
+
+```text
+{StudentID, CourseID, Semester}
+```
+
+A composite key can be a candidate key, primary key, alternate key or foreign key, depending on its role.
+
+---
+
+## 20. Foreign Key
+
+A **foreign key** is an attribute or set of attributes in one relation that references a candidate key, usually the primary key, of another relation or sometimes the same relation.
+
+Example:
+
+```text
+DEPARTMENT(DeptID, DeptName)
+EMPLOYEE(EmpID, Name, DeptID)
+```
+
+`EMPLOYEE.DeptID` is a foreign key referencing `DEPARTMENT.DeptID`.
+
+Important facts:
+
+- Foreign-key values may repeat.
+- A foreign key is not required to be unique.
+- A foreign key may be `NULL` unless prohibited by another constraint.
+- A foreign key may be composite.
+- A self-referencing foreign key is possible.
+
+Example of self-reference:
+
+```text
+EMPLOYEE(EmpID, Name, ManagerID)
+```
+
+`ManagerID` may reference `EmpID` in the same relation.
+
+---
+
+## 21. Surrogate and Natural Keys
+
+### Natural key
+
+A natural key uses attributes with real-world meaning.
+
+Examples:
+
+- Account number
+- Employee code
+- Email address, if guaranteed unique and stable
+
+### Surrogate key
+
+A surrogate key is an artificial identifier created specifically for the database.
+
+Examples:
+
+- Auto-incremented ID
+- Generated UUID
+
+A surrogate key can simplify references, but it does not automatically enforce the uniqueness of real-world business attributes. Such attributes may still need a `UNIQUE` constraint.
+
+---
+
+## 22. Prime and Non-Prime Attributes
+
+A **prime attribute** belongs to at least one candidate key.
+
+A **non-prime attribute** does not belong to any candidate key.
+
+This distinction is essential for 2NF, 3NF and BCNF questions.
+
+**Exam trap:** A prime attribute need not belong to the selected primary key. Membership in any candidate key is sufficient.
+
+---
+
+## 23. Key Summary
+
+| Key | Definition |
+|---|---|
+| Super key | Any attribute set that uniquely identifies tuples |
+| Candidate key | Minimal super key |
+| Primary key | Chosen candidate key |
+| Alternate key | Candidate key not chosen as primary |
+| Composite key | Key containing multiple attributes |
+| Foreign key | Attribute set referencing a key in another or the same relation |
+| Natural key | Meaningful real-world identifier |
+| Surrogate key | Artificially generated identifier |
+
+---
+
+# Integrity Constraints
+
+## 24. Domain Constraint
+
+A domain constraint requires an attribute value to come from its permitted domain.
+
+A domain may define:
+
+- Data type
+- Range
+- Format
+- Permitted value set
+
+Examples:
+
+```text
+Age must be an integer from 18 to 60.
+Status must be one of ACTIVE, INACTIVE or CLOSED.
+```
+
+---
+
+## 25. Key Constraint
+
+A key constraint requires candidate-key values to be unique.
+
+No two distinct tuples can have the same value for a candidate key.
+
+---
+
+## 26. Entity Integrity
+
+The **entity-integrity constraint** requires every component of a primary key to be non-`NULL`.
+
+Reason: A primary key identifies each tuple. An unknown primary-key value would make identification unreliable.
+
+**Exam trap:** Entity integrity specifically concerns the primary key, not every attribute.
+
+---
+
+## 27. Referential Integrity
+
+Referential integrity requires each non-`NULL` foreign-key value to match an existing referenced key value.
+
+If:
+
+```text
+EMPLOYEE.DeptID -> DEPARTMENT.DeptID
+```
+
+then an employee's non-`NULL` `DeptID` must exist in `DEPARTMENT`.
+
+A valid foreign-key value is normally either:
+
+- A matching referenced-key value, or
+- `NULL`, when `NULL` is allowed
+
+---
+
+## 28. Cascading and Referential Actions
+
+When a referenced row is updated or deleted, the DBMS can apply a referential action.
+
+| Action | Effect |
+|---|---|
+| `CASCADE` | Propagates the update or deletion to referencing rows |
+| `SET NULL` | Sets the foreign-key value to `NULL` |
+| `SET DEFAULT` | Replaces the foreign-key value with its default |
+| `RESTRICT` | Rejects the operation when dependent rows exist |
+| `NO ACTION` | Requires the constraint to be satisfied; timing can depend on the DBMS |
+
+### Example
+
+If a department is deleted:
+
+- `ON DELETE CASCADE`: Employees referencing it may also be deleted.
+- `ON DELETE SET NULL`: Their `DeptID` becomes `NULL`.
+- `ON DELETE RESTRICT`: Deletion is rejected while employees reference it.
+
+**Common trap:** `CASCADE` does not always mean update only. Separate actions can be specified for `ON UPDATE` and `ON DELETE`.
+
+---
+
+# Functional Dependencies
+
+## 29. Functional Dependency
+
+For a relation schema `R`, a functional dependency:
+
+$$
+X \rightarrow Y
+$$
+
+means that if two valid tuples agree on all attributes in `X`, they must also agree on all attributes in `Y`.
+
+`X` is called the **determinant**, and `Y` is functionally dependent on `X`.
+
+Example:
+
+$$
+EmployeeID \rightarrow EmployeeName, Department
+$$
+
+The dependency is a rule about all valid relation states, not merely a pattern noticed accidentally in the current sample data.
+
+---
+
+## 30. Trivial and Non-Trivial Dependencies
+
+### Trivial functional dependency
+
+A functional dependency is trivial when:
+
+$$
+Y \subseteq X
+$$
+
+Examples:
+
+$$
+\{A,B\} \rightarrow A
+$$
+
+$$
+\{A,B\} \rightarrow \{A,B\}
+$$
+
+### Non-trivial functional dependency
+
+A functional dependency is non-trivial when:
+
+$$
+Y \nsubseteq X
+$$
+
+Example:
+
+$$
+A \rightarrow B
+$$
+
+### Completely non-trivial dependency
+
+A dependency is completely non-trivial when:
+
+$$
+X \cap Y = \varnothing
+$$
+
+Example:
+
+$$
+\{A,B\} \rightarrow \{C,D\}
+$$
+
+---
+
+## 31. Full Functional Dependency
+
+`Y` is fully functionally dependent on `X` when:
+
+- $$X \rightarrow Y$$ holds, and
+- No proper subset of `X` determines `Y`.
+
+Example:
+
+$$
+\{StudentID, CourseID\} \rightarrow Grade
+$$
+
+If neither `StudentID` nor `CourseID` alone determines `Grade`, then `Grade` is fully dependent on the composite determinant.
+
+---
+
+## 32. Partial Dependency
+
+A partial dependency exists when a non-prime attribute depends on a proper subset of a composite candidate key.
+
+Suppose:
+
+```text
+ENROLLMENT(StudentID, CourseID, StudentName, CourseName, Grade)
+```
+
+Candidate key:
+
+$$
+\{StudentID, CourseID\}
+$$
+
+Dependencies:
+
+$$
+StudentID \rightarrow StudentName
+$$
+
+$$
+CourseID \rightarrow CourseName
+$$
+
+$$
+\{StudentID, CourseID\} \rightarrow Grade
+$$
+
+`StudentName` and `CourseName` are partially dependent on the composite key.
+
+**Key point:** Partial dependency is relevant when a candidate key is composite. A single-attribute key has no non-empty proper subset.
+
+---
+
+## 33. Transitive Dependency
+
+A transitive dependency occurs when one attribute determines another through an intermediate attribute.
+
+If:
+
+$$
+X \rightarrow Y
+$$
+
+and:
+
+$$
+Y \rightarrow Z
+$$
+
+then:
+
+$$
+X \rightarrow Z
+$$
+
+by transitivity.
+
+Example:
+
+$$
+EmployeeID \rightarrow DeptID
+$$
+
+$$
+DeptID \rightarrow DeptName
+$$
+
+Therefore:
+
+$$
+EmployeeID \rightarrow DeptName
+$$
+
+For 3NF analysis, the problematic pattern usually involves a non-prime attribute determining another non-prime attribute.
+
+---
+
+## 34. Armstrong's Axioms
+
+Armstrong's axioms are sound and complete inference rules for functional dependencies.
+
+### Reflexivity
+
+If:
+
+$$
+Y \subseteq X
+$$
+
+then:
+
+$$
+X \rightarrow Y
+$$
+
+### Augmentation
+
+If:
+
+$$
+X \rightarrow Y
+$$
+
+then:
+
+$$
+XZ \rightarrow YZ
+$$
+
+### Transitivity
+
+If:
+
+$$
+X \rightarrow Y
+$$
+
+and:
+
+$$
+Y \rightarrow Z
+$$
+
+then:
+
+$$
+X \rightarrow Z
+$$
+
+### Derived rules
+
+#### Union
+
+If:
+
+$$
+X \rightarrow Y
+$$
+
+and:
+
+$$
+X \rightarrow Z
+$$
+
+then:
+
+$$
+X \rightarrow YZ
+$$
+
+#### Decomposition
+
+If:
+
+$$
+X \rightarrow YZ
+$$
+
+then:
+
+$$
+X \rightarrow Y
+$$
+
+and:
+
+$$
+X \rightarrow Z
+$$
+
+#### Pseudotransitivity
+
+If:
+
+$$
+X \rightarrow Y
+$$
+
+and:
+
+$$
+WY \rightarrow Z
+$$
+
+then:
+
+$$
+WX \rightarrow Z
+$$
+
+---
+
+## 35. Attribute Closure
+
+The closure of an attribute set `X`, written as:
+
+$$
+X^+
+$$
+
+is the set of all attributes functionally determined by `X` under a given set of dependencies.
+
+### Uses of closure
+
+- Checking whether `X` is a super key
+- Finding candidate keys
+- Testing whether a functional dependency is implied
+- Supporting normalization analysis
+
+### Closure procedure
+
+1. Initialize $$X^+ = X$$.
+2. Find every dependency $$A \rightarrow B$$ for which $$A \subseteq X^+$$.
+3. Add `B` to $$X^+$$.
+4. Repeat until no new attribute can be added.
+
+### Solved example
+
+Let:
+
+```text
+R(A, B, C, D, E)
+```
+
+and:
+
+$$
+F = \{A \rightarrow B,\ B \rightarrow C,\ AC \rightarrow D,\ D \rightarrow E\}
+$$
+
+Find $$A^+$$.
+
+Start:
+
+$$
+A^+ = \{A\}
+$$
+
+Using $$A \rightarrow B$$:
+
+$$
+A^+ = \{A,B\}
+$$
+
+Using $$B \rightarrow C$$:
+
+$$
+A^+ = \{A,B,C\}
+$$
+
+Because `A` and `C` are now available, use $$AC \rightarrow D$$:
+
+$$
+A^+ = \{A,B,C,D\}
+$$
+
+Using $$D \rightarrow E$$:
+
+$$
+A^+ = \{A,B,C,D,E\}
+$$
+
+Therefore, `A` determines every attribute and is a **super key**. Since no proper subset of `{A}` exists except the empty set, `A` is also a candidate key if the empty set does not determine all attributes.
+
+---
+
+## 36. Finding Candidate Keys
+
+A candidate key must be:
+
+- A super key
+- Minimal
+
+### Practical method
+
+1. Identify attributes that never appear on the right-hand side of any non-trivial FD. Such attributes generally must be included in every candidate key.
+2. Compute closure.
+3. Add necessary attributes until the closure includes all relation attributes.
+4. Remove attributes one at a time to verify minimality.
+5. Explore alternatives that can determine one another.
+
+### Solved example
+
+Let:
+
+```text
+R(A, B, C, D)
+```
+
+with:
+
+$$
+F = \{A \rightarrow B,\ B \rightarrow A,\ C \rightarrow D\}
+$$
+
+`C` never appears on a right-hand side, so every candidate key must include `C`.
+
+Check `{A,C}`:
+
+- `A` gives `B`.
+- `C` gives `D`.
+- Therefore:
+
+$$
+(AC)^+ = \{A,B,C,D\}
+$$
+
+So `{A,C}` is a candidate key.
+
+Check `{B,C}`:
+
+- `B` gives `A`.
+- `C` gives `D`.
+- Therefore:
+
+$$
+(BC)^+ = \{A,B,C,D\}
+$$
+
+So `{B,C}` is also a candidate key.
+
+Candidate keys:
+
+$$
+\{A,C\},\{B,C\}
+$$
+
+Prime attributes are `A`, `B` and `C`. `D` is non-prime.
+
+---
+
+## 37. Equivalence and Minimal Cover
+
+Two FD sets are equivalent if they imply the same dependencies.
+
+A **minimal cover**, also called a canonical cover in many exam contexts, is an equivalent FD set having:
+
+- A single attribute on the right side of each FD
+- No extraneous attribute on any left side
+- No redundant FD
+
+### General procedure
+
+1. Split right-hand sides.
+2. Remove extraneous left-hand-side attributes.
+3. Remove redundant dependencies.
+4. Optionally combine dependencies with the same determinant for presentation.
+
+Example:
+
+$$
+A \rightarrow BC
+$$
+
+is first split into:
+
+$$
+A \rightarrow B
+$$
+
+$$
+A \rightarrow C
+$$
+
+---
+
+# Normalization
+
+## 38. Purpose of Normalization
+
+Normalization organizes relations to reduce undesirable redundancy and prevent anomalies.
+
+### Insertion anomaly
+
+A fact cannot be stored without storing an unrelated fact.
+
+### Update anomaly
+
+The same fact appears in multiple tuples and must be changed in every location.
+
+### Deletion anomaly
+
+Deleting one fact unintentionally removes another useful fact.
+
+Normalization decomposes a relation into smaller relations while aiming to preserve correctness.
+
+---
+
+## 39. First Normal Form
+
+A relation is in **First Normal Form (1NF)** when each attribute contains atomic values and repeating groups are absent.
+
+A cell should not contain:
+
+```text
+PhoneNumbers = "9876..., 9123..."
+```
+
+A typical correction is to create a separate relation:
+
+```text
+CUSTOMER(CustomerID, Name)
+CUSTOMER_PHONE(CustomerID, PhoneNumber)
+```
+
+### Important nuance
+
+Atomicity depends on the intended domain and usage. For exam purposes, a value that stores multiple independent values in one cell generally violates 1NF.
+
+**1NF removes:** Repeating groups and multivalued cells.  
+**1NF does not automatically remove:** Partial or transitive dependencies.
+
+---
+
+## 40. Second Normal Form
+
+A relation is in **Second Normal Form (2NF)** if:
+
+1. It is in 1NF.
+2. Every non-prime attribute is fully functionally dependent on every candidate key.
+
+2NF eliminates problematic **partial dependencies** of non-prime attributes on candidate keys.
+
+### Automatic 2NF case
+
+If every candidate key is a single attribute, partial dependency on a proper subset cannot occur. Therefore, a 1NF relation with only single-attribute candidate keys is automatically in 2NF.
+
+### Solved decomposition
+
+Relation:
+
+```text
+ENROLLMENT(StudentID, CourseID, StudentName, CourseName, Grade)
+```
+
+Dependencies:
+
+$$
+StudentID \rightarrow StudentName
+$$
+
+$$
+CourseID \rightarrow CourseName
+$$
+
+$$
+\{StudentID,CourseID\} \rightarrow Grade
+$$
+
+Candidate key:
+
+$$
+\{StudentID,CourseID\}
+$$
+
+Partial dependencies violate 2NF.
+
+Decompose into:
+
+```text
+STUDENT(StudentID, StudentName)
+COURSE(CourseID, CourseName)
+ENROLLMENT(StudentID, CourseID, Grade)
+```
+
+---
+
+## 41. Third Normal Form
+
+A relation is in **Third Normal Form (3NF)** if, for every non-trivial functional dependency:
+
+$$
+X \rightarrow A
+$$
+
+at least one of the following is true:
+
+- `X` is a super key, or
+- `A` is a prime attribute.
+
+This is the formal 3NF test.
+
+A common simplified statement is:
+
+> A relation is in 2NF and has no transitive dependency of a non-prime attribute on a candidate key.
+
+The formal test is safer when multiple candidate keys exist.
+
+### Solved decomposition
+
+Relation:
+
+```text
+EMPLOYEE(EmpID, EmpName, DeptID, DeptName)
+```
+
+Dependencies:
+
+$$
+EmpID \rightarrow EmpName, DeptID
+$$
+
+$$
+DeptID \rightarrow DeptName
+$$
+
+Candidate key: `EmpID`
+
+There is a transitive dependency:
+
+$$
+EmpID \rightarrow DeptID \rightarrow DeptName
+$$
+
+Decompose into:
+
+```text
+EMPLOYEE(EmpID, EmpName, DeptID)
+DEPARTMENT(DeptID, DeptName)
+```
+
+---
+
+## 42. Boyce-Codd Normal Form
+
+A relation is in **Boyce-Codd Normal Form (BCNF)** if, for every non-trivial dependency:
+
+$$
+X \rightarrow Y
+$$
+
+`X` is a super key.
+
+BCNF is stricter than 3NF.
+
+```text
+BCNF => 3NF => 2NF => 1NF
+```
+
+The reverse implications do not necessarily hold.
+
+---
+
+## 43. 3NF versus BCNF
+
+| Condition | 3NF | BCNF |
+|---|---|---|
+| Determinant must be a super key | Not always | Yes |
+| Prime attribute exception | Allowed | Not allowed |
+| Strength | Weaker | Stronger |
+| Dependency preservation | Often easier | May be lost during decomposition |
+| Redundancy removal | Strong | Stronger |
+
+### Classic 3NF but not BCNF example
+
+Let:
+
+```text
+R(Student, Course, Instructor)
+```
+
+with dependencies:
+
+$$
+\{Student,Course\} \rightarrow Instructor
+$$
+
+$$
+Instructor \rightarrow Course
+$$
+
+Candidate keys:
+
+$$
+\{Student,Course\}
+$$
+
+and:
+
+$$
+\{Student,Instructor\}
+$$
+
+Every attribute is prime because each belongs to at least one candidate key.
+
+For:
+
+$$
+Instructor \rightarrow Course
+$$
+
+- `Instructor` is not a super key.
+- `Course` is prime.
+
+Therefore, the dependency satisfies 3NF but violates BCNF.
+
+**Exam trap:** A relation can satisfy 3NF even when a determinant is not a super key, provided the dependent attribute is prime.
+
+---
+
+## 44. Highest Normal Form Method
+
+When asked to find the highest normal form:
+
+1. Identify all candidate keys.
+2. Mark prime and non-prime attributes.
+3. Confirm 1NF.
+4. Check partial dependencies for 2NF.
+5. Apply the formal 3NF test to every non-trivial FD.
+6. Apply the BCNF test to every non-trivial FD.
+7. Stop at the first violated normal form.
+
+### Quick decision table
+
+| Check | If violated |
+|---|---|
+| Atomic values | Not in 1NF |
+| Non-prime attribute partially depends on a candidate key | Not in 2NF |
+| Determinant is not a super key and dependent attribute is non-prime | Not in 3NF |
+| Determinant is not a super key | Not in BCNF |
+
+---
+
+# Decomposition
+
+## 45. Lossless-Join Decomposition
+
+A decomposition is **lossless** when joining the decomposed relations reconstructs exactly the original relation without creating spurious tuples or losing valid tuples.
+
+For a binary decomposition of `R` into `R1` and `R2`, the decomposition is lossless with respect to `F` if at least one holds:
+
+$$
+(R_1 \cap R_2) \rightarrow R_1
+$$
+
+or:
+
+$$
+(R_1 \cap R_2) \rightarrow R_2
+$$
+
+In other words, the common attributes must functionally determine all attributes of at least one component.
+
+### Example
+
+Suppose:
+
+```text
+R(A, B, C)
+```
+
+with:
+
+$$
+A \rightarrow B
+$$
+
+Decompose into:
+
+```text
+R1(A, B)
+R2(A, C)
+```
+
+The intersection is `{A}`.
+
+Because:
+
+$$
+A \rightarrow AB
+$$
+
+the common attribute determines `R1`, so the binary decomposition is lossless.
+
+---
+
+## 46. Lossy Decomposition
+
+A decomposition is lossy if joining its components may produce **spurious tuples** that were not present in the original relation.
+
+Lossy decomposition can produce incorrect reconstructed information and is therefore undesirable.
+
+**Exam trap:** Decomposing a relation does not automatically guarantee a lossless join.
+
+---
+
+## 47. Dependency Preservation
+
+A decomposition is **dependency preserving** when all original dependencies can be enforced by checking individual decomposed relations without joining them.
+
+Formally, dependencies projected onto the decomposed relations should collectively imply the original FD set.
+
+### Why it matters
+
+Without dependency preservation, validating a dependency may require an expensive join.
+
+### Trade-off
+
+A BCNF decomposition is always intended to be lossless when performed correctly, but it may fail to preserve every dependency.
+
+A standard 3NF synthesis can generally provide:
+
+- Lossless join
+- Dependency preservation
+
+---
+
+## 48. Lossless Join versus Dependency Preservation
+
+| Property | Main objective |
+|---|---|
+| Lossless join | Reconstruct the original relation correctly |
+| Dependency preservation | Enforce original dependencies locally |
+| Are they equivalent? | No |
+| Can one hold without the other? | Yes |
+
+Both are desirable, but losslessness is essential for correct reconstruction.
+
+---
+
+## 49. Normalization Solved Example
+
+Consider:
+
+```text
+R(A, B, C, D)
+```
+
+with:
+
+$$
+F = \{A \rightarrow B,\ B \rightarrow C,\ A \rightarrow D\}
+$$
+
+### Step 1: Find the candidate key
+
+Compute:
+
+$$
+A^+
+$$
+
+From $$A \rightarrow B$$, obtain `B`.
+
+From $$B \rightarrow C$$, obtain `C`.
+
+From $$A \rightarrow D$$, obtain `D`.
+
+Therefore:
+
+$$
+A^+ = \{A,B,C,D\}
+$$
+
+`A` is a candidate key.
+
+### Step 2: Check 2NF
+
+The candidate key has one attribute, so partial dependency is impossible. The relation is in 2NF.
+
+### Step 3: Check 3NF
+
+Consider:
+
+$$
+B \rightarrow C
+$$
+
+`B` is not a super key, and `C` is non-prime. This violates 3NF.
+
+### Step 4: Decompose
+
+```text
+R1(B, C)
+R2(A, B, D)
+```
+
+In `R1`, `B` is a key. In `R2`, `A` is a key. Both component relations satisfy BCNF.
+
+---
+
+## 50. Common Normalization Traps
+
+- **Prime attribute** means part of any candidate key, not only the primary key.
+- **Partial dependency** concerns a proper subset of a composite candidate key.
+- A relation with a single-attribute candidate key can still violate 3NF or BCNF.
+- 3NF permits a non-super-key determinant when the right-hand-side attribute is prime.
+- BCNF has no prime-attribute exception.
+- A relation can have multiple candidate keys.
+- Every candidate key is a super key, but every super key is not a candidate key.
+- Decomposition should be checked for lossless join.
+- BCNF decomposition may sacrifice dependency preservation.
+- Current sample data alone cannot prove that a functional dependency is a business rule.
+- Removing duplicate rows is not the complete meaning of normalization.
+- 1NF does not mean that every attribute must be numeric or indivisible at the character level.
+
+---
+
+# Rapid Revision Tables
+
+## 51. Dependency Types
+
+| Dependency | Identification |
+|---|---|
+| Trivial | RHS is a subset of LHS |
+| Non-trivial | RHS is not a subset of LHS |
+| Full | No proper subset of determinant determines the RHS |
+| Partial | A proper subset of a composite candidate key determines a non-prime attribute |
+| Transitive | Determination occurs through an intermediate attribute |
+
+## 52. Normal Forms
+
+| Normal form | Main requirement |
+|---|---|
+| 1NF | Atomic values and no repeating groups |
+| 2NF | 1NF plus no problematic partial dependency |
+| 3NF | For every non-trivial $$X \rightarrow A$$, `X` is a super key or `A` is prime |
+| BCNF | Every non-trivial determinant is a super key |
+
+## 53. Essential Memory Lines
+
+```text
+Super key = unique, possibly non-minimal.
+Candidate key = minimal super key.
+Primary key = selected candidate key.
+Alternate key = unselected candidate key.
+Prime attribute = member of any candidate key.
+
+Physical independence = storage changes hidden.
+Logical independence = logical-schema changes hidden.
+
+2NF targets partial dependency.
+3NF targets prohibited transitive dependency.
+BCNF requires every determinant to be a super key.
+
+Lossless join protects reconstruction.
+Dependency preservation protects local constraint enforcement.
+```
+
+---
+
+# Closed-Book Active Recall
+
+Answer these without reading the notes.
+
+1. What is the difference between physical and logical data independence?
+2. What are the three levels of data abstraction?
+3. Why is logical data independence harder to achieve?
+4. What distinguishes a weak entity from a strong entity?
+5. What is the difference between relationship cardinality and participation?
+6. What is the difference between relation degree and relation cardinality?
+7. Can a foreign key contain duplicate values?
+8. Can a foreign key be `NULL`?
+9. What two properties make a super key a candidate key?
+10. Can a prime attribute exist outside the primary key?
+11. What is entity integrity?
+12. What is referential integrity?
+13. When is a functional dependency trivial?
+14. How is attribute closure used to test a super key?
+15. What is a partial dependency?
+16. Why is a single-attribute candidate key not subject to partial dependency?
+17. What is a transitive dependency?
+18. State the formal 3NF condition.
+19. State the BCNF condition.
+20. Why can a relation be in 3NF but not BCNF?
+21. What does a lossless decomposition guarantee?
+22. What does dependency preservation guarantee?
+23. Can a BCNF decomposition lose dependency preservation?
+24. What anomalies does normalization address?
+25. In what order should the highest normal form be tested?
+
+---
+
+# Completion Gate
+
+Before proceeding to the Day 1 practice bank, you should be able to:
+
+- Explain all major key types without notes.
+- Distinguish physical, logical and view levels.
+- Distinguish physical and logical data independence.
+- Interpret ER cardinality and participation.
+- Calculate simple attribute closures.
+- Identify candidate keys from functional dependencies.
+- Distinguish trivial, full, partial and transitive dependencies.
+- Determine whether a relation satisfies 1NF, 2NF, 3NF or BCNF.
+- Explain lossless join and dependency preservation.
+- Solve standard decomposition questions without relying on memorized labels.
