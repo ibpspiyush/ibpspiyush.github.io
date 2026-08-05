@@ -1,0 +1,2620 @@
+{
+  "model_name": "Claude Sonnet 5",
+  "analysis_date": "2026-08-04",
+  "exam_pattern_verification": {
+    "status": "partially_verified",
+    "exam_name": "IBPS SO IT Officer Scale-I CRP SPL-XVI Prelims",
+    "total_questions": 100,
+    "total_marks": 125,
+    "total_time_minutes": 80,
+    "sectional_timing_confirmed": true,
+    "sectional_cutoff_confirmed": true,
+    "negative_marking_rule": {
+      "status": "partially_verified",
+      "official_wording": null,
+      "one_mark_question_penalty": 0.25,
+      "two_mark_it_question_penalty": null,
+      "interpretation_note": "Multiple secondary sources describe the penalty as 'one-fourth or 0.25 of the marks assigned to that question' deducted per wrong answer, with no penalty for unanswered questions. For 1-mark Reasoning/QA/English questions this clearly equals 0.25. For the 2-mark Professional Knowledge questions this creates ambiguity: a literal one-fourth-of-marks-assigned reading implies 0.5 marks deducted, while some marking-scheme summary tables simply state a flat '0.25 marks' penalty for all questions. This was not resolved against the primary IBPS notification text directly, so treat the IT-question penalty value as unverified and plan conservatively (assume the higher 0.5 penalty is possible)."
+    },
+    "sections": [
+      {
+        "section_id": "IT",
+        "section_name": "Professional Knowledge - IT",
+        "questions": 25,
+        "marks": 50,
+        "time_minutes": 20,
+        "marks_per_question": 2
+      },
+      {
+        "section_id": "REASONING",
+        "section_name": "Reasoning Ability",
+        "questions": 25,
+        "marks": 25,
+        "time_minutes": 20,
+        "marks_per_question": 1
+      },
+      {
+        "section_id": "QA",
+        "section_name": "Quantitative Aptitude",
+        "questions": 25,
+        "marks": 25,
+        "time_minutes": 20,
+        "marks_per_question": 1
+      },
+      {
+        "section_id": "ENGLISH",
+        "section_name": "English Language",
+        "questions": 25,
+        "marks": 25,
+        "time_minutes": 20,
+        "marks_per_question": 1
+      }
+    ],
+    "evidence_summary": "The 100-question/125-mark/80-minute Prelims structure with four sections (English, Reasoning, Quantitative Aptitude, Professional Knowledge) and 20-minute sectional timing is reported consistently and independently across multiple 2026-dated secondary sources (Mahendra's, Adda247, Testbook, Oliveboard, PW.live), which matches the pattern the user supplied. This convergence gives reasonably high confidence, but no source in this research pass directly quoted or parsed the primary IBPS CRP SPL-XVI notification PDF itself (only a link to it was seen), so the status is marked partially_verified rather than fully verified. An older Unacademy page shows a different, outdated 150-question/120-minute Prelims pattern without a Professional Knowledge component; this appears to reflect a prior recruitment cycle and was disregarded in favor of the consistent 2026 sources.",
+    "source_urls": [
+      "https://www.mahendras.org/blogs/ibps-so-exam-pattern",
+      "https://www.adda247.com/jobs/ibps-so-exam-pattern",
+      "https://testbook.com/ibps-so-it-officer/syllabus-exam-pattern",
+      "https://www.oliveboard.in/blog/ibps-so-it-officer-syllabus-and-exam-pattern/",
+      "https://www.pw.live/banking/exams/ibps-so-syllabus"
+    ]
+  },
+  "official_topic_wise_syllabus": {
+    "available": false,
+    "note": "IBPS has not been confirmed in this research to have published a granular, topic-by-topic syllabus document for CRP SPL-XVI. All topic lists in this analysis are reconstructed from third-party exam-prep aggregator sites (Adda247, Oliveboard, Testbook, PW.live, Unacademy) and, for Quantitative Aptitude in particular, from general standard banking-exam syllabus knowledge because the retrieved sources did not provide a detailed QA subtopic breakdown for this specific post/cycle."
+  },
+  "strategy_framework_assessment": {
+    "framework_is_feasible": true,
+    "week_1_primary": "Professional Knowledge - IT",
+    "week_1_secondary": [
+      "Reasoning Ability",
+      "Quantitative Aptitude",
+      "English Language"
+    ],
+    "week_2_primary": [
+      "Reasoning Ability",
+      "Quantitative Aptitude",
+      "English Language"
+    ],
+    "week_2_secondary": "Professional Knowledge - IT",
+    "days_15_to_23_primary": "Full mocks, sectional tests, analysis, and weakness repair",
+    "important_risks": [
+      "23 days is tight for building IT professional knowledge across 6-7 core CS subjects from scratch while simultaneously maintaining three aptitude sections",
+      "If the IT foundation is weak, Week 1 may informally bleed into early Week 2 secondary slots, reducing available revision time for Reasoning/QA/English",
+      "Sectional cutoffs are not officially published, so 'safe attempt with buffer' targets in this analysis are strategic estimates, not guarantees",
+      "The exact negative-marking penalty on 2-mark IT questions is ambiguous in available sources, which affects the risk calculus for guessing on Professional Knowledge",
+      "Professional Knowledge is newly part of Prelims; historical difficulty/depth patterns are drawn mainly from the older Mains-only format and may not transfer exactly"
+    ],
+    "recommended_adjustments_without_changing_framework": [
+      "Within Week 1, sequence IT topics strictly by priority rank so that if time runs short, only the lowest-priority topics (e.g., AI/ML) get compressed, not core subjects",
+      "Use the Week 1 daily maintenance slots for the fastest-to-learn Reasoning/QA/English topics (inequality, simplification, cloze test, error detection) rather than spreading thin across every topic",
+      "Reserve Week 2 secondary IT slots specifically for spaced-repetition revision of Week 1 content and MCQ drilling rather than introducing new IT topics",
+      "From Day 15 onward, shift weight toward full-length mocks over isolated sectional tests once 4-5 mocks have been attempted, since sectional cutoff survival depends on performance under the combined time pressure of all four sections"
+    ]
+  },
+  "sections_analysis": [
+    {
+      "section_id": "IT",
+      "section_name": "Professional Knowledge - IT",
+      "section_role": "primary_score_maximization",
+      "overall_target": {
+        "safe_attempt_min": 18,
+        "safe_attempt_max": 23,
+        "target_accuracy_percent": 80,
+        "target_net_marks_min": 24,
+        "target_net_marks_max": 38,
+        "basis": "prediction",
+        "note": "IT is the highest-value section (2 marks/question, 50 of 125 total marks) and the section this plan is built to maximize. Net-marks range assumes a possible 0.5-mark penalty per wrong answer given the negative-marking ambiguity noted above; if the penalty is actually 0.25 flat, net marks would be slightly higher."
+      },
+      "topics": [
+        {
+          "priority_rank": 1,
+          "topic_id": "IT_01",
+          "topic": "Database Management Systems (DBMS)",
+          "subtopics": [
+            "ER model and normalization",
+            "Keys and constraints",
+            "SQL DDL/DML basics",
+            "Transactions, ACID properties",
+            "Indexing basics",
+            "RDBMS vs NoSQL concepts"
+          ],
+          "importance": "very_high",
+          "preparation_category": "core",
+          "strategic_role": "score_maximization",
+          "recommended_phase": "week_1_primary",
+          "coverage_depth": "deep",
+          "expected_questions_min": 3,
+          "expected_questions_max": 5,
+          "likely_question_formats": [
+            "direct definition/concept MCQ",
+            "true-false statement MCQ",
+            "SQL query output MCQ"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 5,
+          "recommended_practice_questions": 150,
+          "speed_target_seconds_per_question": 40,
+          "prerequisites": [],
+          "common_traps": [
+            "confusing normalization forms (2NF vs 3NF vs BCNF)",
+            "mixing up primary key vs candidate key vs foreign key definitions",
+            "misreading SQL clause order"
+          ],
+          "completion_criteria": [
+            "Can define all normal forms with an example",
+            "Can write and read basic SELECT/JOIN queries confidently",
+            "Can distinguish DBMS terms without hesitation"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 65,
+          "reason": "Named as a high-importance topic across multiple 2026 IT Officer syllabus aggregator pages, though no official IBPS topic list was directly verified.",
+          "source_urls": [
+            "https://www.adda247.com/jobs/ibps-so-it-officer-syllabus"
+          ]
+        },
+        {
+          "priority_rank": 2,
+          "topic_id": "IT_02",
+          "topic": "Computer Networks",
+          "subtopics": [
+            "OSI and TCP/IP models",
+            "IP addressing and subnetting basics",
+            "Network devices (router, switch, hub)",
+            "Protocols (HTTP, FTP, DNS, DHCP, TCP, UDP)",
+            "Network topologies",
+            "Wireless and LAN/WAN basics"
+          ],
+          "importance": "very_high",
+          "preparation_category": "core",
+          "strategic_role": "score_maximization",
+          "recommended_phase": "week_1_primary",
+          "coverage_depth": "deep",
+          "expected_questions_min": 3,
+          "expected_questions_max": 5,
+          "likely_question_formats": [
+            "layer/protocol matching MCQ",
+            "definition-based MCQ",
+            "scenario-based device identification"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 5,
+          "recommended_practice_questions": 150,
+          "speed_target_seconds_per_question": 40,
+          "prerequisites": [],
+          "common_traps": [
+            "confusing OSI layer functions",
+            "mixing TCP vs UDP characteristics",
+            "port number mix-ups"
+          ],
+          "completion_criteria": [
+            "Can map each OSI layer to its function and example protocol",
+            "Can differentiate TCP vs UDP use cases"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 65,
+          "reason": "Consistently listed as high-importance across Adda247, Oliveboard, and Testbook IT Officer syllabus pages.",
+          "source_urls": [
+            "https://www.adda247.com/jobs/ibps-so-it-officer-syllabus",
+            "https://www.oliveboard.in/blog/ibps-so-it-officer-syllabus-and-exam-pattern/"
+          ]
+        },
+        {
+          "priority_rank": 3,
+          "topic_id": "IT_03",
+          "topic": "Operating Systems",
+          "subtopics": [
+            "Process management and scheduling",
+            "Deadlocks",
+            "Memory management and paging",
+            "File systems basics",
+            "Threads vs processes",
+            "Common OS commands"
+          ],
+          "importance": "high",
+          "preparation_category": "core",
+          "strategic_role": "score_maximization",
+          "recommended_phase": "week_1_primary",
+          "coverage_depth": "deep",
+          "expected_questions_min": 2,
+          "expected_questions_max": 4,
+          "likely_question_formats": [
+            "concept-definition MCQ",
+            "scheduling algorithm output MCQ"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 4,
+          "recommended_practice_questions": 120,
+          "speed_target_seconds_per_question": 40,
+          "prerequisites": [],
+          "common_traps": [
+            "confusing scheduling algorithms (FCFS, SJF, Round Robin)",
+            "mixing up paging vs segmentation"
+          ],
+          "completion_criteria": [
+            "Can explain process states and scheduling basics",
+            "Can identify deadlock conditions"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 65,
+          "reason": "Listed as high-importance in the Adda247/Oliveboard IT Officer topic tables.",
+          "source_urls": [
+            "https://www.adda247.com/jobs/ibps-so-it-officer-syllabus"
+          ]
+        },
+        {
+          "priority_rank": 4,
+          "topic_id": "IT_04",
+          "topic": "Object-Oriented Programming (OOPs)",
+          "subtopics": [
+            "Classes and objects",
+            "Inheritance, polymorphism, encapsulation, abstraction",
+            "Constructors and destructors",
+            "Method overloading vs overriding"
+          ],
+          "importance": "high",
+          "preparation_category": "core",
+          "strategic_role": "score_maximization",
+          "recommended_phase": "week_1_primary",
+          "coverage_depth": "deep",
+          "expected_questions_min": 2,
+          "expected_questions_max": 4,
+          "likely_question_formats": [
+            "concept-definition MCQ",
+            "code-output MCQ",
+            "pillar-identification MCQ"
+          ],
+          "difficulty": "moderate_to_difficult",
+          "estimated_learning_hours": 4,
+          "recommended_practice_questions": 120,
+          "speed_target_seconds_per_question": 40,
+          "prerequisites": [],
+          "common_traps": [
+            "confusing overloading vs overriding",
+            "misidentifying which OOP pillar a scenario illustrates"
+          ],
+          "completion_criteria": [
+            "Can define all four OOP pillars with examples",
+            "Can trace simple inheritance-based code snippets"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 65,
+          "reason": "Listed as high-importance in multiple 2026 IT Officer syllabus sources.",
+          "source_urls": [
+            "https://www.adda247.com/jobs/ibps-so-it-officer-syllabus"
+          ]
+        },
+        {
+          "priority_rank": 5,
+          "topic_id": "IT_05",
+          "topic": "Data Structures",
+          "subtopics": [
+            "Arrays, linked lists, stacks, queues",
+            "Trees and binary search trees",
+            "Graphs basics",
+            "Sorting and searching algorithms",
+            "Time complexity basics"
+          ],
+          "importance": "high",
+          "preparation_category": "core",
+          "strategic_role": "score_maximization",
+          "recommended_phase": "week_1_primary",
+          "coverage_depth": "deep",
+          "expected_questions_min": 2,
+          "expected_questions_max": 4,
+          "likely_question_formats": [
+            "concept-definition MCQ",
+            "algorithm-property matching",
+            "complexity identification"
+          ],
+          "difficulty": "moderate_to_difficult",
+          "estimated_learning_hours": 4,
+          "recommended_practice_questions": 120,
+          "speed_target_seconds_per_question": 40,
+          "prerequisites": [],
+          "common_traps": [
+            "confusing stack (LIFO) vs queue (FIFO) applications",
+            "mixing up time complexities of common algorithms"
+          ],
+          "completion_criteria": [
+            "Can list properties of core data structures",
+            "Can state time complexity of common sort/search algorithms"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 65,
+          "reason": "Listed as high-importance across syllabus aggregator sources.",
+          "source_urls": [
+            "https://www.adda247.com/jobs/ibps-so-it-officer-syllabus"
+          ]
+        },
+        {
+          "priority_rank": 6,
+          "topic_id": "IT_06",
+          "topic": "SQL Queries (Practical)",
+          "subtopics": [
+            "SELECT with WHERE/GROUP BY/HAVING/ORDER BY",
+            "JOINs (inner, left, right, full)",
+            "Aggregate functions",
+            "Subqueries basics"
+          ],
+          "importance": "high",
+          "preparation_category": "core",
+          "strategic_role": "score_maximization",
+          "recommended_phase": "week_1_primary",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 1,
+          "expected_questions_max": 3,
+          "likely_question_formats": [
+            "query-output prediction MCQ",
+            "fill-the-clause MCQ"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 3,
+          "recommended_practice_questions": 100,
+          "speed_target_seconds_per_question": 45,
+          "prerequisites": [
+            "IT_01"
+          ],
+          "common_traps": [
+            "confusing JOIN types",
+            "forgetting GROUP BY/HAVING distinction"
+          ],
+          "completion_criteria": [
+            "Can predict output of simple multi-clause SELECT queries"
+          ],
+          "basis": "prediction",
+          "confidence_percent": 45,
+          "reason": "Not explicitly separated from DBMS in retrieved sources; treated as a practical extension of the DBMS topic based on standard IT-officer exam patterns.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 7,
+          "topic_id": "IT_07",
+          "topic": "Programming Languages Fundamentals (C/Java/Python basics)",
+          "subtopics": [
+            "Data types and operators",
+            "Control structures (loops, conditionals)",
+            "Functions/methods basics",
+            "Basic syntax differences across C/Java/Python"
+          ],
+          "importance": "high",
+          "preparation_category": "core",
+          "strategic_role": "score_maximization",
+          "recommended_phase": "week_1_primary",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 1,
+          "expected_questions_max": 3,
+          "likely_question_formats": [
+            "code-output MCQ",
+            "syntax-error identification"
+          ],
+          "difficulty": "moderate_to_difficult",
+          "estimated_learning_hours": 4,
+          "recommended_practice_questions": 100,
+          "speed_target_seconds_per_question": 45,
+          "prerequisites": [],
+          "common_traps": [
+            "operator precedence errors",
+            "off-by-one loop counting mistakes"
+          ],
+          "completion_criteria": [
+            "Can trace simple loop/conditional code by hand"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 60,
+          "reason": "Listed as high-importance ('Programming Languages') in the Adda247 IT Officer topic-importance table.",
+          "source_urls": [
+            "https://www.adda247.com/jobs/ibps-so-it-officer-syllabus"
+          ]
+        },
+        {
+          "priority_rank": 8,
+          "topic_id": "IT_08",
+          "topic": "Computer Organization and Architecture",
+          "subtopics": [
+            "CPU components and instruction cycle",
+            "Memory hierarchy (cache, RAM, ROM)",
+            "Number representation in hardware"
+          ],
+          "importance": "medium",
+          "preparation_category": "supporting",
+          "strategic_role": "accuracy_building",
+          "recommended_phase": "week_1_primary",
+          "coverage_depth": "quick",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "definition MCQ",
+            "component-function matching"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 3,
+          "recommended_practice_questions": 60,
+          "speed_target_seconds_per_question": 40,
+          "prerequisites": [],
+          "common_traps": [
+            "confusing cache levels",
+            "mixing up volatile vs non-volatile memory"
+          ],
+          "completion_criteria": [
+            "Can describe basic instruction cycle and memory hierarchy"
+          ],
+          "basis": "prediction",
+          "confidence_percent": 40,
+          "reason": "Not explicitly named in the retrieved sources' topic-importance tables; included based on standard IT-officer exam coverage in prior cycles.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 9,
+          "topic_id": "IT_09",
+          "topic": "Number Systems and Computer Fundamentals",
+          "subtopics": [
+            "Binary, octal, hexadecimal conversions",
+            "Boolean algebra and logic gates",
+            "Generations of computers",
+            "Input/output devices basics"
+          ],
+          "importance": "medium",
+          "preparation_category": "supporting",
+          "strategic_role": "accuracy_building",
+          "recommended_phase": "week_1_primary",
+          "coverage_depth": "quick",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "conversion calculation MCQ",
+            "logic gate truth-table MCQ"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 2,
+          "recommended_practice_questions": 60,
+          "speed_target_seconds_per_question": 35,
+          "prerequisites": [],
+          "common_traps": [
+            "arithmetic slips in base conversion",
+            "confusing AND/OR/NAND/NOR truth tables"
+          ],
+          "completion_criteria": [
+            "Can convert between number bases quickly",
+            "Can complete basic logic gate truth tables"
+          ],
+          "basis": "prediction",
+          "confidence_percent": 40,
+          "reason": "Standard foundational topic in banking IT officer exams historically; not explicitly itemized in retrieved sources.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 10,
+          "topic_id": "IT_10",
+          "topic": "Software Engineering and SDLC",
+          "subtopics": [
+            "SDLC models (waterfall, agile, spiral)",
+            "Testing basics (unit, integration)",
+            "Requirements and design phases"
+          ],
+          "importance": "medium",
+          "preparation_category": "supporting",
+          "strategic_role": "accuracy_building",
+          "recommended_phase": "week_2_secondary",
+          "coverage_depth": "quick",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "model/phase identification MCQ"
+          ],
+          "difficulty": "easy",
+          "estimated_learning_hours": 2,
+          "recommended_practice_questions": 50,
+          "speed_target_seconds_per_question": 35,
+          "prerequisites": [],
+          "common_traps": [
+            "confusing SDLC model sequencing"
+          ],
+          "completion_criteria": [
+            "Can name and order the phases of at least two SDLC models"
+          ],
+          "basis": "prediction",
+          "confidence_percent": 40,
+          "reason": "Not explicitly named in retrieved topic-importance tables; included as a commonly-tested peripheral IT topic.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 11,
+          "topic_id": "IT_11",
+          "topic": "Cyber Security",
+          "subtopics": [
+            "Types of attacks (phishing, malware, DoS)",
+            "Encryption basics (symmetric vs asymmetric)",
+            "Firewalls and authentication basics"
+          ],
+          "importance": "medium",
+          "preparation_category": "supporting",
+          "strategic_role": "accuracy_building",
+          "recommended_phase": "week_2_secondary",
+          "coverage_depth": "quick",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "definition MCQ",
+            "attack-type identification"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 2,
+          "recommended_practice_questions": 60,
+          "speed_target_seconds_per_question": 35,
+          "prerequisites": [],
+          "common_traps": [
+            "confusing symmetric vs asymmetric encryption",
+            "mixing up virus/worm/trojan definitions"
+          ],
+          "completion_criteria": [
+            "Can define common attack types and basic encryption concepts"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 55,
+          "reason": "Explicitly listed with 'Moderate' expected importance in the Adda247 IT Officer topic-importance table.",
+          "source_urls": [
+            "https://www.adda247.com/jobs/ibps-so-it-officer-syllabus"
+          ]
+        },
+        {
+          "priority_rank": 12,
+          "topic_id": "IT_12",
+          "topic": "Cloud Computing",
+          "subtopics": [
+            "Service models (IaaS, PaaS, SaaS)",
+            "Deployment models (public, private, hybrid)",
+            "Basic cloud benefits/risks"
+          ],
+          "importance": "medium",
+          "preparation_category": "supporting",
+          "strategic_role": "accuracy_building",
+          "recommended_phase": "week_2_secondary",
+          "coverage_depth": "quick",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "model-definition matching MCQ"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 2,
+          "recommended_practice_questions": 60,
+          "speed_target_seconds_per_question": 35,
+          "prerequisites": [],
+          "common_traps": [
+            "confusing IaaS/PaaS/SaaS examples"
+          ],
+          "completion_criteria": [
+            "Can match cloud service/deployment models to definitions and examples"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 55,
+          "reason": "Explicitly listed with 'Moderate' expected importance in the Adda247 IT Officer topic-importance table.",
+          "source_urls": [
+            "https://www.adda247.com/jobs/ibps-so-it-officer-syllabus"
+          ]
+        },
+        {
+          "priority_rank": 13,
+          "topic_id": "IT_13",
+          "topic": "Banking Technology and Digital Banking",
+          "subtopics": [
+            "Core banking systems basics",
+            "UPI, NEFT, RTGS, IMPS basics",
+            "ATM/POS/e-wallet concepts",
+            "Blockchain basics in banking context"
+          ],
+          "importance": "medium",
+          "preparation_category": "supporting",
+          "strategic_role": "accuracy_building",
+          "recommended_phase": "week_2_secondary",
+          "coverage_depth": "quick",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "definition/acronym MCQ",
+            "concept-application MCQ"
+          ],
+          "difficulty": "easy",
+          "estimated_learning_hours": 2,
+          "recommended_practice_questions": 60,
+          "speed_target_seconds_per_question": 30,
+          "prerequisites": [],
+          "common_traps": [
+            "confusing NEFT/RTGS/IMPS transaction limits and timing rules"
+          ],
+          "completion_criteria": [
+            "Can differentiate NEFT/RTGS/IMPS and define common digital payment acronyms"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 55,
+          "reason": "Explicitly listed with 'Moderate' expected importance in the Adda247 IT Officer topic-importance table; naturally relevant given the banking context of the exam.",
+          "source_urls": [
+            "https://www.adda247.com/jobs/ibps-so-it-officer-syllabus"
+          ]
+        },
+        {
+          "priority_rank": 14,
+          "topic_id": "IT_14",
+          "topic": "Artificial Intelligence and Machine Learning Basics",
+          "subtopics": [
+            "Definitions of AI/ML/Deep Learning",
+            "Basic ML types (supervised, unsupervised)",
+            "AI use-cases in banking"
+          ],
+          "importance": "low",
+          "preparation_category": "optional",
+          "strategic_role": "mock_repair_only",
+          "recommended_phase": "only_if_time_remains",
+          "coverage_depth": "skip_unless_mock_exposes",
+          "expected_questions_min": 0,
+          "expected_questions_max": 1,
+          "likely_question_formats": [
+            "definition MCQ"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 1.5,
+          "recommended_practice_questions": 40,
+          "speed_target_seconds_per_question": 35,
+          "prerequisites": [],
+          "common_traps": [
+            "confusing AI vs ML vs Deep Learning scope"
+          ],
+          "completion_criteria": [
+            "Can define AI/ML/DL at a basic level"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 50,
+          "reason": "Listed with 'Moderate' expected importance in Adda247's table, but given low likely question count (1-3 topics compete for very few marginal marks), deprioritized relative to core CS subjects.",
+          "source_urls": [
+            "https://www.adda247.com/jobs/ibps-so-it-officer-syllabus"
+          ]
+        }
+      ],
+      "top_topics_to_complete_first": [
+        "Database Management Systems (DBMS)",
+        "Computer Networks",
+        "Operating Systems",
+        "Object-Oriented Programming (OOPs)",
+        "Data Structures"
+      ],
+      "topics_for_quick_coverage": [
+        "Computer Organization and Architecture",
+        "Number Systems and Computer Fundamentals",
+        "Software Engineering and SDLC",
+        "Cyber Security",
+        "Cloud Computing",
+        "Banking Technology and Digital Banking"
+      ],
+      "topics_to_deprioritize": [
+        "Artificial Intelligence and Machine Learning Basics"
+      ],
+      "most_likely_25_question_distribution": [
+        {
+          "topic": "Database Management Systems (DBMS)",
+          "predicted_question_count": 4,
+          "confidence_percent": 45
+        },
+        {
+          "topic": "Computer Networks",
+          "predicted_question_count": 4,
+          "confidence_percent": 45
+        },
+        {
+          "topic": "Object-Oriented Programming (OOPs)",
+          "predicted_question_count": 3,
+          "confidence_percent": 40
+        },
+        {
+          "topic": "Data Structures",
+          "predicted_question_count": 3,
+          "confidence_percent": 40
+        },
+        {
+          "topic": "Operating Systems",
+          "predicted_question_count": 3,
+          "confidence_percent": 40
+        },
+        {
+          "topic": "Programming Languages Fundamentals (C/Java/Python basics)",
+          "predicted_question_count": 2,
+          "confidence_percent": 35
+        },
+        {
+          "topic": "SQL Queries (Practical)",
+          "predicted_question_count": 2,
+          "confidence_percent": 35
+        },
+        {
+          "topic": "Number Systems and Computer Fundamentals",
+          "predicted_question_count": 1,
+          "confidence_percent": 30
+        },
+        {
+          "topic": "Cyber Security",
+          "predicted_question_count": 1,
+          "confidence_percent": 30
+        },
+        {
+          "topic": "Cloud Computing",
+          "predicted_question_count": 1,
+          "confidence_percent": 30
+        },
+        {
+          "topic": "Banking Technology and Digital Banking",
+          "predicted_question_count": 1,
+          "confidence_percent": 30
+        }
+      ],
+      "section_specific_uncertainties": [
+        "Detailed, topic-wise official syllabus not published by IBPS for CRP SPL-XVI Prelims",
+        "Depth and difficulty of Professional Knowledge questions in the new Prelims format is uncertain since PK was historically a Mains-only, deeper section",
+        "The added topics (SQL, Computer Organization, Number Systems, SDLC) are inferred from general banking IT-officer exam patterns rather than directly confirmed in the retrieved sources",
+        "Exact sub-topic weightage within a broad area like DBMS or Networks cannot be verified"
+      ]
+    },
+    {
+      "section_id": "REASONING",
+      "section_name": "Reasoning Ability",
+      "section_role": "sectional_cutoff_with_safety_buffer",
+      "overall_target": {
+        "safe_attempt_min": 16,
+        "safe_attempt_max": 20,
+        "target_accuracy_percent": 80,
+        "target_net_marks_min": 11,
+        "target_net_marks_max": 16,
+        "basis": "prediction",
+        "note": "Target is calibrated for safe sectional-cutoff clearance with a buffer in a time-constrained 23-day plan, not full mastery of every reasoning topic type."
+      },
+      "topics": [
+        {
+          "priority_rank": 1,
+          "topic_id": "REASONING_01",
+          "topic": "Puzzles and Seating Arrangement",
+          "subtopics": [
+            "Linear seating (single/double row)",
+            "Circular/square seating",
+            "Floor-based puzzles",
+            "Box-based puzzles",
+            "Scheduling (day/month) puzzles"
+          ],
+          "importance": "very_high",
+          "preparation_category": "core",
+          "strategic_role": "cutoff_survival",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "deep",
+          "expected_questions_min": 6,
+          "expected_questions_max": 10,
+          "likely_question_formats": [
+            "5-question puzzle sets with arrangement grid"
+          ],
+          "difficulty": "moderate_to_difficult",
+          "estimated_learning_hours": 6,
+          "recommended_practice_questions": 300,
+          "speed_target_seconds_per_question": 75,
+          "prerequisites": [],
+          "common_traps": [
+            "missing negative/conditional clues",
+            "not testing all possible cases before finalizing arrangement",
+            "misreading 'immediately' vs 'not immediately' conditions"
+          ],
+          "completion_criteria": [
+            "Can solve a moderate-difficulty puzzle set within 8-10 minutes with high accuracy"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 60,
+          "reason": "Puzzles and Seating Arrangement are listed as core reasoning topics in the retrieved syllabus source, consistent with standard banking-exam reasoning weightage, though the source itself reflects an earlier (2023-referenced) syllabus page.",
+          "source_urls": [
+            "https://www.pw.live/banking/exams/ibps-so-syllabus"
+          ]
+        },
+        {
+          "priority_rank": 2,
+          "topic_id": "REASONING_02",
+          "topic": "Syllogism",
+          "subtopics": [
+            "Basic statement-conclusion rules",
+            "Possibility-based syllogism",
+            "Coded syllogism"
+          ],
+          "importance": "high",
+          "preparation_category": "core",
+          "strategic_role": "accuracy_building",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "deep",
+          "expected_questions_min": 3,
+          "expected_questions_max": 5,
+          "likely_question_formats": [
+            "statement + two conclusions, choose which follows"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 2.5,
+          "recommended_practice_questions": 150,
+          "speed_target_seconds_per_question": 40,
+          "prerequisites": [],
+          "common_traps": [
+            "forgetting to check 'possibility' cases",
+            "applying Venn logic inconsistently"
+          ],
+          "completion_criteria": [
+            "Can solve standard 2-conclusion syllogism sets with near-100% accuracy quickly"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 60,
+          "reason": "Explicitly listed as a reasoning topic in the retrieved syllabus source.",
+          "source_urls": [
+            "https://www.pw.live/banking/exams/ibps-so-syllabus"
+          ]
+        },
+        {
+          "priority_rank": 3,
+          "topic_id": "REASONING_03",
+          "topic": "Inequality (Direct and Coded)",
+          "subtopics": [
+            "Direct inequality symbols",
+            "Coded inequality",
+            "Combining multiple statements"
+          ],
+          "importance": "high",
+          "preparation_category": "core",
+          "strategic_role": "speed_building",
+          "recommended_phase": "week_1_maintenance",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 2,
+          "expected_questions_max": 4,
+          "likely_question_formats": [
+            "symbol-chain conclusion MCQ"
+          ],
+          "difficulty": "easy",
+          "estimated_learning_hours": 2,
+          "recommended_practice_questions": 150,
+          "speed_target_seconds_per_question": 25,
+          "prerequisites": [],
+          "common_traps": [
+            "sign-flip errors when combining statements",
+            "confusing 'either-or' conclusion cases"
+          ],
+          "completion_criteria": [
+            "Can solve standard inequality chains in under 30 seconds each"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 60,
+          "reason": "Explicitly listed as 'Inequalities' in the retrieved syllabus source.",
+          "source_urls": [
+            "https://www.pw.live/banking/exams/ibps-so-syllabus"
+          ]
+        },
+        {
+          "priority_rank": 4,
+          "topic_id": "REASONING_04",
+          "topic": "Alphanumeric and Number Series",
+          "subtopics": [
+            "Letter/number/symbol series completion",
+            "Series-based coding"
+          ],
+          "importance": "medium",
+          "preparation_category": "supporting",
+          "strategic_role": "speed_building",
+          "recommended_phase": "week_1_maintenance",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 1,
+          "expected_questions_max": 3,
+          "likely_question_formats": [
+            "find the missing/next term"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 1.5,
+          "recommended_practice_questions": 100,
+          "speed_target_seconds_per_question": 30,
+          "prerequisites": [],
+          "common_traps": [
+            "misreading pattern direction (ascending vs descending)"
+          ],
+          "completion_criteria": [
+            "Can identify common series patterns within 30 seconds"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 55,
+          "reason": "Explicitly listed as 'Alphanumeric Series' in the retrieved syllabus source.",
+          "source_urls": [
+            "https://www.pw.live/banking/exams/ibps-so-syllabus"
+          ]
+        },
+        {
+          "priority_rank": 5,
+          "topic_id": "REASONING_05",
+          "topic": "Coding-Decoding",
+          "subtopics": [
+            "Letter/word coding patterns",
+            "Substitution coding",
+            "New-pattern coding"
+          ],
+          "importance": "medium",
+          "preparation_category": "supporting",
+          "strategic_role": "accuracy_building",
+          "recommended_phase": "week_1_maintenance",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 1,
+          "expected_questions_max": 3,
+          "likely_question_formats": [
+            "pattern-deduction then apply-to-new-word MCQ"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 1.5,
+          "recommended_practice_questions": 100,
+          "speed_target_seconds_per_question": 40,
+          "prerequisites": [],
+          "common_traps": [
+            "assuming a wrong pattern too early without checking against all given examples"
+          ],
+          "completion_criteria": [
+            "Can decode a standard letter-shift or substitution pattern within 45 seconds"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 50,
+          "reason": "Not explicitly separately named in the retrieved list (which included 'Input-Output' but not a distinct coding-decoding entry); included based on standard banking-reasoning syllabus, so confidence is moderate.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 6,
+          "topic_id": "REASONING_06",
+          "topic": "Blood Relations",
+          "subtopics": [
+            "Direct relation puzzles",
+            "Coded blood relations",
+            "Family tree diagrams"
+          ],
+          "importance": "medium",
+          "preparation_category": "supporting",
+          "strategic_role": "accuracy_building",
+          "recommended_phase": "week_1_maintenance",
+          "coverage_depth": "quick",
+          "expected_questions_min": 1,
+          "expected_questions_max": 3,
+          "likely_question_formats": [
+            "relation-chain deduction MCQ"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 1.5,
+          "recommended_practice_questions": 80,
+          "speed_target_seconds_per_question": 45,
+          "prerequisites": [],
+          "common_traps": [
+            "gender assumption errors",
+            "losing track of generation levels"
+          ],
+          "completion_criteria": [
+            "Can draw a family tree from a 3-4 statement clue set within 60 seconds"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 60,
+          "reason": "Explicitly listed as 'Blood Relations' in the retrieved syllabus source.",
+          "source_urls": [
+            "https://www.pw.live/banking/exams/ibps-so-syllabus"
+          ]
+        },
+        {
+          "priority_rank": 7,
+          "topic_id": "REASONING_07",
+          "topic": "Direction and Distance",
+          "subtopics": [
+            "Direction sense with turns",
+            "Shortest distance calculation",
+            "Direction + blood relation combined sets"
+          ],
+          "importance": "medium",
+          "preparation_category": "supporting",
+          "strategic_role": "speed_building",
+          "recommended_phase": "week_1_maintenance",
+          "coverage_depth": "quick",
+          "expected_questions_min": 1,
+          "expected_questions_max": 3,
+          "likely_question_formats": [
+            "path-tracing then distance/direction MCQ"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 1.5,
+          "recommended_practice_questions": 80,
+          "speed_target_seconds_per_question": 40,
+          "prerequisites": [],
+          "common_traps": [
+            "left-right turn confusion",
+            "forgetting final-direction vs shortest-distance distinction"
+          ],
+          "completion_criteria": [
+            "Can trace a 4-5 step direction problem accurately within 45 seconds"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 60,
+          "reason": "Explicitly listed as 'Distance and Direction' in the retrieved syllabus source.",
+          "source_urls": [
+            "https://www.pw.live/banking/exams/ibps-so-syllabus"
+          ]
+        },
+        {
+          "priority_rank": 8,
+          "topic_id": "REASONING_08",
+          "topic": "Data Sufficiency",
+          "subtopics": [
+            "Two-statement sufficiency logic",
+            "Standard answer-choice conventions"
+          ],
+          "importance": "medium",
+          "preparation_category": "supporting",
+          "strategic_role": "accuracy_building",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "quick",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "statement I/II sufficiency MCQ"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 1.5,
+          "recommended_practice_questions": 60,
+          "speed_target_seconds_per_question": 50,
+          "prerequisites": [],
+          "common_traps": [
+            "misapplying standard answer-choice conventions",
+            "over-assuming information not stated"
+          ],
+          "completion_criteria": [
+            "Can correctly classify sufficiency in standard 2-statement questions"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 55,
+          "reason": "Explicitly listed as 'Data Sufficiency' in the retrieved syllabus source.",
+          "source_urls": [
+            "https://www.pw.live/banking/exams/ibps-so-syllabus"
+          ]
+        },
+        {
+          "priority_rank": 9,
+          "topic_id": "REASONING_09",
+          "topic": "Order and Ranking",
+          "subtopics": [
+            "Linear ranking",
+            "Comparative ranking with ties"
+          ],
+          "importance": "medium",
+          "preparation_category": "supporting",
+          "strategic_role": "speed_building",
+          "recommended_phase": "week_1_maintenance",
+          "coverage_depth": "quick",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "rank-deduction from clue set MCQ"
+          ],
+          "difficulty": "easy",
+          "estimated_learning_hours": 1,
+          "recommended_practice_questions": 60,
+          "speed_target_seconds_per_question": 30,
+          "prerequisites": [],
+          "common_traps": [
+            "counting position from wrong end (top vs bottom)"
+          ],
+          "completion_criteria": [
+            "Can solve standard ranking clue sets within 30 seconds"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 55,
+          "reason": "Explicitly listed as 'Order and Ranking' in the retrieved syllabus source.",
+          "source_urls": [
+            "https://www.pw.live/banking/exams/ibps-so-syllabus"
+          ]
+        },
+        {
+          "priority_rank": 10,
+          "topic_id": "REASONING_10",
+          "topic": "Verbal Reasoning",
+          "subtopics": [
+            "Statement-argument",
+            "Statement-assumption",
+            "Course of action"
+          ],
+          "importance": "low",
+          "preparation_category": "optional",
+          "strategic_role": "accuracy_building",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "quick",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "statement + assumption/argument MCQ"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 1.5,
+          "recommended_practice_questions": 60,
+          "speed_target_seconds_per_question": 45,
+          "prerequisites": [],
+          "common_traps": [
+            "confusing assumption vs inference",
+            "over-thinking beyond the given statement"
+          ],
+          "completion_criteria": [
+            "Can classify assumption/argument validity in standard question formats"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 50,
+          "reason": "Explicitly listed as 'Verbal Reasoning' in the retrieved syllabus source, though its Prelims-level frequency is uncertain.",
+          "source_urls": [
+            "https://www.pw.live/banking/exams/ibps-so-syllabus"
+          ]
+        },
+        {
+          "priority_rank": 11,
+          "topic_id": "REASONING_11",
+          "topic": "Input-Output",
+          "subtopics": [
+            "Word/number rearrangement steps",
+            "Shifting-based input-output"
+          ],
+          "importance": "low",
+          "preparation_category": "optional",
+          "strategic_role": "mock_repair_only",
+          "recommended_phase": "days_15_23_repair",
+          "coverage_depth": "skip_unless_mock_exposes",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "step-by-step rearrangement MCQ"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 1,
+          "recommended_practice_questions": 50,
+          "speed_target_seconds_per_question": 50,
+          "prerequisites": [],
+          "common_traps": [
+            "losing track of the step count",
+            "misapplying the shifting rule inconsistently"
+          ],
+          "completion_criteria": [
+            "Can identify the shifting rule from 2-3 given steps"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 50,
+          "reason": "Explicitly listed as 'Input-Output' in the retrieved syllabus source, but this format has become less common in recent banking prelims and is deprioritized accordingly.",
+          "source_urls": [
+            "https://www.pw.live/banking/exams/ibps-so-syllabus"
+          ]
+        }
+      ],
+      "top_topics_to_complete_first": [
+        "Puzzles and Seating Arrangement",
+        "Syllogism",
+        "Inequality (Direct and Coded)"
+      ],
+      "topics_for_quick_coverage": [
+        "Alphanumeric and Number Series",
+        "Coding-Decoding",
+        "Blood Relations",
+        "Direction and Distance",
+        "Order and Ranking"
+      ],
+      "topics_to_deprioritize": [
+        "Input-Output",
+        "Verbal Reasoning"
+      ],
+      "most_likely_25_question_distribution": [
+        {
+          "topic": "Puzzles and Seating Arrangement",
+          "predicted_question_count": 8,
+          "confidence_percent": 45
+        },
+        {
+          "topic": "Syllogism",
+          "predicted_question_count": 4,
+          "confidence_percent": 40
+        },
+        {
+          "topic": "Inequality (Direct and Coded)",
+          "predicted_question_count": 3,
+          "confidence_percent": 40
+        },
+        {
+          "topic": "Blood Relations",
+          "predicted_question_count": 2,
+          "confidence_percent": 35
+        },
+        {
+          "topic": "Direction and Distance",
+          "predicted_question_count": 2,
+          "confidence_percent": 35
+        },
+        {
+          "topic": "Alphanumeric and Number Series",
+          "predicted_question_count": 2,
+          "confidence_percent": 35
+        },
+        {
+          "topic": "Coding-Decoding",
+          "predicted_question_count": 2,
+          "confidence_percent": 30
+        },
+        {
+          "topic": "Order and Ranking",
+          "predicted_question_count": 1,
+          "confidence_percent": 30
+        },
+        {
+          "topic": "Data Sufficiency",
+          "predicted_question_count": 1,
+          "confidence_percent": 30
+        }
+      ],
+      "section_specific_uncertainties": [
+        "The reasoning topic list was sourced from an aggregator page apparently tied to an earlier (2023-referenced) IBPS SO syllabus, not confirmed against the CRP SPL-XVI 2026 notification",
+        "Exact puzzle-type frequency (seating vs. floor vs. box-based) within Puzzles cannot be verified",
+        "Whether Input-Output still appears at all in the current Prelims is uncertain, since this format has been phased out of several recent banking prelims exams"
+      ]
+    },
+    {
+      "section_id": "QA",
+      "section_name": "Quantitative Aptitude",
+      "section_role": "sectional_cutoff_with_safety_buffer",
+      "overall_target": {
+        "safe_attempt_min": 14,
+        "safe_attempt_max": 18,
+        "target_accuracy_percent": 75,
+        "target_net_marks_min": 9,
+        "target_net_marks_max": 14,
+        "basis": "prediction",
+        "note": "QA targets are set slightly lower than Reasoning/English because DI and word-problem arithmetic tend to be more time-consuming; the goal remains safe cutoff clearance with a buffer, not full syllabus mastery."
+      },
+      "topics": [
+        {
+          "priority_rank": 1,
+          "topic_id": "QA_01",
+          "topic": "Simplification and Approximation",
+          "subtopics": [
+            "BODMAS-based simplification",
+            "Approximation of decimals/percentages/roots",
+            "Fraction and surds simplification"
+          ],
+          "importance": "very_high",
+          "preparation_category": "core",
+          "strategic_role": "speed_building",
+          "recommended_phase": "week_1_maintenance",
+          "coverage_depth": "deep",
+          "expected_questions_min": 4,
+          "expected_questions_max": 6,
+          "likely_question_formats": [
+            "direct calculation MCQ"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 2,
+          "recommended_practice_questions": 200,
+          "speed_target_seconds_per_question": 25,
+          "prerequisites": [],
+          "common_traps": [
+            "BODMAS order errors",
+            "rounding too early in multi-step approximation"
+          ],
+          "completion_criteria": [
+            "Can solve standard simplification/approximation sets in under 20 seconds each with high accuracy"
+          ],
+          "basis": "prediction",
+          "confidence_percent": 50,
+          "reason": "Standard, near-universal first topic in banking QA sections based on general domain knowledge; not explicitly itemized in the retrieved sources for this specific exam cycle.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 2,
+          "topic_id": "QA_02",
+          "topic": "Data Interpretation",
+          "subtopics": [
+            "Table DI",
+            "Bar and line graph DI",
+            "Pie chart DI",
+            "Caselet DI"
+          ],
+          "importance": "very_high",
+          "preparation_category": "core",
+          "strategic_role": "cutoff_survival",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "deep",
+          "expected_questions_min": 4,
+          "expected_questions_max": 6,
+          "likely_question_formats": [
+            "4-5 question sets based on one dataset"
+          ],
+          "difficulty": "moderate_to_difficult",
+          "estimated_learning_hours": 4,
+          "recommended_practice_questions": 150,
+          "speed_target_seconds_per_question": 75,
+          "prerequisites": [
+            "QA_01",
+            "QA_05"
+          ],
+          "common_traps": [
+            "misreading axis scale or units",
+            "calculation errors compounding across sub-questions in a set"
+          ],
+          "completion_criteria": [
+            "Can complete a moderate DI set within 6-7 minutes with acceptable accuracy"
+          ],
+          "basis": "prediction",
+          "confidence_percent": 50,
+          "reason": "Standard high-weightage QA topic in banking exams based on general domain knowledge; not explicitly detailed in the retrieved sources for this specific cycle.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 3,
+          "topic_id": "QA_03",
+          "topic": "Number Series",
+          "subtopics": [
+            "Missing term series",
+            "Wrong term series"
+          ],
+          "importance": "high",
+          "preparation_category": "core",
+          "strategic_role": "speed_building",
+          "recommended_phase": "week_1_maintenance",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 2,
+          "expected_questions_max": 4,
+          "likely_question_formats": [
+            "find missing/wrong number in sequence"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 2,
+          "recommended_practice_questions": 150,
+          "speed_target_seconds_per_question": 35,
+          "prerequisites": [
+            "QA_01"
+          ],
+          "common_traps": [
+            "assuming a single-operation pattern when it's actually alternating"
+          ],
+          "completion_criteria": [
+            "Can identify common series patterns within 30-40 seconds"
+          ],
+          "basis": "prediction",
+          "confidence_percent": 50,
+          "reason": "Standard recurring banking QA topic; not explicitly itemized in the retrieved sources.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 4,
+          "topic_id": "QA_04",
+          "topic": "Quadratic Equations",
+          "subtopics": [
+            "Factorization method",
+            "Comparing roots of two equations"
+          ],
+          "importance": "high",
+          "preparation_category": "core",
+          "strategic_role": "speed_building",
+          "recommended_phase": "week_1_maintenance",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 2,
+          "expected_questions_max": 4,
+          "likely_question_formats": [
+            "solve and compare two equations MCQ"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 1.5,
+          "recommended_practice_questions": 150,
+          "speed_target_seconds_per_question": 30,
+          "prerequisites": [
+            "QA_01"
+          ],
+          "common_traps": [
+            "sign errors during factorization",
+            "misapplying the relation-comparison answer conventions"
+          ],
+          "completion_criteria": [
+            "Can solve and compare standard quadratic pairs within 40 seconds"
+          ],
+          "basis": "prediction",
+          "confidence_percent": 50,
+          "reason": "Standard recurring banking QA topic; not explicitly itemized in the retrieved sources.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 5,
+          "topic_id": "QA_05",
+          "topic": "Percentage",
+          "subtopics": [
+            "Percentage change",
+            "Percentage-to-fraction conversions",
+            "Successive percentage change"
+          ],
+          "importance": "high",
+          "preparation_category": "core",
+          "strategic_role": "speed_building",
+          "recommended_phase": "week_1_maintenance",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 1,
+          "expected_questions_max": 3,
+          "likely_question_formats": [
+            "direct calculation or word-problem MCQ"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 1.5,
+          "recommended_practice_questions": 100,
+          "speed_target_seconds_per_question": 35,
+          "prerequisites": [
+            "QA_01"
+          ],
+          "common_traps": [
+            "confusing percentage point change with percentage change",
+            "errors in successive percentage change formula"
+          ],
+          "completion_criteria": [
+            "Can compute successive percentage changes and reverse percentages confidently"
+          ],
+          "basis": "prediction",
+          "confidence_percent": 50,
+          "reason": "Foundational arithmetic topic underlying many other QA topics; standard in banking QA syllabus.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 6,
+          "topic_id": "QA_06",
+          "topic": "Ratio, Proportion and Averages",
+          "subtopics": [
+            "Ratio simplification and combination",
+            "Direct/inverse proportion",
+            "Averages and weighted averages"
+          ],
+          "importance": "medium",
+          "preparation_category": "supporting",
+          "strategic_role": "accuracy_building",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 1,
+          "expected_questions_max": 3,
+          "likely_question_formats": [
+            "word-problem MCQ"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 1.5,
+          "recommended_practice_questions": 100,
+          "speed_target_seconds_per_question": 40,
+          "prerequisites": [
+            "QA_05"
+          ],
+          "common_traps": [
+            "setting up the ratio/proportion equation incorrectly from word problems"
+          ],
+          "completion_criteria": [
+            "Can set up and solve standard ratio/average word problems within 45 seconds"
+          ],
+          "basis": "prediction",
+          "confidence_percent": 50,
+          "reason": "Standard banking QA arithmetic topic; not explicitly itemized in the retrieved sources.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 7,
+          "topic_id": "QA_07",
+          "topic": "Profit and Loss",
+          "subtopics": [
+            "Cost price/selling price relations",
+            "Discount and marked price",
+            "Successive discounts"
+          ],
+          "importance": "medium",
+          "preparation_category": "supporting",
+          "strategic_role": "accuracy_building",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "word-problem MCQ"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 1.5,
+          "recommended_practice_questions": 100,
+          "speed_target_seconds_per_question": 40,
+          "prerequisites": [
+            "QA_05"
+          ],
+          "common_traps": [
+            "confusing marked price vs cost price basis for discount/profit calculations"
+          ],
+          "completion_criteria": [
+            "Can solve standard profit/loss/discount word problems reliably"
+          ],
+          "basis": "prediction",
+          "confidence_percent": 50,
+          "reason": "Standard banking QA arithmetic topic; not explicitly itemized in the retrieved sources.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 8,
+          "topic_id": "QA_08",
+          "topic": "Simple and Compound Interest",
+          "subtopics": [
+            "SI/CI formulas",
+            "Difference between SI and CI over 2-3 years",
+            "Installment-based problems"
+          ],
+          "importance": "medium",
+          "preparation_category": "supporting",
+          "strategic_role": "accuracy_building",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "formula-application word problem MCQ"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 1.5,
+          "recommended_practice_questions": 100,
+          "speed_target_seconds_per_question": 45,
+          "prerequisites": [
+            "QA_05"
+          ],
+          "common_traps": [
+            "misapplying compound interest formula for non-annual compounding"
+          ],
+          "completion_criteria": [
+            "Can solve standard SI/CI and SI-CI-difference problems within a minute"
+          ],
+          "basis": "prediction",
+          "confidence_percent": 50,
+          "reason": "Standard banking QA arithmetic topic; not explicitly itemized in the retrieved sources.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 9,
+          "topic_id": "QA_09",
+          "topic": "Time and Work",
+          "subtopics": [
+            "Individual and combined work rates",
+            "Work-and-wages problems",
+            "Pipes and cisterns"
+          ],
+          "importance": "medium",
+          "preparation_category": "supporting",
+          "strategic_role": "accuracy_building",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "work-rate word problem MCQ"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 1.5,
+          "recommended_practice_questions": 100,
+          "speed_target_seconds_per_question": 45,
+          "prerequisites": [
+            "QA_06"
+          ],
+          "common_traps": [
+            "errors in combining work rates with differing efficiencies"
+          ],
+          "completion_criteria": [
+            "Can set up combined work-rate equations correctly within a minute"
+          ],
+          "basis": "prediction",
+          "confidence_percent": 50,
+          "reason": "Standard banking QA arithmetic topic; not explicitly itemized in the retrieved sources.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 10,
+          "topic_id": "QA_10",
+          "topic": "Time, Speed and Distance",
+          "subtopics": [
+            "Basic speed-distance-time relations",
+            "Relative speed (trains, boats/streams)",
+            "Average speed problems"
+          ],
+          "importance": "medium",
+          "preparation_category": "supporting",
+          "strategic_role": "accuracy_building",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "word-problem MCQ"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 1.5,
+          "recommended_practice_questions": 100,
+          "speed_target_seconds_per_question": 45,
+          "prerequisites": [
+            "QA_06"
+          ],
+          "common_traps": [
+            "unit conversion errors (km/h vs m/s)",
+            "sign errors in relative speed for opposite vs same direction"
+          ],
+          "completion_criteria": [
+            "Can solve standard TSD and relative speed problems within a minute"
+          ],
+          "basis": "prediction",
+          "confidence_percent": 50,
+          "reason": "Standard banking QA arithmetic topic; not explicitly itemized in the retrieved sources.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 11,
+          "topic_id": "QA_11",
+          "topic": "Number System",
+          "subtopics": [
+            "Divisibility rules",
+            "LCM and HCF",
+            "Factors and multiples"
+          ],
+          "importance": "medium",
+          "preparation_category": "supporting",
+          "strategic_role": "speed_building",
+          "recommended_phase": "week_1_maintenance",
+          "coverage_depth": "quick",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "direct calculation MCQ"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 1,
+          "recommended_practice_questions": 60,
+          "speed_target_seconds_per_question": 30,
+          "prerequisites": [],
+          "common_traps": [
+            "divisibility rule misapplication for composite numbers"
+          ],
+          "completion_criteria": [
+            "Can apply divisibility rules and compute LCM/HCF quickly"
+          ],
+          "basis": "prediction",
+          "confidence_percent": 45,
+          "reason": "Standard foundational QA topic; not explicitly itemized in retrieved sources.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 12,
+          "topic_id": "QA_12",
+          "topic": "Mixture and Alligation",
+          "subtopics": [
+            "Alligation rule basics",
+            "Mixture replacement problems"
+          ],
+          "importance": "low",
+          "preparation_category": "optional",
+          "strategic_role": "mock_repair_only",
+          "recommended_phase": "only_if_time_remains",
+          "coverage_depth": "skip_unless_mock_exposes",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "ratio-based mixture MCQ"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 1,
+          "recommended_practice_questions": 60,
+          "speed_target_seconds_per_question": 50,
+          "prerequisites": [
+            "QA_06"
+          ],
+          "common_traps": [
+            "applying alligation formula in the wrong direction"
+          ],
+          "completion_criteria": [
+            "Can apply the alligation rule to a basic two-mixture problem"
+          ],
+          "basis": "prediction",
+          "confidence_percent": 45,
+          "reason": "Standard but lower-frequency banking QA topic; not explicitly itemized in retrieved sources.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 13,
+          "topic_id": "QA_13",
+          "topic": "Permutation, Combination and Probability",
+          "subtopics": [
+            "Basic nPr/nCr calculations",
+            "Simple probability problems"
+          ],
+          "importance": "low",
+          "preparation_category": "optional",
+          "strategic_role": "mock_repair_only",
+          "recommended_phase": "only_if_time_remains",
+          "coverage_depth": "skip_unless_mock_exposes",
+          "expected_questions_min": 0,
+          "expected_questions_max": 1,
+          "likely_question_formats": [
+            "direct formula-application MCQ"
+          ],
+          "difficulty": "moderate_to_difficult",
+          "estimated_learning_hours": 1,
+          "recommended_practice_questions": 60,
+          "speed_target_seconds_per_question": 50,
+          "prerequisites": [],
+          "common_traps": [
+            "confusing permutation vs combination scenarios"
+          ],
+          "completion_criteria": [
+            "Can distinguish permutation vs combination scenarios and apply basic formulas"
+          ],
+          "basis": "prediction",
+          "confidence_percent": 40,
+          "reason": "Typically low-frequency and time-costly in banking prelims; deprioritized accordingly.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 14,
+          "topic_id": "QA_14",
+          "topic": "Mensuration",
+          "subtopics": [
+            "Area/perimeter of basic 2D shapes",
+            "Volume/surface area of basic 3D shapes"
+          ],
+          "importance": "low",
+          "preparation_category": "optional",
+          "strategic_role": "mock_repair_only",
+          "recommended_phase": "only_if_time_remains",
+          "coverage_depth": "skip_unless_mock_exposes",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "direct formula-application MCQ"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 1,
+          "recommended_practice_questions": 60,
+          "speed_target_seconds_per_question": 45,
+          "prerequisites": [],
+          "common_traps": [
+            "formula mix-ups between related shapes (e.g., cylinder vs cone)"
+          ],
+          "completion_criteria": [
+            "Can recall and apply basic area/volume formulas for common shapes"
+          ],
+          "basis": "prediction",
+          "confidence_percent": 40,
+          "reason": "Standard but lower-frequency banking QA topic; not explicitly itemized in retrieved sources.",
+          "source_urls": []
+        }
+      ],
+      "top_topics_to_complete_first": [
+        "Simplification and Approximation",
+        "Data Interpretation",
+        "Number Series",
+        "Quadratic Equations"
+      ],
+      "topics_for_quick_coverage": [
+        "Percentage",
+        "Ratio, Proportion and Averages",
+        "Number System"
+      ],
+      "topics_to_deprioritize": [
+        "Mixture and Alligation",
+        "Permutation, Combination and Probability",
+        "Mensuration"
+      ],
+      "most_likely_25_question_distribution": [
+        {
+          "topic": "Simplification and Approximation",
+          "predicted_question_count": 5,
+          "confidence_percent": 40
+        },
+        {
+          "topic": "Data Interpretation",
+          "predicted_question_count": 5,
+          "confidence_percent": 40
+        },
+        {
+          "topic": "Number Series",
+          "predicted_question_count": 3,
+          "confidence_percent": 35
+        },
+        {
+          "topic": "Quadratic Equations",
+          "predicted_question_count": 3,
+          "confidence_percent": 35
+        },
+        {
+          "topic": "Percentage",
+          "predicted_question_count": 2,
+          "confidence_percent": 30
+        },
+        {
+          "topic": "Ratio, Proportion and Averages",
+          "predicted_question_count": 2,
+          "confidence_percent": 30
+        },
+        {
+          "topic": "Profit and Loss",
+          "predicted_question_count": 1,
+          "confidence_percent": 25
+        },
+        {
+          "topic": "Simple and Compound Interest",
+          "predicted_question_count": 1,
+          "confidence_percent": 25
+        },
+        {
+          "topic": "Time and Work",
+          "predicted_question_count": 1,
+          "confidence_percent": 25
+        },
+        {
+          "topic": "Time, Speed and Distance",
+          "predicted_question_count": 1,
+          "confidence_percent": 25
+        },
+        {
+          "topic": "Mensuration",
+          "predicted_question_count": 1,
+          "confidence_percent": 20
+        }
+      ],
+      "section_specific_uncertainties": [
+        "The retrieved search results did not provide a detailed QA subtopic breakdown for this specific exam cycle; the topic list here reflects general standard banking-exam QA syllabus knowledge, not a source-confirmed list",
+        "Weightage split between Data Interpretation and pure arithmetic word problems is unverified for the new Prelims-with-Professional-Knowledge format",
+        "Whether higher-difficulty topics like P&C/Probability appear at all in this Prelims is uncertain"
+      ]
+    },
+    {
+      "section_id": "ENGLISH",
+      "section_name": "English Language",
+      "section_role": "sectional_cutoff_with_safety_buffer",
+      "overall_target": {
+        "safe_attempt_min": 18,
+        "safe_attempt_max": 22,
+        "target_accuracy_percent": 80,
+        "target_net_marks_min": 13,
+        "target_net_marks_max": 18,
+        "basis": "prediction",
+        "note": "English is generally the most time-efficient section to secure a safe cutoff buffer in, given strong RC and grammar-accuracy topics."
+      },
+      "topics": [
+        {
+          "priority_rank": 1,
+          "topic_id": "ENGLISH_01",
+          "topic": "Reading Comprehension",
+          "subtopics": [
+            "Main idea/inference questions",
+            "Vocabulary-in-context questions",
+            "Tone and author's-view questions"
+          ],
+          "importance": "very_high",
+          "preparation_category": "core",
+          "strategic_role": "cutoff_survival",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "deep",
+          "expected_questions_min": 6,
+          "expected_questions_max": 10,
+          "likely_question_formats": [
+            "passage + 5-8 question set"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 3,
+          "recommended_practice_questions": 100,
+          "speed_target_seconds_per_question": 60,
+          "prerequisites": [],
+          "common_traps": [
+            "choosing an option that is factually true but not what the passage states",
+            "over-relying on a single keyword match instead of full context"
+          ],
+          "completion_criteria": [
+            "Can complete a standard RC passage with 5-6 questions within 8-9 minutes at acceptable accuracy"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 65,
+          "reason": "Explicitly listed as 'Reading Comprehension' in the retrieved English syllabus breakdown for the IT Officer post.",
+          "source_urls": [
+            "https://www.oliveboard.in/blog/ibps-so-it-officer-syllabus-and-exam-pattern/"
+          ]
+        },
+        {
+          "priority_rank": 2,
+          "topic_id": "ENGLISH_02",
+          "topic": "Error Detection / Spotting Errors",
+          "subtopics": [
+            "Subject-verb agreement",
+            "Tense errors",
+            "Article and preposition errors",
+            "Parallelism errors"
+          ],
+          "importance": "high",
+          "preparation_category": "core",
+          "strategic_role": "accuracy_building",
+          "recommended_phase": "week_1_maintenance",
+          "coverage_depth": "deep",
+          "expected_questions_min": 3,
+          "expected_questions_max": 5,
+          "likely_question_formats": [
+            "identify the erroneous part of a sentence"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 2,
+          "recommended_practice_questions": 150,
+          "speed_target_seconds_per_question": 25,
+          "prerequisites": [],
+          "common_traps": [
+            "overlooking subtle subject-verb agreement across long clauses",
+            "misidentifying idiomatic prepositions as errors"
+          ],
+          "completion_criteria": [
+            "Can spot standard grammar errors in under 30 seconds per sentence with high accuracy"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 65,
+          "reason": "Explicitly listed as 'Error Detection' in the retrieved English syllabus breakdown; also independently listed as 'Spotting Errors' in the older reasoning/English aggregator source.",
+          "source_urls": [
+            "https://www.oliveboard.in/blog/ibps-so-it-officer-syllabus-and-exam-pattern/"
+          ]
+        },
+        {
+          "priority_rank": 3,
+          "topic_id": "ENGLISH_03",
+          "topic": "Cloze Test",
+          "subtopics": [
+            "Vocabulary-based blanks",
+            "Grammar-based blanks",
+            "Context-based blanks"
+          ],
+          "importance": "high",
+          "preparation_category": "core",
+          "strategic_role": "accuracy_building",
+          "recommended_phase": "week_1_maintenance",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 3,
+          "expected_questions_max": 5,
+          "likely_question_formats": [
+            "passage with 5-6 blanks, choose best-fit word"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 2,
+          "recommended_practice_questions": 100,
+          "speed_target_seconds_per_question": 30,
+          "prerequisites": [],
+          "common_traps": [
+            "picking a synonym that fits meaning but not grammatical form",
+            "ignoring the overall passage tone when selecting a word"
+          ],
+          "completion_criteria": [
+            "Can complete a standard cloze passage within 5-6 minutes at good accuracy"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 65,
+          "reason": "Explicitly listed as 'Cloze Test' in the retrieved English syllabus breakdown.",
+          "source_urls": [
+            "https://www.oliveboard.in/blog/ibps-so-it-officer-syllabus-and-exam-pattern/"
+          ]
+        },
+        {
+          "priority_rank": 4,
+          "topic_id": "ENGLISH_04",
+          "topic": "Fill in the Blanks",
+          "subtopics": [
+            "Single-blank sentences",
+            "Double-blank sentences"
+          ],
+          "importance": "medium",
+          "preparation_category": "supporting",
+          "strategic_role": "accuracy_building",
+          "recommended_phase": "week_1_maintenance",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 1,
+          "expected_questions_max": 3,
+          "likely_question_formats": [
+            "choose the best word(s) to complete a sentence"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 1.5,
+          "recommended_practice_questions": 80,
+          "speed_target_seconds_per_question": 25,
+          "prerequisites": [
+            "ENGLISH_07"
+          ],
+          "common_traps": [
+            "choosing a grammatically correct but contextually odd word"
+          ],
+          "completion_criteria": [
+            "Can fill single/double blanks with contextually and grammatically correct words quickly"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 65,
+          "reason": "Explicitly listed as 'Fill in the Blanks' in the retrieved English syllabus breakdown.",
+          "source_urls": [
+            "https://www.oliveboard.in/blog/ibps-so-it-officer-syllabus-and-exam-pattern/"
+          ]
+        },
+        {
+          "priority_rank": 5,
+          "topic_id": "ENGLISH_05",
+          "topic": "Sentence Improvement",
+          "subtopics": [
+            "Identify the best replacement for an underlined phrase",
+            "No-improvement-needed cases"
+          ],
+          "importance": "medium",
+          "preparation_category": "supporting",
+          "strategic_role": "accuracy_building",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 2,
+          "expected_questions_max": 4,
+          "likely_question_formats": [
+            "underlined-phrase replacement MCQ"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 1.5,
+          "recommended_practice_questions": 100,
+          "speed_target_seconds_per_question": 30,
+          "prerequisites": [
+            "ENGLISH_02"
+          ],
+          "common_traps": [
+            "choosing a stylistically nicer option that changes the original meaning"
+          ],
+          "completion_criteria": [
+            "Can identify correct sentence improvements within 30 seconds each"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 65,
+          "reason": "Explicitly listed as 'Sentence Improvement' in the retrieved English syllabus breakdown.",
+          "source_urls": [
+            "https://www.oliveboard.in/blog/ibps-so-it-officer-syllabus-and-exam-pattern/"
+          ]
+        },
+        {
+          "priority_rank": 6,
+          "topic_id": "ENGLISH_06",
+          "topic": "Para Jumbles",
+          "subtopics": [
+            "Sentence reordering",
+            "Identifying the opening/closing sentence"
+          ],
+          "importance": "medium",
+          "preparation_category": "supporting",
+          "strategic_role": "accuracy_building",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 1,
+          "expected_questions_max": 3,
+          "likely_question_formats": [
+            "5-6 jumbled sentences, determine correct order"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 1.5,
+          "recommended_practice_questions": 80,
+          "speed_target_seconds_per_question": 45,
+          "prerequisites": [],
+          "common_traps": [
+            "missing pronoun/linking-word clues that determine sentence sequence"
+          ],
+          "completion_criteria": [
+            "Can reorder a standard 5-6 sentence jumble within 2-3 minutes"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 65,
+          "reason": "Explicitly listed as 'Para Jumbles' in the retrieved English syllabus breakdown.",
+          "source_urls": [
+            "https://www.oliveboard.in/blog/ibps-so-it-officer-syllabus-and-exam-pattern/"
+          ]
+        },
+        {
+          "priority_rank": 7,
+          "topic_id": "ENGLISH_07",
+          "topic": "Vocabulary (Synonyms and Antonyms)",
+          "subtopics": [
+            "Contextual synonym/antonym identification",
+            "Commonly confused word pairs"
+          ],
+          "importance": "medium",
+          "preparation_category": "supporting",
+          "strategic_role": "speed_building",
+          "recommended_phase": "week_1_maintenance",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "word-in-context meaning MCQ"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 2,
+          "recommended_practice_questions": 200,
+          "speed_target_seconds_per_question": 20,
+          "prerequisites": [],
+          "common_traps": [
+            "choosing dictionary meaning over contextual meaning"
+          ],
+          "completion_criteria": [
+            "Maintain a running word list of 300+ commonly tested words with daily revision"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 60,
+          "reason": "Explicitly listed as 'Vocabulary' in the retrieved English syllabus breakdown.",
+          "source_urls": [
+            "https://www.oliveboard.in/blog/ibps-so-it-officer-syllabus-and-exam-pattern/"
+          ]
+        },
+        {
+          "priority_rank": 8,
+          "topic_id": "ENGLISH_08",
+          "topic": "Phrase Replacement",
+          "subtopics": [
+            "Identify the correct phrase to replace an underlined segment"
+          ],
+          "importance": "medium",
+          "preparation_category": "supporting",
+          "strategic_role": "accuracy_building",
+          "recommended_phase": "week_1_maintenance",
+          "coverage_depth": "quick",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "underlined-phrase replacement MCQ"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 1,
+          "recommended_practice_questions": 60,
+          "speed_target_seconds_per_question": 30,
+          "prerequisites": [
+            "ENGLISH_05"
+          ],
+          "common_traps": [
+            "similar to sentence improvement; confusing grammatical correctness with idiomatic correctness"
+          ],
+          "completion_criteria": [
+            "Can identify correct phrase replacements within 30 seconds"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 60,
+          "reason": "Explicitly listed as 'Phrase Replacement' in the retrieved English syllabus breakdown.",
+          "source_urls": [
+            "https://www.oliveboard.in/blog/ibps-so-it-officer-syllabus-and-exam-pattern/"
+          ]
+        },
+        {
+          "priority_rank": 9,
+          "topic_id": "ENGLISH_09",
+          "topic": "Word Usage and Word Swap",
+          "subtopics": [
+            "Correct usage of commonly confused words",
+            "Word-swap sentence correction"
+          ],
+          "importance": "low",
+          "preparation_category": "optional",
+          "strategic_role": "mock_repair_only",
+          "recommended_phase": "only_if_time_remains",
+          "coverage_depth": "skip_unless_mock_exposes",
+          "expected_questions_min": 0,
+          "expected_questions_max": 1,
+          "likely_question_formats": [
+            "identify correct usage MCQ"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 1,
+          "recommended_practice_questions": 60,
+          "speed_target_seconds_per_question": 30,
+          "prerequisites": [
+            "ENGLISH_07"
+          ],
+          "common_traps": [
+            "confusing near-synonym usage rules"
+          ],
+          "completion_criteria": [
+            "Can identify correct usage among commonly confused word pairs"
+          ],
+          "basis": "prediction",
+          "confidence_percent": 40,
+          "reason": "Not explicitly named in the retrieved sources; included as a commonly-tested peripheral English format in banking exams.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 10,
+          "topic_id": "ENGLISH_10",
+          "topic": "Sentence Connectors",
+          "subtopics": [
+            "Choosing correct linking words (although, therefore, however)"
+          ],
+          "importance": "low",
+          "preparation_category": "optional",
+          "strategic_role": "mock_repair_only",
+          "recommended_phase": "only_if_time_remains",
+          "coverage_depth": "skip_unless_mock_exposes",
+          "expected_questions_min": 0,
+          "expected_questions_max": 1,
+          "likely_question_formats": [
+            "fill the correct connector MCQ"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 1,
+          "recommended_practice_questions": 50,
+          "speed_target_seconds_per_question": 25,
+          "prerequisites": [],
+          "common_traps": [
+            "confusing contrast vs cause-effect connectors"
+          ],
+          "completion_criteria": [
+            "Can select correct connectors for standard contrast/cause-effect sentences"
+          ],
+          "basis": "prediction",
+          "confidence_percent": 40,
+          "reason": "Not explicitly named in the retrieved sources; included as a commonly-tested peripheral English format in banking exams.",
+          "source_urls": []
+        }
+      ],
+      "top_topics_to_complete_first": [
+        "Reading Comprehension",
+        "Error Detection / Spotting Errors",
+        "Cloze Test"
+      ],
+      "topics_for_quick_coverage": [
+        "Fill in the Blanks",
+        "Sentence Improvement",
+        "Vocabulary (Synonyms and Antonyms)"
+      ],
+      "topics_to_deprioritize": [
+        "Word Usage and Word Swap",
+        "Sentence Connectors"
+      ],
+      "most_likely_25_question_distribution": [
+        {
+          "topic": "Reading Comprehension",
+          "predicted_question_count": 8,
+          "confidence_percent": 45
+        },
+        {
+          "topic": "Cloze Test",
+          "predicted_question_count": 4,
+          "confidence_percent": 40
+        },
+        {
+          "topic": "Error Detection / Spotting Errors",
+          "predicted_question_count": 4,
+          "confidence_percent": 40
+        },
+        {
+          "topic": "Sentence Improvement",
+          "predicted_question_count": 3,
+          "confidence_percent": 35
+        },
+        {
+          "topic": "Para Jumbles",
+          "predicted_question_count": 2,
+          "confidence_percent": 30
+        },
+        {
+          "topic": "Fill in the Blanks",
+          "predicted_question_count": 2,
+          "confidence_percent": 30
+        },
+        {
+          "topic": "Vocabulary (Synonyms and Antonyms)",
+          "predicted_question_count": 1,
+          "confidence_percent": 25
+        },
+        {
+          "topic": "Phrase Replacement",
+          "predicted_question_count": 1,
+          "confidence_percent": 25
+        }
+      ],
+      "section_specific_uncertainties": [
+        "The English subtopic list was drawn from a general IT Officer syllabus aggregator page rather than an officially confirmed CRP SPL-XVI document",
+        "Exact RC passage theme (banking/economy-focused vs. generic) is not specified in the retrieved sources",
+        "Whether Word Usage/Word Swap and Sentence Connectors actually appear as distinct formats in this Prelims is unconfirmed"
+      ]
+    }
+  ],
+  "phase_topic_mapping": {
+    "week_1_days_1_to_7": {
+      "primary_it_topics": [
+        "Database Management Systems (DBMS)",
+        "Computer Networks",
+        "Operating Systems",
+        "Object-Oriented Programming (OOPs)",
+        "Data Structures",
+        "SQL Queries (Practical)",
+        "Programming Languages Fundamentals (C/Java/Python basics)",
+        "Computer Organization and Architecture",
+        "Number Systems and Computer Fundamentals"
+      ],
+      "reasoning_maintenance_topics": [
+        "Inequality (Direct and Coded)",
+        "Alphanumeric and Number Series",
+        "Coding-Decoding",
+        "Blood Relations",
+        "Direction and Distance",
+        "Order and Ranking"
+      ],
+      "qa_maintenance_topics": [
+        "Simplification and Approximation",
+        "Number Series",
+        "Quadratic Equations",
+        "Percentage",
+        "Number System"
+      ],
+      "english_maintenance_topics": [
+        "Error Detection / Spotting Errors",
+        "Cloze Test",
+        "Fill in the Blanks",
+        "Vocabulary (Synonyms and Antonyms)",
+        "Phrase Replacement"
+      ],
+      "week_1_completion_requirements": [
+        "Cover all core IT theory topics at least once with personal notes/flashcards",
+        "Complete 30-45 minutes of daily maintenance practice in Reasoning, QA and English without introducing heavy new topics like puzzles or DI in depth",
+        "Build a running IT formula/definition/acronym revision sheet for daily recall"
+      ]
+    },
+    "week_2_days_8_to_14": {
+      "primary_reasoning_topics": [
+        "Puzzles and Seating Arrangement",
+        "Syllogism",
+        "Data Sufficiency",
+        "Verbal Reasoning"
+      ],
+      "primary_qa_topics": [
+        "Data Interpretation",
+        "Ratio, Proportion and Averages",
+        "Profit and Loss",
+        "Simple and Compound Interest",
+        "Time and Work",
+        "Time, Speed and Distance"
+      ],
+      "primary_english_topics": [
+        "Reading Comprehension",
+        "Sentence Improvement",
+        "Para Jumbles"
+      ],
+      "secondary_it_revision_topics": [
+        "Software Engineering and SDLC",
+        "Cyber Security",
+        "Cloud Computing",
+        "Banking Technology and Digital Banking",
+        "Artificial Intelligence and Machine Learning Basics",
+        "Database Management Systems (DBMS)",
+        "Computer Networks"
+      ],
+      "week_2_completion_requirements": [
+        "Attempt the first sectional tests in Reasoning, QA and English",
+        "Complete at least 2 IT MCQ practice sets purely for revision, not new learning",
+        "Identify and log weak topics across all four sections before entering the mock phase"
+      ]
+    },
+    "days_15_to_23": {
+      "topics_that_should_be_repaired_only_if_mocks_expose_weakness": [
+        "Input-Output",
+        "Mixture and Alligation",
+        "Permutation, Combination and Probability",
+        "Mensuration",
+        "Word Usage and Word Swap",
+        "Sentence Connectors",
+        "Artificial Intelligence and Machine Learning Basics"
+      ],
+      "topics_that_require_continuous_revision_regardless_of_mock_score": [
+        "Puzzles and Seating Arrangement",
+        "Data Interpretation",
+        "Reading Comprehension",
+        "Database Management Systems (DBMS)",
+        "Computer Networks",
+        "Simplification and Approximation"
+      ],
+      "recommended_sectional_test_frequency": {
+        "IT": "1-2 sectional tests every 2 days, focused on MCQ recall speed",
+        "REASONING": "1 sectional test daily or on alternate days, with emphasis on puzzle-set timing",
+        "QA": "1 sectional test every alternate day, with DI-set timing tracked separately",
+        "ENGLISH": "1 sectional test every 2 days, alternating RC-heavy and grammar-heavy sets"
+      }
+    }
+  },
+  "cross_section_priority": [
+    {
+      "overall_priority_rank": 1,
+      "section_id": "IT",
+      "topic": "Database Management Systems (DBMS)",
+      "reason_for_position": "Highest-marks-per-question section's top-importance core CS subject; foundational for SQL as well",
+      "recommended_phase": "week_1_primary",
+      "confidence_percent": 55
+    },
+    {
+      "overall_priority_rank": 2,
+      "section_id": "IT",
+      "topic": "Computer Networks",
+      "reason_for_position": "Consistently high-importance IT topic with broad, definition-heavy content that scores well with moderate effort",
+      "recommended_phase": "week_1_primary",
+      "confidence_percent": 55
+    },
+    {
+      "overall_priority_rank": 3,
+      "section_id": "IT",
+      "topic": "Operating Systems",
+      "reason_for_position": "Core CS subject with high expected importance and manageable concept load",
+      "recommended_phase": "week_1_primary",
+      "confidence_percent": 50
+    },
+    {
+      "overall_priority_rank": 4,
+      "section_id": "IT",
+      "topic": "Object-Oriented Programming (OOPs)",
+      "reason_for_position": "High-importance core subject; concepts also support Data Structures and Programming topics",
+      "recommended_phase": "week_1_primary",
+      "confidence_percent": 50
+    },
+    {
+      "overall_priority_rank": 5,
+      "section_id": "IT",
+      "topic": "Data Structures",
+      "reason_for_position": "High-importance core CS subject frequently tested via property/complexity-based MCQs",
+      "recommended_phase": "week_1_primary",
+      "confidence_percent": 50
+    },
+    {
+      "overall_priority_rank": 6,
+      "section_id": "REASONING",
+      "topic": "Puzzles and Seating Arrangement",
+      "reason_for_position": "Single largest expected question cluster in Reasoning; essential for clearing the sectional cutoff with a buffer",
+      "recommended_phase": "week_2_primary",
+      "confidence_percent": 45
+    },
+    {
+      "overall_priority_rank": 7,
+      "section_id": "QA",
+      "topic": "Data Interpretation",
+      "reason_for_position": "Largest expected QA question cluster; critical for safe sectional-cutoff clearance",
+      "recommended_phase": "week_2_primary",
+      "confidence_percent": 40
+    },
+    {
+      "overall_priority_rank": 8,
+      "section_id": "ENGLISH",
+      "topic": "Reading Comprehension",
+      "reason_for_position": "Largest expected English question cluster and generally the most time-efficient way to bank marks in this section",
+      "recommended_phase": "week_2_primary",
+      "confidence_percent": 45
+    },
+    {
+      "overall_priority_rank": 9,
+      "section_id": "IT",
+      "topic": "SQL Queries (Practical)",
+      "reason_for_position": "High-value, practice-friendly extension of DBMS that converts theory into scoring speed",
+      "recommended_phase": "week_1_primary",
+      "confidence_percent": 40
+    },
+    {
+      "overall_priority_rank": 10,
+      "section_id": "QA",
+      "topic": "Simplification and Approximation",
+      "reason_for_position": "Fast, low-effort, high-frequency scoring topic ideal for early daily maintenance",
+      "recommended_phase": "week_1_maintenance",
+      "confidence_percent": 45
+    },
+    {
+      "overall_priority_rank": 11,
+      "section_id": "REASONING",
+      "topic": "Syllogism",
+      "reason_for_position": "High-frequency, rule-based topic that reaches high accuracy quickly with practice",
+      "recommended_phase": "week_2_primary",
+      "confidence_percent": 45
+    },
+    {
+      "overall_priority_rank": 12,
+      "section_id": "ENGLISH",
+      "topic": "Error Detection / Spotting Errors",
+      "reason_for_position": "High-frequency grammar topic that is fast to build accuracy in through daily maintenance",
+      "recommended_phase": "week_1_maintenance",
+      "confidence_percent": 50
+    },
+    {
+      "overall_priority_rank": 13,
+      "section_id": "REASONING",
+      "topic": "Inequality (Direct and Coded)",
+      "reason_for_position": "Quick, rule-based topic well-suited to early daily maintenance practice",
+      "recommended_phase": "week_1_maintenance",
+      "confidence_percent": 45
+    },
+    {
+      "overall_priority_rank": 14,
+      "section_id": "QA",
+      "topic": "Number Series",
+      "reason_for_position": "Fast-to-learn, high-frequency topic suitable for early daily maintenance",
+      "recommended_phase": "week_1_maintenance",
+      "confidence_percent": 40
+    },
+    {
+      "overall_priority_rank": 15,
+      "section_id": "ENGLISH",
+      "topic": "Cloze Test",
+      "reason_for_position": "High-frequency, moderate-effort topic that benefits from early and consistent daily practice",
+      "recommended_phase": "week_1_maintenance",
+      "confidence_percent": 50
+    },
+    {
+      "overall_priority_rank": 16,
+      "section_id": "IT",
+      "topic": "Programming Languages Fundamentals (C/Java/Python basics)",
+      "reason_for_position": "High-importance IT topic requiring code-tracing skill that benefits from early, dedicated learning time",
+      "recommended_phase": "week_1_primary",
+      "confidence_percent": 40
+    }
+  ],
+  "minimum_viable_syllabus": {
+    "IT": [
+      "Database Management Systems (DBMS)",
+      "Computer Networks",
+      "Operating Systems",
+      "Object-Oriented Programming (OOPs)",
+      "Data Structures",
+      "SQL Queries (Practical)",
+      "Number Systems and Computer Fundamentals"
+    ],
+    "REASONING": [
+      "Puzzles and Seating Arrangement",
+      "Syllogism",
+      "Inequality (Direct and Coded)",
+      "Blood Relations",
+      "Alphanumeric and Number Series"
+    ],
+    "QA": [
+      "Simplification and Approximation",
+      "Data Interpretation",
+      "Number Series",
+      "Percentage",
+      "Quadratic Equations"
+    ],
+    "ENGLISH": [
+      "Reading Comprehension",
+      "Cloze Test",
+      "Error Detection / Spotting Errors",
+      "Fill in the Blanks"
+    ],
+    "note": "These topics represent the smallest realistic syllabus for attempting to clear every sectional cutoff with a safety buffer. They do not guarantee selection."
+  },
+  "major_uncertainties": [
+    "No official, IBPS-published topic-wise syllabus for CRP SPL-XVI Prelims was directly verified; all topic lists are reconstructed from third-party aggregator sites",
+    "The primary IBPS notification PDF was referenced by a secondary source but not directly fetched or parsed in this research pass, so pattern figures are cross-verified via convergence across multiple secondary sources rather than a primary-document read",
+    "Sectional cutoff numeric thresholds are unpublished and unknown; 'safe attempt/accuracy' targets in this analysis are strategic estimates only",
+    "The exact negative-marking penalty for the 2-mark Professional Knowledge questions is ambiguous between 0.25 and 0.5 marks based on conflicting phrasing in secondary sources",
+    "Professional Knowledge is newly incorporated into the Prelims stage; its depth, difficulty and topic emphasis may differ meaningfully from the historical Mains-only format that most available prep content is based on",
+    "Quantitative Aptitude subtopics were not detailed in any retrieved source for this exam cycle and are reconstructed from general banking-exam domain knowledge",
+    "Question-count distributions provided for each section are predictive estimates for planning purposes, not confirmed historical or official frequencies"
+  ],
+  "sources": [
+    {
+      "title": "IBPS SO Exam Pattern 2026 (Mahendra's)",
+      "url": "https://www.mahendras.org/blogs/ibps-so-exam-pattern",
+      "source_type": "secondary"
+    },
+    {
+      "title": "IBPS SO Exam Pattern 2026 Revised, Post-Wise Marking Scheme (Adda247)",
+      "url": "https://www.adda247.com/jobs/ibps-so-exam-pattern",
+      "source_type": "secondary"
+    },
+    {
+      "title": "IBPS SO IT Officer Syllabus 2026 (Adda247)",
+      "url": "https://www.adda247.com/jobs/ibps-so-it-officer-syllabus",
+      "source_type": "secondary"
+    },
+    {
+      "title": "IBPS SO IT Officer Syllabus & Exam Pattern, 4 Month Study Plan (Oliveboard)",
+      "url": "https://www.oliveboard.in/blog/ibps-so-it-officer-syllabus-and-exam-pattern/",
+      "source_type": "secondary"
+    },
+    {
+      "title": "IBPS SO IT Officer Syllabus & Exam Pattern 2026 (Testbook)",
+      "url": "https://testbook.com/ibps-so-it-officer/syllabus-exam-pattern",
+      "source_type": "secondary"
+    },
+    {
+      "title": "IBPS SO Syllabus 2026 and Exam Pattern for Prelims & Mains (PW.live)",
+      "url": "https://www.pw.live/banking/exams/ibps-so-syllabus",
+      "source_type": "secondary"
+    },
+    {
+      "title": "IBPS SO Preparation Tips 2026, Study Plan & Strategy (Mahendra's)",
+      "url": "https://www.mahendras.org/blogs/ibps-so-preparation-strategy",
+      "source_type": "secondary"
+    },
+    {
+      "title": "IBPS SO Syllabus 2023, Detailed Prelims & Mains Exam Pattern (Unacademy)",
+      "url": "https://unacademy.com/content/bank-exam/ibps-so-syllabus/",
+      "source_type": "secondary"
+    }
+  ]
+}

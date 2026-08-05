@@ -1,0 +1,2622 @@
+{
+  "model_name": "Claude Fable 5",
+  "analysis_date": "2026-08-05",
+  "exam_pattern_verification": {
+    "status": "partially_verified",
+    "exam_name": "IBPS SO IT Officer Scale-I CRP SPL-XVI Prelims",
+    "total_questions": 100,
+    "total_marks": 125,
+    "total_time_minutes": 80,
+    "sectional_timing_confirmed": null,
+    "sectional_cutoff_confirmed": null,
+    "negative_marking_rule": {
+      "status": "partially_verified",
+      "official_wording": null,
+      "one_mark_question_penalty": 0.25,
+      "two_mark_it_question_penalty": 0.5,
+      "interpretation_note": "IBPS has consistently applied a penalty of one-fourth of the marks assigned to a question across CRP exams. If Professional Knowledge questions carry 2 marks each in this pattern, the proportional penalty would be 0.50 per wrong answer. The exact CRP SPL-XVI notification wording could not be directly verified here, so treat the 0.50 figure as a high-probability inference from IBPS's standing one-fourth rule, not a confirmed clause. Verify against the official notification PDF before finalizing attempt strategy."
+    },
+    "sections": [
+      {
+        "section_id": "IT",
+        "section_name": "Professional Knowledge - IT",
+        "questions": 25,
+        "marks": 50,
+        "time_minutes": 20,
+        "marks_per_question": 2
+      },
+      {
+        "section_id": "REASONING",
+        "section_name": "Reasoning Ability",
+        "questions": 25,
+        "marks": 25,
+        "time_minutes": 20,
+        "marks_per_question": 1
+      },
+      {
+        "section_id": "QA",
+        "section_name": "Quantitative Aptitude",
+        "questions": 25,
+        "marks": 25,
+        "time_minutes": 20,
+        "marks_per_question": 1
+      },
+      {
+        "section_id": "ENGLISH",
+        "section_name": "English Language",
+        "questions": 25,
+        "marks": 25,
+        "time_minutes": 20,
+        "marks_per_question": 1
+      }
+    ],
+    "evidence_summary": "The pattern you reported (100 questions, 125 marks, 80 minutes, Professional Knowledge included in Prelims at 2 marks per question) differs materially from historical IBPS SO patterns (e.g., SPL-XII to SPL-XIV), where Prelims contained only English (50Q/25 marks), Reasoning (50Q/50 marks), and Quantitative Aptitude (50Q/50 marks) in 120 minutes, and Professional Knowledge appeared only in Mains (60Q/60 marks/45 min for IT). Your reported structure is internally consistent (25x2 + 25 + 25 + 25 = 125 marks) and plausible as a revised CRP SPL-XVI pattern, but I could not directly verify the SPL-XVI notification text in this analysis. Status is therefore 'partially_verified': arithmetic and structure accepted as stated by you; official confirmation of sectional timing, sectional cutoffs, and PK inclusion in Prelims remains pending against the notification PDF on ibps.in. All topic-depth judgments below explicitly account for the fact that historical Professional Knowledge evidence comes from the Mains format.",
+    "source_urls": [
+      "https://www.ibps.in"
+    ]
+  },
+  "official_topic_wise_syllabus": {
+    "available": false,
+    "note": "IBPS does not publish a detailed topic-wise syllabus for any CRP exam. Notifications specify only section names, question counts, marks, and timing. Every topic map below is a reconstruction from memory-based previous papers (mostly the earlier Mains-format Professional Knowledge papers), established IBPS/banking-exam conventions for Reasoning/QA/English, and reasoned prediction for the revised Prelims format. No topic listed here should be treated as an official IBPS syllabus clause."
+  },
+  "strategy_framework_assessment": {
+    "framework_is_feasible": true,
+    "week_1_primary": "Professional Knowledge - IT",
+    "week_1_secondary": [
+      "Reasoning Ability",
+      "Quantitative Aptitude",
+      "English Language"
+    ],
+    "week_2_primary": [
+      "Reasoning Ability",
+      "Quantitative Aptitude",
+      "English Language"
+    ],
+    "week_2_secondary": "Professional Knowledge - IT",
+    "days_15_to_23_primary": "Full mocks, sectional tests, analysis, and weakness repair",
+    "important_risks": [
+      "Professional Knowledge in Prelims is (per your reported pattern) new; most available mocks and PYQ sets were built for the 60-question Mains format, so mock difficulty and topic mix for IT may be miscalibrated against the real 25-question, 20-minute paper.",
+      "20 minutes per section is severe. In Reasoning, a single hard puzzle set can consume 8-10 minutes; in QA, one bad DI set can sink the section. Question selection discipline matters as much as topic coverage.",
+      "At 2 marks per IT question, wrong answers likely cost 0.50 each (unverified but probable). Guessing behavior that is tolerable in 1-mark sections is expensive in IT.",
+      "Week 1 maintenance for Reasoning/QA/English must be genuinely daily (60-90 minutes total). If maintenance collapses during the IT-heavy week, Week 2 becomes remedial teaching instead of speed-building.",
+      "Sectional cutoff existence and level for the revised pattern are unknown; the plan below assumes sectional cutoffs exist (historically true for IBPS SO) and targets a buffer above plausible cutoff zones without treating any cutoff number as known."
+    ],
+    "recommended_adjustments_without_changing_framework": [
+      "Within Week 1, front-load DBMS and Computer Networks (Days 1-3) because they historically dominate IT papers; push low-yield IT topics (digital logic, compiler basics) to the tail of Week 1 or drop them.",
+      "During Week 1 maintenance, do only speed drills (simplification, inequality, syllogism, one small puzzle, one RC passage daily) rather than learning new Reasoning/QA/English theory.",
+      "In Week 2, keep a fixed 45-60 minute daily IT MCQ slot so retrieval strength doesn't decay before the mock phase.",
+      "Start Days 15-23 with one full mock every other day, shifting to daily mocks in the final 4-5 days only if error analysis is keeping pace; a mock without analysis is wasted.",
+      "Take at least one timed 25-question, 20-minute IT sectional by Day 7 to calibrate whether Prelims-format IT questions feel shallower than Mains-era material."
+    ]
+  },
+  "sections_analysis": [
+    {
+      "section_id": "IT",
+      "section_name": "Professional Knowledge - IT",
+      "section_role": "primary_score_maximization",
+      "overall_target": {
+        "safe_attempt_min": 16,
+        "safe_attempt_max": 21,
+        "target_accuracy_percent": 80,
+        "target_net_marks_min": 24,
+        "target_net_marks_max": 36,
+        "basis": "prediction",
+        "note": "With 2 marks per question and a probable 0.50 penalty, 17 attempts at 80-85% accuracy yields roughly 26-30 net marks. IT is the only section where marks-per-minute is doubled, so accuracy-weighted attempts here drive overall rank more than any other section. Do not guess blind on unfamiliar subtopics; the penalty asymmetry punishes it."
+      },
+      "topics": [
+        {
+          "priority_rank": 1,
+          "topic_id": "IT_01",
+          "topic": "Database Management Systems (DBMS) and SQL",
+          "subtopics": [
+            "ER model and mapping to relations",
+            "Keys (candidate, primary, foreign, super)",
+            "Normalization up to BCNF",
+            "SQL: SELECT, joins, subqueries, GROUP BY/HAVING, DDL/DML/DCL",
+            "Transactions, ACID properties",
+            "Concurrency control and locking basics",
+            "Indexing basics",
+            "Relational algebra fundamentals"
+          ],
+          "importance": "very_high",
+          "preparation_category": "core",
+          "strategic_role": "score_maximization",
+          "recommended_phase": "week_1_primary",
+          "coverage_depth": "deep",
+          "expected_questions_min": 4,
+          "expected_questions_max": 6,
+          "likely_question_formats": [
+            "Conceptual single-line MCQ",
+            "SQL query output or error identification",
+            "Identify normal form of a given relation",
+            "Match definition to term"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 8,
+          "recommended_practice_questions": 250,
+          "speed_target_seconds_per_question": 45,
+          "prerequisites": [],
+          "common_traps": [
+            "Confusing candidate key with super key in definitional MCQs",
+            "2NF vs 3NF vs BCNF boundary cases",
+            "SQL NULL behavior in comparisons and aggregates",
+            "LEFT JOIN vs INNER JOIN row-count traps",
+            "DELETE vs TRUNCATE vs DROP distinctions"
+          ],
+          "completion_criteria": [
+            "Can classify any small relation into its highest normal form",
+            "Can trace output of a 2-3 table join query with GROUP BY",
+            "Can state ACID and concurrency anomaly definitions without prompts"
+          ],
+          "basis": "memory_based_papers",
+          "confidence_percent": 75,
+          "reason": "DBMS has been the single heaviest topic in memory-based IBPS IT Officer papers across multiple cycles (Mains format). Even if the Prelims format shallows the depth, its weight is very unlikely to fall.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 2,
+          "topic_id": "IT_02",
+          "topic": "Computer Networks",
+          "subtopics": [
+            "OSI and TCP/IP models, layer functions",
+            "IPv4 addressing, classes, subnetting basics, IPv6 overview",
+            "TCP vs UDP, key protocols (HTTP/HTTPS, DNS, DHCP, SMTP, FTP, ARP)",
+            "Well-known port numbers",
+            "Network devices (hub, switch, router, gateway)",
+            "Topologies and transmission media",
+            "Error detection basics (parity, CRC, checksum)",
+            "LAN/WAN/VPN concepts"
+          ],
+          "importance": "very_high",
+          "preparation_category": "core",
+          "strategic_role": "score_maximization",
+          "recommended_phase": "week_1_primary",
+          "coverage_depth": "deep",
+          "expected_questions_min": 4,
+          "expected_questions_max": 6,
+          "likely_question_formats": [
+            "Which layer performs X",
+            "Protocol-to-port matching",
+            "Simple subnetting computation",
+            "Device function identification"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 8,
+          "recommended_practice_questions": 250,
+          "speed_target_seconds_per_question": 40,
+          "prerequisites": [],
+          "common_traps": [
+            "Mixing up layer numbers between OSI and TCP/IP models",
+            "Switch (layer 2) vs router (layer 3) confusion",
+            "TCP handshake and connection-oriented vs connectionless traps",
+            "Port number recall errors (e.g., 21 vs 22 vs 23)"
+          ],
+          "completion_criteria": [
+            "Can assign any common protocol/device to its correct layer instantly",
+            "Can compute usable hosts for a given subnet mask",
+            "Port numbers of at least 12 common protocols memorized"
+          ],
+          "basis": "memory_based_papers",
+          "confidence_percent": 75,
+          "reason": "Networks has historically rivaled DBMS in weight in IT Officer papers and is highly amenable to fast, factual MCQs, which fits a 20-minute Prelims section.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 3,
+          "topic_id": "IT_03",
+          "topic": "Information and Cyber Security",
+          "subtopics": [
+            "Symmetric vs asymmetric cryptography, common algorithms by name (AES, RSA)",
+            "Hashing and digital signatures",
+            "Malware taxonomy (virus, worm, trojan, ransomware, spyware)",
+            "Attacks: phishing, DoS/DDoS, SQL injection, man-in-the-middle",
+            "Firewalls, IDS/IPS, proxy",
+            "SSL/TLS and HTTPS",
+            "Authentication factors, 2FA, banking security hygiene"
+          ],
+          "importance": "high",
+          "preparation_category": "core",
+          "strategic_role": "score_maximization",
+          "recommended_phase": "week_1_primary",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 2,
+          "expected_questions_max": 4,
+          "likely_question_formats": [
+            "Definition-to-term matching",
+            "Identify the attack type from a scenario",
+            "Which technique provides confidentiality/integrity/authentication"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 4,
+          "recommended_practice_questions": 100,
+          "speed_target_seconds_per_question": 35,
+          "prerequisites": [],
+          "common_traps": [
+            "Confusing confidentiality (encryption) with integrity (hashing)",
+            "Virus vs worm propagation distinction",
+            "Digital signature uses sender's private key, not public key"
+          ],
+          "completion_criteria": [
+            "Can map each CIA-triad property to its primary mechanism",
+            "Can distinguish all major malware and attack types from one-line scenarios"
+          ],
+          "basis": "mixed",
+          "confidence_percent": 70,
+          "reason": "Security appeared consistently in memory-based papers, and a banking-recruitment context plausibly increases its weight in a revised pattern. Weight prediction beyond historical baseline is inference.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 4,
+          "topic_id": "IT_04",
+          "topic": "Operating Systems",
+          "subtopics": [
+            "Process states and PCB",
+            "CPU scheduling algorithms (FCFS, SJF, Round Robin, Priority)",
+            "Deadlock conditions and handling",
+            "Semaphores and synchronization basics",
+            "Memory management: paging, segmentation, virtual memory",
+            "Page replacement (FIFO, LRU, Optimal)",
+            "File systems and allocation basics"
+          ],
+          "importance": "high",
+          "preparation_category": "core",
+          "strategic_role": "score_maximization",
+          "recommended_phase": "week_1_primary",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 2,
+          "expected_questions_max": 3,
+          "likely_question_formats": [
+            "Conceptual MCQ on definitions",
+            "Small scheduling or page-fault computation",
+            "Deadlock condition identification"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 4,
+          "recommended_practice_questions": 120,
+          "speed_target_seconds_per_question": 50,
+          "prerequisites": [],
+          "common_traps": [
+            "Preemptive vs non-preemptive scheduling confusion",
+            "Forgetting all four deadlock conditions must hold simultaneously",
+            "Belady's anomaly applies to FIFO, not LRU"
+          ],
+          "completion_criteria": [
+            "Can compute average waiting time for a 4-process scheduling table in under 90 seconds",
+            "Can state the four deadlock conditions and their handling strategies"
+          ],
+          "basis": "memory_based_papers",
+          "confidence_percent": 72,
+          "reason": "A stable mid-weight topic in every remembered IT Officer paper; conceptual MCQs from OS are well suited to a fast Prelims format.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 5,
+          "topic_id": "IT_05",
+          "topic": "Data Structures and Algorithms",
+          "subtopics": [
+            "Arrays, stacks, queues (operations and applications)",
+            "Linked lists (types, insertion/deletion cost)",
+            "Trees: binary tree, BST, traversals",
+            "Graph basics: representations, BFS/DFS",
+            "Sorting and searching with time complexities",
+            "Hashing basics",
+            "Big-O of standard operations"
+          ],
+          "importance": "high",
+          "preparation_category": "core",
+          "strategic_role": "score_maximization",
+          "recommended_phase": "week_1_primary",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 2,
+          "expected_questions_max": 3,
+          "likely_question_formats": [
+            "Traversal output of a small tree",
+            "Complexity of an algorithm/operation",
+            "Which data structure suits a given application",
+            "Postfix/infix conversion"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 4,
+          "recommended_practice_questions": 120,
+          "speed_target_seconds_per_question": 50,
+          "prerequisites": [],
+          "common_traps": [
+            "Inorder vs preorder vs postorder mix-ups under time pressure",
+            "Average vs worst-case complexity of quicksort and hashing",
+            "Stack vs queue application mismatches (recursion vs BFS)"
+          ],
+          "completion_criteria": [
+            "Traversals of a 7-9 node tree solvable in under 60 seconds",
+            "Complexity table of standard sorts/searches memorized"
+          ],
+          "basis": "memory_based_papers",
+          "confidence_percent": 72,
+          "reason": "Regular presence in remembered papers; small computational questions from DSA are common and quick if practiced.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 6,
+          "topic_id": "IT_06",
+          "topic": "Programming Concepts and OOP",
+          "subtopics": [
+            "OOP pillars: encapsulation, inheritance, polymorphism, abstraction",
+            "C/C++ basics: pointers, storage classes, operators",
+            "Java basics: JVM, keywords, exception handling",
+            "Small code-output prediction snippets",
+            "Function call mechanisms, recursion basics"
+          ],
+          "importance": "high",
+          "preparation_category": "core",
+          "strategic_role": "score_maximization",
+          "recommended_phase": "week_1_primary",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 2,
+          "expected_questions_max": 3,
+          "likely_question_formats": [
+            "Predict output of a 5-10 line snippet",
+            "OOP concept identification",
+            "Keyword/feature true-false style MCQ"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 4,
+          "recommended_practice_questions": 100,
+          "speed_target_seconds_per_question": 55,
+          "prerequisites": [],
+          "common_traps": [
+            "Operator precedence and post/pre-increment traps in snippets",
+            "Overloading vs overriding confusion",
+            "Pointer arithmetic off-by-one errors"
+          ],
+          "completion_criteria": [
+            "Can define and exemplify all four OOP pillars",
+            "80%+ accuracy on a 25-question code-snippet drill"
+          ],
+          "basis": "memory_based_papers",
+          "confidence_percent": 68,
+          "reason": "Programming questions appeared in Mains-format papers; snippet length may shrink in a 20-minute Prelims, but conceptual OOP MCQs remain very likely.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 7,
+          "topic_id": "IT_07",
+          "topic": "Software Engineering",
+          "subtopics": [
+            "SDLC phases",
+            "Models: waterfall, spiral, prototype, agile/scrum",
+            "Testing: unit, integration, system, black-box vs white-box",
+            "Cohesion and coupling",
+            "UML diagram basics",
+            "Software maintenance types"
+          ],
+          "importance": "medium",
+          "preparation_category": "core",
+          "strategic_role": "score_maximization",
+          "recommended_phase": "week_1_primary",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 1,
+          "expected_questions_max": 3,
+          "likely_question_formats": [
+            "Model characteristics matching",
+            "Which testing type applies to a scenario",
+            "Best/worst cohesion-coupling ordering"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 3,
+          "recommended_practice_questions": 80,
+          "speed_target_seconds_per_question": 35,
+          "prerequisites": [],
+          "common_traps": [
+            "Spiral vs prototype model risk-handling distinction",
+            "Ordering of cohesion types from best to worst",
+            "Verification vs validation definitions"
+          ],
+          "completion_criteria": [
+            "Can match all SDLC models to their defining traits",
+            "Cohesion/coupling hierarchies memorized"
+          ],
+          "basis": "memory_based_papers",
+          "confidence_percent": 68,
+          "reason": "A reliable low-effort, factual topic in past papers; excellent marks-per-hour ratio.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 8,
+          "topic_id": "IT_08",
+          "topic": "Web Technologies",
+          "subtopics": [
+            "HTML tags and structure basics",
+            "CSS and JavaScript fundamentals",
+            "HTTP methods and status-code families",
+            "Client-server architecture",
+            "Cookies vs sessions",
+            "XML and JSON basics"
+          ],
+          "importance": "medium",
+          "preparation_category": "supporting",
+          "strategic_role": "score_maximization",
+          "recommended_phase": "week_1_primary",
+          "coverage_depth": "quick",
+          "expected_questions_min": 1,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "Tag or method identification",
+            "Definition MCQ",
+            "Cookie/session behavior true-false"
+          ],
+          "difficulty": "easy",
+          "estimated_learning_hours": 2,
+          "recommended_practice_questions": 60,
+          "speed_target_seconds_per_question": 30,
+          "prerequisites": [],
+          "common_traps": [
+            "GET vs POST semantics",
+            "Client-side vs server-side technology classification"
+          ],
+          "completion_criteria": [
+            "Can classify common web technologies as client-side or server-side without error"
+          ],
+          "basis": "memory_based_papers",
+          "confidence_percent": 65,
+          "reason": "Appeared with small but steady weight in past papers; extremely cheap to prepare.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 9,
+          "topic_id": "IT_09",
+          "topic": "Computer Organization and Architecture",
+          "subtopics": [
+            "Number systems and conversions",
+            "Memory hierarchy: registers, cache, RAM, secondary storage",
+            "Cache mapping basics",
+            "CPU components and instruction cycle",
+            "Addressing modes",
+            "RISC vs CISC"
+          ],
+          "importance": "medium",
+          "preparation_category": "supporting",
+          "strategic_role": "score_maximization",
+          "recommended_phase": "week_1_primary",
+          "coverage_depth": "quick",
+          "expected_questions_min": 1,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "Binary/hex conversion",
+            "Fastest-to-slowest memory ordering",
+            "Definition MCQ"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 2,
+          "recommended_practice_questions": 60,
+          "speed_target_seconds_per_question": 40,
+          "prerequisites": [],
+          "common_traps": [
+            "Two's complement sign errors",
+            "Cache vs main memory vs virtual memory role confusion"
+          ],
+          "completion_criteria": [
+            "Any 8-bit binary/decimal/hex conversion in under 30 seconds"
+          ],
+          "basis": "memory_based_papers",
+          "confidence_percent": 62,
+          "reason": "Small but recurring presence; conversions are near-free marks with brief practice.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 10,
+          "topic_id": "IT_10",
+          "topic": "Data Warehousing and Data Mining",
+          "subtopics": [
+            "OLTP vs OLAP",
+            "Star and snowflake schemas",
+            "ETL concept",
+            "Data mining tasks: classification, clustering, association",
+            "Data mart vs data warehouse"
+          ],
+          "importance": "medium",
+          "preparation_category": "supporting",
+          "strategic_role": "score_maximization",
+          "recommended_phase": "week_1_primary",
+          "coverage_depth": "quick",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "Definition matching",
+            "OLTP vs OLAP property identification"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 2,
+          "recommended_practice_questions": 50,
+          "speed_target_seconds_per_question": 35,
+          "prerequisites": [
+            "Database Management Systems (DBMS) and SQL"
+          ],
+          "common_traps": [
+            "Star vs snowflake normalization direction",
+            "Classification (supervised) vs clustering (unsupervised)"
+          ],
+          "completion_criteria": [
+            "Can contrast OLTP and OLAP on five properties from memory"
+          ],
+          "basis": "memory_based_papers",
+          "confidence_percent": 60,
+          "reason": "Appeared intermittently in Mains-era papers; cheap add-on once DBMS is done.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 11,
+          "topic_id": "IT_11",
+          "topic": "Cloud Computing and Emerging Technologies",
+          "subtopics": [
+            "IaaS, PaaS, SaaS with examples",
+            "Public, private, hybrid deployment models",
+            "Virtualization basics",
+            "AI/ML terminology at awareness level",
+            "Blockchain concept at awareness level",
+            "IoT basics"
+          ],
+          "importance": "medium",
+          "preparation_category": "supporting",
+          "strategic_role": "score_maximization",
+          "recommended_phase": "week_2_secondary",
+          "coverage_depth": "quick",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "Service-model classification",
+            "One-line definition MCQ"
+          ],
+          "difficulty": "easy",
+          "estimated_learning_hours": 2,
+          "recommended_practice_questions": 50,
+          "speed_target_seconds_per_question": 30,
+          "prerequisites": [],
+          "common_traps": [
+            "PaaS vs SaaS boundary examples",
+            "Assuming depth: these are usually awareness-level questions"
+          ],
+          "completion_criteria": [
+            "Can classify 10 named services into IaaS/PaaS/SaaS correctly"
+          ],
+          "basis": "prediction",
+          "confidence_percent": 55,
+          "reason": "Historical weight was small, but a 2026-cycle revised paper plausibly includes current-technology awareness questions. This is a prediction, not established frequency.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 12,
+          "topic_id": "IT_12",
+          "topic": "Banking and Payment Technology",
+          "subtopics": [
+            "UPI, IMPS, NEFT, RTGS distinctions",
+            "Core Banking Solution (CBS) concept",
+            "ATM, POS, card technology basics",
+            "Digital banking channels and security practices",
+            "Awareness-level fintech terms"
+          ],
+          "importance": "medium",
+          "preparation_category": "supporting",
+          "strategic_role": "score_maximization",
+          "recommended_phase": "week_2_secondary",
+          "coverage_depth": "quick",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "Payment-system feature matching",
+            "Which channel suits a scenario"
+          ],
+          "difficulty": "easy",
+          "estimated_learning_hours": 2,
+          "recommended_practice_questions": 50,
+          "speed_target_seconds_per_question": 30,
+          "prerequisites": [],
+          "common_traps": [
+            "NEFT (batch) vs RTGS (real-time, high-value) vs IMPS (instant, 24x7) confusion",
+            "Over-preparing regulatory detail that exceeds IT-paper scope"
+          ],
+          "completion_criteria": [
+            "Can differentiate all four payment rails on settlement mode, limits, and availability"
+          ],
+          "basis": "prediction",
+          "confidence_percent": 50,
+          "reason": "Not a fixture of historical IT Officer papers, but a bank-specific revised Prelims makes a small banking-technology component plausible. Treat as low-cost insurance, not a pillar.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 13,
+          "topic_id": "IT_13",
+          "topic": "Digital Logic",
+          "subtopics": [
+            "Logic gates and truth tables",
+            "Boolean algebra simplification",
+            "K-map basics",
+            "Flip-flops and counters at awareness level"
+          ],
+          "importance": "low",
+          "preparation_category": "optional",
+          "strategic_role": "score_maximization",
+          "recommended_phase": "only_if_time_remains",
+          "coverage_depth": "quick",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "Gate output for given inputs",
+            "Boolean expression simplification"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 2,
+          "recommended_practice_questions": 40,
+          "speed_target_seconds_per_question": 45,
+          "prerequisites": [],
+          "common_traps": [
+            "NAND/NOR universality statements",
+            "XOR truth-table recall under pressure"
+          ],
+          "completion_criteria": [
+            "Gate truth tables and De Morgan's laws recallable instantly"
+          ],
+          "basis": "memory_based_papers",
+          "confidence_percent": 55,
+          "reason": "Occasional 1-2 question presence historically; worth a quick pass only after core topics are locked.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 14,
+          "topic_id": "IT_14",
+          "topic": "Compiler Design and Theory Basics",
+          "subtopics": [
+            "Compiler phases at awareness level",
+            "Compiler vs interpreter vs assembler",
+            "Finite automata and grammar terminology at awareness level"
+          ],
+          "importance": "low",
+          "preparation_category": "optional",
+          "strategic_role": "mock_repair_only",
+          "recommended_phase": "only_if_time_remains",
+          "coverage_depth": "skip_unless_mock_exposes",
+          "expected_questions_min": 0,
+          "expected_questions_max": 1,
+          "likely_question_formats": [
+            "Phase-order or definition MCQ"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 1,
+          "recommended_practice_questions": 20,
+          "speed_target_seconds_per_question": 40,
+          "prerequisites": [],
+          "common_traps": [
+            "Investing hours here at the cost of DBMS/Networks revision"
+          ],
+          "completion_criteria": [
+            "Can order compiler phases and distinguish compiler/interpreter/assembler"
+          ],
+          "basis": "memory_based_papers",
+          "confidence_percent": 45,
+          "reason": "Rare, low-weight appearances historically; a shorter Prelims paper makes it even less likely. Cover only from mock exposure or spare time.",
+          "source_urls": []
+        }
+      ],
+      "top_topics_to_complete_first": [
+        "Database Management Systems (DBMS) and SQL",
+        "Computer Networks",
+        "Information and Cyber Security",
+        "Operating Systems",
+        "Data Structures and Algorithms"
+      ],
+      "topics_for_quick_coverage": [
+        "Web Technologies",
+        "Computer Organization and Architecture",
+        "Data Warehousing and Data Mining",
+        "Cloud Computing and Emerging Technologies",
+        "Banking and Payment Technology"
+      ],
+      "topics_to_deprioritize": [
+        "Digital Logic",
+        "Compiler Design and Theory Basics"
+      ],
+      "most_likely_25_question_distribution": [
+        {
+          "topic": "Database Management Systems (DBMS) and SQL",
+          "predicted_question_count": 5,
+          "confidence_percent": 65
+        },
+        {
+          "topic": "Computer Networks",
+          "predicted_question_count": 5,
+          "confidence_percent": 65
+        },
+        {
+          "topic": "Information and Cyber Security",
+          "predicted_question_count": 3,
+          "confidence_percent": 60
+        },
+        {
+          "topic": "Operating Systems",
+          "predicted_question_count": 2,
+          "confidence_percent": 60
+        },
+        {
+          "topic": "Data Structures and Algorithms",
+          "predicted_question_count": 2,
+          "confidence_percent": 60
+        },
+        {
+          "topic": "Programming Concepts and OOP",
+          "predicted_question_count": 2,
+          "confidence_percent": 55
+        },
+        {
+          "topic": "Software Engineering",
+          "predicted_question_count": 2,
+          "confidence_percent": 55
+        },
+        {
+          "topic": "Web Technologies",
+          "predicted_question_count": 1,
+          "confidence_percent": 50
+        },
+        {
+          "topic": "Computer Organization and Architecture",
+          "predicted_question_count": 1,
+          "confidence_percent": 50
+        },
+        {
+          "topic": "Data Warehousing and Data Mining",
+          "predicted_question_count": 1,
+          "confidence_percent": 45
+        },
+        {
+          "topic": "Cloud Computing and Emerging Technologies",
+          "predicted_question_count": 1,
+          "confidence_percent": 40
+        }
+      ],
+      "section_specific_uncertainties": [
+        "All historical Professional Knowledge evidence comes from the 60-question Mains format; the mapping of that topic mix onto a 25-question Prelims is a prediction, not observation.",
+        "Depth per question may be shallower in Prelims (more definitional, fewer multi-step computations), but this is unconfirmed.",
+        "Whether banking-technology or emerging-technology questions enter the IT paper at all in SPL-XVI is unverifiable; their inclusion here is deliberately low-cost.",
+        "The 2-mark/0.50-penalty structure is inferred from the standard IBPS one-fourth rule, not confirmed from the SPL-XVI notification wording."
+      ]
+    },
+    {
+      "section_id": "REASONING",
+      "section_name": "Reasoning Ability",
+      "section_role": "sectional_cutoff_with_safety_buffer",
+      "overall_target": {
+        "safe_attempt_min": 14,
+        "safe_attempt_max": 18,
+        "target_accuracy_percent": 85,
+        "target_net_marks_min": 12,
+        "target_net_marks_max": 15,
+        "basis": "prediction",
+        "note": "Goal is cutoff clearance with buffer inside 20 minutes, not maximization. Strategy: sweep all non-puzzle questions first (inequality, syllogism, coding, blood relations, series), then attempt the easiest 1-2 puzzle sets. Never open the section with a puzzle."
+      },
+      "topics": [
+        {
+          "priority_rank": 1,
+          "topic_id": "REASONING_01",
+          "topic": "Puzzles and Seating Arrangement",
+          "subtopics": [
+            "Linear row (single and double)",
+            "Circular arrangement (facing in/out)",
+            "Floor and floor-flat puzzles",
+            "Box/stack puzzles",
+            "Scheduling (day/month/year based)",
+            "Order-based comparison puzzles",
+            "Uncertain-number-of-persons variants (attempt only if easy)"
+          ],
+          "importance": "very_high",
+          "preparation_category": "core",
+          "strategic_role": "cutoff_survival",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "deep",
+          "expected_questions_min": 8,
+          "expected_questions_max": 12,
+          "likely_question_formats": [
+            "Set of 5 questions per arrangement",
+            "Set of 3-4 questions per smaller puzzle"
+          ],
+          "difficulty": "moderate_to_difficult",
+          "estimated_learning_hours": 12,
+          "recommended_practice_questions": 300,
+          "speed_target_seconds_per_question": 90,
+          "prerequisites": [],
+          "common_traps": [
+            "Missing negation clues ('not adjacent to', 'does not face')",
+            "Left/right reversal for outward-facing circular seating",
+            "Sinking 8+ minutes into a hard variable-person puzzle; selection failure, not solving failure",
+            "Assuming immediate adjacency when the clue says 'to the left of'"
+          ],
+          "completion_criteria": [
+            "Can fully solve an easy-moderate 5-person linear or floor puzzle in 4-5 minutes",
+            "Can classify a puzzle as attempt/skip within 30 seconds of reading",
+            "60+ puzzle sets solved across all major types"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 75,
+          "reason": "Puzzles/seating routinely occupy 40-50% of banking-exam reasoning sections across IBPS CRPs. Even without an SPL-XVI paper to inspect, this dominance is the safest structural assumption in the section.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 2,
+          "topic_id": "REASONING_02",
+          "topic": "Syllogism",
+          "subtopics": [
+            "Basic all/some/no statements with Venn method",
+            "'Only a few' and 'only' variants",
+            "Negative and possibility conclusions",
+            "Reverse syllogism (attempt-aware)"
+          ],
+          "importance": "very_high",
+          "preparation_category": "core",
+          "strategic_role": "cutoff_survival",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 3,
+          "expected_questions_max": 5,
+          "likely_question_formats": [
+            "2-3 statements, 2 conclusions, choose which follows",
+            "'Only a few' pattern conclusions"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 3,
+          "recommended_practice_questions": 100,
+          "speed_target_seconds_per_question": 45,
+          "prerequisites": [],
+          "common_traps": [
+            "'Only a few A are B' implies some A are not B â frequently missed",
+            "Possibility ('may be') conclusions treated as definite",
+            "Either-or condition recognition"
+          ],
+          "completion_criteria": [
+            "90%+ accuracy on a 30-question mixed drill including 'only a few' variants"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 75,
+          "reason": "A near-permanent 3-5 question block in banking prelims; high-accuracy, low-time â core cutoff insurance.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 3,
+          "topic_id": "REASONING_03",
+          "topic": "Inequality",
+          "subtopics": [
+            "Direct symbol inequalities",
+            "Coded inequalities",
+            "Either-or cases",
+            "Conclusion chains across combined statements"
+          ],
+          "importance": "very_high",
+          "preparation_category": "core",
+          "strategic_role": "cutoff_survival",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 3,
+          "expected_questions_max": 5,
+          "likely_question_formats": [
+            "Statement chain with two conclusions",
+            "Coded symbol mapping then evaluation"
+          ],
+          "difficulty": "easy",
+          "estimated_learning_hours": 2,
+          "recommended_practice_questions": 100,
+          "speed_target_seconds_per_question": 30,
+          "prerequisites": [],
+          "common_traps": [
+            "Combining strict (>) and non-strict (>=) relations incorrectly",
+            "Missing the either-or complementary pair pattern"
+          ],
+          "completion_criteria": [
+            "95%+ accuracy at under 30 seconds per question on direct inequalities"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 75,
+          "reason": "Fastest reliable marks in the section; a standard 3-5 question block in IBPS-style prelims.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 4,
+          "topic_id": "REASONING_04",
+          "topic": "Coding-Decoding",
+          "subtopics": [
+            "Letter-shift coding",
+            "Substitution/sentence coding",
+            "Number-symbol coding",
+            "New-pattern conditional coding (awareness level)"
+          ],
+          "importance": "high",
+          "preparation_category": "core",
+          "strategic_role": "cutoff_survival",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 1,
+          "expected_questions_max": 3,
+          "likely_question_formats": [
+            "Set of 3-5 questions on one coding scheme",
+            "Single standalone coding question"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 2,
+          "recommended_practice_questions": 60,
+          "speed_target_seconds_per_question": 45,
+          "prerequisites": [],
+          "common_traps": [
+            "Direction of shift (forward vs backward) applied inconsistently",
+            "Over-solving: decoding the entire scheme when only two words are needed"
+          ],
+          "completion_criteria": [
+            "Can crack a standard sentence-coding set in under 3 minutes"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 70,
+          "reason": "Common small block in banking prelims reasoning; quick marks with modest practice.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 5,
+          "topic_id": "REASONING_05",
+          "topic": "Blood Relations",
+          "subtopics": [
+            "Direct statement relations",
+            "Coded relations (A + B means...)",
+            "Family-tree puzzle mini-sets",
+            "Generation counting"
+          ],
+          "importance": "high",
+          "preparation_category": "core",
+          "strategic_role": "cutoff_survival",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 1,
+          "expected_questions_max": 3,
+          "likely_question_formats": [
+            "Single-question relation identification",
+            "3-question family-tree mini-puzzle"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 2,
+          "recommended_practice_questions": 60,
+          "speed_target_seconds_per_question": 60,
+          "prerequisites": [],
+          "common_traps": [
+            "Assuming gender not stated in the clues",
+            "Losing track in coded chains longer than three operators"
+          ],
+          "completion_criteria": [
+            "Can draw a family tree for a 6-person coded chain in under 90 seconds"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 70,
+          "reason": "Regular 1-3 question presence; gender-assumption is the sole recurring failure mode, fixable in days.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 6,
+          "topic_id": "REASONING_06",
+          "topic": "Alphanumeric and Symbol Series",
+          "subtopics": [
+            "Mixed letter-number-symbol sequences",
+            "Position-based questions (nth to the left of mth from right)",
+            "Conditional drop/step series",
+            "Alphabet-based pair questions"
+          ],
+          "importance": "high",
+          "preparation_category": "core",
+          "strategic_role": "speed_building",
+          "recommended_phase": "week_1_maintenance",
+          "coverage_depth": "quick",
+          "expected_questions_min": 1,
+          "expected_questions_max": 3,
+          "likely_question_formats": [
+            "5-question set on one sequence",
+            "How many symbols are immediately preceded by..."
+          ],
+          "difficulty": "easy",
+          "estimated_learning_hours": 1.5,
+          "recommended_practice_questions": 60,
+          "speed_target_seconds_per_question": 40,
+          "prerequisites": [],
+          "common_traps": [
+            "Left-of-right vs right-of-left position arithmetic",
+            "Careless scanning errors under time pressure"
+          ],
+          "completion_criteria": [
+            "5-question series set completed in under 3 minutes at 100% accuracy"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 65,
+          "reason": "Cheap, common filler block; ideal Week 1 maintenance material since it needs no theory.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 7,
+          "topic_id": "REASONING_07",
+          "topic": "Direction and Distance",
+          "subtopics": [
+            "Path tracing and final direction",
+            "Shortest-distance (Pythagoras) questions",
+            "Shadow/turn-based variants"
+          ],
+          "importance": "medium",
+          "preparation_category": "supporting",
+          "strategic_role": "cutoff_survival",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "quick",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "Single question path trace",
+            "2-3 question mini-set on one journey"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 1.5,
+          "recommended_practice_questions": 40,
+          "speed_target_seconds_per_question": 60,
+          "prerequisites": [],
+          "common_traps": [
+            "Left/right turns evaluated from the reader's frame instead of the walker's frame"
+          ],
+          "completion_criteria": [
+            "Can trace a 6-step journey and give direction plus distance in under 90 seconds"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 62,
+          "reason": "Frequent small presence; one diagramming convention fixes most errors.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 8,
+          "topic_id": "REASONING_08",
+          "topic": "Order and Ranking",
+          "subtopics": [
+            "Position from left/right in a row",
+            "Rank-based counting (total persons)",
+            "Comparison-based ordering of heights/weights/scores"
+          ],
+          "importance": "medium",
+          "preparation_category": "supporting",
+          "strategic_role": "cutoff_survival",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "quick",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "Single formula-based ranking question",
+            "3-question comparison mini-set"
+          ],
+          "difficulty": "easy",
+          "estimated_learning_hours": 1,
+          "recommended_practice_questions": 40,
+          "speed_target_seconds_per_question": 45,
+          "prerequisites": [],
+          "common_traps": [
+            "Off-by-one errors in total-persons formulas",
+            "Overlap vs non-overlap cases when two positions are given"
+          ],
+          "completion_criteria": [
+            "Rank formulas (total = L + R - 1 and variants) applied without hesitation"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 60,
+          "reason": "Small, formulaic, and fast; near-guaranteed marks when it appears.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 9,
+          "topic_id": "REASONING_09",
+          "topic": "Reasoning Miscellaneous",
+          "subtopics": [
+            "Odd one out",
+            "Word formation / meaningful word",
+            "Letter/number pair analogies",
+            "Number-based operations questions"
+          ],
+          "importance": "medium",
+          "preparation_category": "supporting",
+          "strategic_role": "cutoff_survival",
+          "recommended_phase": "week_1_maintenance",
+          "coverage_depth": "quick",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "Standalone one-mark oddities scattered through the paper"
+          ],
+          "difficulty": "easy",
+          "estimated_learning_hours": 1,
+          "recommended_practice_questions": 40,
+          "speed_target_seconds_per_question": 40,
+          "prerequisites": [],
+          "common_traps": [
+            "Spending over a minute on a one-off question that should be solved or skipped in 40 seconds"
+          ],
+          "completion_criteria": [
+            "Exposure to all common one-off formats via mixed drills"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 55,
+          "reason": "Filler questions appear in most prelims papers; exposure, not mastery, is the goal.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 10,
+          "topic_id": "REASONING_10",
+          "topic": "Data Sufficiency (Reasoning)",
+          "subtopics": [
+            "Two-statement sufficiency on arrangement/relation/direction facts"
+          ],
+          "importance": "low",
+          "preparation_category": "optional",
+          "strategic_role": "mock_repair_only",
+          "recommended_phase": "days_15_23_repair",
+          "coverage_depth": "skip_unless_mock_exposes",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "Standard 'which statements are sufficient' MCQ"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 1,
+          "recommended_practice_questions": 30,
+          "speed_target_seconds_per_question": 75,
+          "prerequisites": [
+            "Blood Relations",
+            "Direction and Distance",
+            "Order and Ranking"
+          ],
+          "common_traps": [
+            "Solving the question fully instead of checking sufficiency only"
+          ],
+          "completion_criteria": [
+            "Understands the sufficiency-check discipline via 30 practice questions"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 50,
+          "reason": "Appears irregularly in prelims-level papers; underlying skills are covered by other topics, so dedicated time is justified only if mocks show it.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 11,
+          "topic_id": "REASONING_11",
+          "topic": "Input-Output (Machine Input)",
+          "subtopics": [
+            "Word/number rearrangement step patterns",
+            "Shift-based step identification"
+          ],
+          "importance": "low",
+          "preparation_category": "optional",
+          "strategic_role": "mock_repair_only",
+          "recommended_phase": "only_if_time_remains",
+          "coverage_depth": "skip_unless_mock_exposes",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "5-question set on one machine pattern"
+          ],
+          "difficulty": "moderate_to_difficult",
+          "estimated_learning_hours": 1.5,
+          "recommended_practice_questions": 30,
+          "speed_target_seconds_per_question": 90,
+          "prerequisites": [],
+          "common_traps": [
+            "Committing to the set before confirming the pattern is crackable in 2 minutes"
+          ],
+          "completion_criteria": [
+            "Can recognize the two most common rearrangement patterns"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 45,
+          "reason": "More common in mains-level papers than prelims; low expected value in a 20-minute section. Skippable without cutoff risk.",
+          "source_urls": []
+        }
+      ],
+      "top_topics_to_complete_first": [
+        "Inequality",
+        "Syllogism",
+        "Puzzles and Seating Arrangement",
+        "Coding-Decoding",
+        "Blood Relations"
+      ],
+      "topics_for_quick_coverage": [
+        "Alphanumeric and Symbol Series",
+        "Direction and Distance",
+        "Order and Ranking",
+        "Reasoning Miscellaneous"
+      ],
+      "topics_to_deprioritize": [
+        "Data Sufficiency (Reasoning)",
+        "Input-Output (Machine Input)"
+      ],
+      "most_likely_25_question_distribution": [
+        {
+          "topic": "Puzzles and Seating Arrangement",
+          "predicted_question_count": 10,
+          "confidence_percent": 70
+        },
+        {
+          "topic": "Syllogism",
+          "predicted_question_count": 4,
+          "confidence_percent": 65
+        },
+        {
+          "topic": "Inequality",
+          "predicted_question_count": 3,
+          "confidence_percent": 65
+        },
+        {
+          "topic": "Coding-Decoding",
+          "predicted_question_count": 2,
+          "confidence_percent": 55
+        },
+        {
+          "topic": "Blood Relations",
+          "predicted_question_count": 2,
+          "confidence_percent": 55
+        },
+        {
+          "topic": "Alphanumeric and Symbol Series",
+          "predicted_question_count": 1,
+          "confidence_percent": 50
+        },
+        {
+          "topic": "Direction and Distance",
+          "predicted_question_count": 1,
+          "confidence_percent": 50
+        },
+        {
+          "topic": "Order and Ranking",
+          "predicted_question_count": 1,
+          "confidence_percent": 45
+        },
+        {
+          "topic": "Reasoning Miscellaneous",
+          "predicted_question_count": 1,
+          "confidence_percent": 45
+        }
+      ],
+      "section_specific_uncertainties": [
+        "No SPL-XVI-format reasoning paper exists to inspect; the distribution is reconstructed from the stable composition of IBPS-style prelims reasoning sections generally.",
+        "The exact puzzle share (8 vs 12 questions) meaningfully changes attempt strategy; mocks in Days 15-23 should stress both scenarios.",
+        "Whether harder mains-style variants (input-output, uncertain-person puzzles) appear in this prelims is unknown; treated as skippable."
+      ]
+    },
+    {
+      "section_id": "QA",
+      "section_name": "Quantitative Aptitude",
+      "section_role": "sectional_cutoff_with_safety_buffer",
+      "overall_target": {
+        "safe_attempt_min": 14,
+        "safe_attempt_max": 18,
+        "target_accuracy_percent": 85,
+        "target_net_marks_min": 12,
+        "target_net_marks_max": 15,
+        "basis": "prediction",
+        "note": "Cutoff-plus-buffer strategy: secure simplification, series, and quadratic blocks first (roughly 10-14 questions), then the easiest DI set, then cherry-pick 2-4 arithmetic singles. Full arithmetic mastery is neither needed nor feasible in 23 days."
+      },
+      "topics": [
+        {
+          "priority_rank": 1,
+          "topic_id": "QA_01",
+          "topic": "Simplification and Approximation",
+          "subtopics": [
+            "BODMAS chains with fractions and decimals",
+            "Squares, cubes, roots of common values",
+            "Percentage-fraction equivalents",
+            "Approximation with rounding discipline",
+            "Surds and indices basics"
+          ],
+          "importance": "very_high",
+          "preparation_category": "core",
+          "strategic_role": "cutoff_survival",
+          "recommended_phase": "week_1_maintenance",
+          "coverage_depth": "deep",
+          "expected_questions_min": 4,
+          "expected_questions_max": 6,
+          "likely_question_formats": [
+            "Find the value of x in an equation chain",
+            "Approximate value MCQ"
+          ],
+          "difficulty": "easy",
+          "estimated_learning_hours": 4,
+          "recommended_practice_questions": 200,
+          "speed_target_seconds_per_question": 30,
+          "prerequisites": [],
+          "common_traps": [
+            "Sign errors in long BODMAS chains",
+            "Over-precise calculation in approximation questions (round early)",
+            "Misreading mixed fractions"
+          ],
+          "completion_criteria": [
+            "20-question drill at under 30 seconds average with 95% accuracy",
+            "Tables to 25, squares to 35, cubes to 15, fraction-percent table memorized"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 75,
+          "reason": "The most stable easy block in IBPS-style QA prelims and the foundation of DI speed; perfect Week 1 maintenance material.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 2,
+          "topic_id": "QA_02",
+          "topic": "Number Series",
+          "subtopics": [
+            "Missing-number series",
+            "Wrong-number series",
+            "Common patterns: differences, ratios, squares/cubes, alternating, mixed operators"
+          ],
+          "importance": "very_high",
+          "preparation_category": "core",
+          "strategic_role": "cutoff_survival",
+          "recommended_phase": "week_1_maintenance",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 3,
+          "expected_questions_max": 5,
+          "likely_question_formats": [
+            "Find the missing term",
+            "Identify the wrong term"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 3,
+          "recommended_practice_questions": 150,
+          "speed_target_seconds_per_question": 45,
+          "prerequisites": [],
+          "common_traps": [
+            "Forcing a difference pattern when the series is ratio-based",
+            "Spending over 90 seconds on one uncracked series instead of skipping"
+          ],
+          "completion_criteria": [
+            "Can identify pattern family within 20 seconds for 80% of standard series"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 72,
+          "reason": "Near-permanent 3-5 question block in banking prelims; pattern-recognition speed compounds quickly with drills.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 3,
+          "topic_id": "QA_03",
+          "topic": "Data Interpretation",
+          "subtopics": [
+            "Table-based DI",
+            "Bar and line graphs",
+            "Pie charts",
+            "Caselet (paragraph) DI",
+            "Ratio/percentage/average computations inside DI",
+            "Missing-value DI (awareness level)"
+          ],
+          "importance": "very_high",
+          "preparation_category": "core",
+          "strategic_role": "cutoff_survival",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "deep",
+          "expected_questions_min": 5,
+          "expected_questions_max": 8,
+          "likely_question_formats": [
+            "Set of 5 questions per chart/table",
+            "Caselet with 3-5 questions"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 8,
+          "recommended_practice_questions": 200,
+          "speed_target_seconds_per_question": 75,
+          "prerequisites": [
+            "Simplification and Approximation",
+            "Percentage"
+          ],
+          "common_traps": [
+            "Reading the wrong row/column or wrong year",
+            "Computing exact values when options allow approximation",
+            "Ratio questions answered with absolute values",
+            "Choosing the harder of two DI sets in the paper"
+          ],
+          "completion_criteria": [
+            "One standard 5-question DI set in 5-6 minutes at 4+/5 accuracy",
+            "40 DI sets solved across all chart types"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 75,
+          "reason": "DI is structurally central to banking QA sections; one clean set plus the easy singles typically secures the cutoff zone.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 4,
+          "topic_id": "QA_04",
+          "topic": "Quadratic Equations and Inequalities",
+          "subtopics": [
+            "Solve two quadratics and compare roots",
+            "Factorization shortcuts",
+            "Root-relation cases including 'cannot be determined'"
+          ],
+          "importance": "very_high",
+          "preparation_category": "core",
+          "strategic_role": "cutoff_survival",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 3,
+          "expected_questions_max": 5,
+          "likely_question_formats": [
+            "x vs y comparison after solving two equations"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 2,
+          "recommended_practice_questions": 100,
+          "speed_target_seconds_per_question": 40,
+          "prerequisites": [],
+          "common_traps": [
+            "Sign errors during factorization",
+            "Declaring x > y when root intervals overlap (correct answer: cannot be determined)"
+          ],
+          "completion_criteria": [
+            "5-question quadratic block in under 4 minutes at 100% accuracy"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 70,
+          "reason": "A standard fast block in IBPS-style prelims; among the best marks-per-minute topics in the section.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 5,
+          "topic_id": "QA_05",
+          "topic": "Percentage",
+          "subtopics": [
+            "Percentage change and successive change",
+            "Fraction-percent conversions",
+            "Population/price increase-decrease word problems"
+          ],
+          "importance": "high",
+          "preparation_category": "core",
+          "strategic_role": "cutoff_survival",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 1,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "Single word problem"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 2,
+          "recommended_practice_questions": 60,
+          "speed_target_seconds_per_question": 60,
+          "prerequisites": [],
+          "common_traps": [
+            "Successive percentage changes added instead of compounded",
+            "Percentage of wrong base (increase on new vs original value)"
+          ],
+          "completion_criteria": [
+            "Successive-change formula and base identification automatic"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 68,
+          "reason": "Percentage is also the engine of DI; direct arithmetic questions from it are frequent and cheap.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 6,
+          "topic_id": "QA_06",
+          "topic": "Ratio, Proportion and Partnership",
+          "subtopics": [
+            "Ratio manipulation and combining ratios",
+            "Proportion word problems",
+            "Partnership profit sharing with time-weighted capital"
+          ],
+          "importance": "high",
+          "preparation_category": "core",
+          "strategic_role": "cutoff_survival",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "Single word problem"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 2,
+          "recommended_practice_questions": 60,
+          "speed_target_seconds_per_question": 60,
+          "prerequisites": [],
+          "common_traps": [
+            "Forgetting time-weighting of capital in partnership",
+            "Combining ratios without equalizing the common term"
+          ],
+          "completion_criteria": [
+            "Can combine A:B and B:C to A:B:C instantly"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 65,
+          "reason": "Core arithmetic tool that also feeds DI and mixtures; frequent single-question presence.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 7,
+          "topic_id": "QA_07",
+          "topic": "Profit, Loss and Discount",
+          "subtopics": [
+            "CP/SP/MP relations",
+            "Successive discounts",
+            "Dishonest-dealer and false-weight problems"
+          ],
+          "importance": "high",
+          "preparation_category": "core",
+          "strategic_role": "cutoff_survival",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "Single word problem"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 2,
+          "recommended_practice_questions": 60,
+          "speed_target_seconds_per_question": 65,
+          "prerequisites": [
+            "Percentage"
+          ],
+          "common_traps": [
+            "Profit percent computed on SP instead of CP",
+            "Adding successive discounts instead of compounding"
+          ],
+          "completion_criteria": [
+            "MP-discount-SP chain problems solvable without writing equations"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 65,
+          "reason": "A staple single-question arithmetic topic in prelims papers.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 8,
+          "topic_id": "QA_08",
+          "topic": "Simple and Compound Interest",
+          "subtopics": [
+            "SI and CI formulas",
+            "CI-SI difference for 2-3 years",
+            "Rate/time/principal back-calculation"
+          ],
+          "importance": "medium",
+          "preparation_category": "core",
+          "strategic_role": "cutoff_survival",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "Single word problem"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 1.5,
+          "recommended_practice_questions": 50,
+          "speed_target_seconds_per_question": 65,
+          "prerequisites": [
+            "Percentage"
+          ],
+          "common_traps": [
+            "Half-yearly compounding rate/time adjustment missed",
+            "CI-SI 2-year difference formula misremembered"
+          ],
+          "completion_criteria": [
+            "2-year and 3-year CI-SI difference formulas fluent"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 62,
+          "reason": "Compact formula-driven topic with steady single-question appearances.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 9,
+          "topic_id": "QA_09",
+          "topic": "Time and Work (including Pipes and Cisterns)",
+          "subtopics": [
+            "Efficiency (LCM) method",
+            "Combined work and leaving-midway problems",
+            "Pipes filling/emptying combinations",
+            "Wage-sharing basics"
+          ],
+          "importance": "medium",
+          "preparation_category": "core",
+          "strategic_role": "cutoff_survival",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "Single word problem"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 2,
+          "recommended_practice_questions": 60,
+          "speed_target_seconds_per_question": 75,
+          "prerequisites": [
+            "Ratio, Proportion and Partnership"
+          ],
+          "common_traps": [
+            "Adding times instead of rates",
+            "Sign of emptying pipe forgotten"
+          ],
+          "completion_criteria": [
+            "LCM method applied by default; standard two-worker problems in under 75 seconds"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 62,
+          "reason": "Frequent single-question topic; the LCM method makes it fast once internalized.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 10,
+          "topic_id": "QA_10",
+          "topic": "Time, Speed and Distance (including Trains and Boats)",
+          "subtopics": [
+            "Average speed and relative speed",
+            "Trains crossing objects/platforms/each other",
+            "Boats and streams (upstream/downstream)"
+          ],
+          "importance": "medium",
+          "preparation_category": "core",
+          "strategic_role": "cutoff_survival",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "Single word problem"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 2,
+          "recommended_practice_questions": 60,
+          "speed_target_seconds_per_question": 75,
+          "prerequisites": [],
+          "common_traps": [
+            "Forgetting to add train length when crossing a platform",
+            "Average speed computed as arithmetic mean of two speeds",
+            "km/h to m/s conversion errors"
+          ],
+          "completion_criteria": [
+            "Relative-speed cases (same/opposite direction) automatic"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 62,
+          "reason": "Staple arithmetic single; a handful of formulas covers nearly all prelims variants.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 11,
+          "topic_id": "QA_11",
+          "topic": "Averages, Ages and Mixtures",
+          "subtopics": [
+            "Average with inclusion/exclusion of members",
+            "Age ratio problems across time",
+            "Alligation rule for two-component mixtures",
+            "Replacement problems (awareness level)"
+          ],
+          "importance": "medium",
+          "preparation_category": "core",
+          "strategic_role": "cutoff_survival",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "Single word problem"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 2,
+          "recommended_practice_questions": 60,
+          "speed_target_seconds_per_question": 70,
+          "prerequisites": [
+            "Ratio, Proportion and Partnership"
+          ],
+          "common_traps": [
+            "Age differences treated as changing over time (they are constant)",
+            "Alligation applied to quantities instead of concentrations"
+          ],
+          "completion_criteria": [
+            "Alligation cross method fluent for two-component problems"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 60,
+          "reason": "Common single-question cluster; alligation also accelerates several other arithmetic problems.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 12,
+          "topic_id": "QA_12",
+          "topic": "Mensuration",
+          "subtopics": [
+            "Area/perimeter of standard 2D figures",
+            "Volume/surface area of cube, cuboid, cylinder",
+            "Circle-based composite figures (basic)"
+          ],
+          "importance": "low",
+          "preparation_category": "supporting",
+          "strategic_role": "cutoff_survival",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "quick",
+          "expected_questions_min": 0,
+          "expected_questions_max": 1,
+          "likely_question_formats": [
+            "Single formula-application question"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 1.5,
+          "recommended_practice_questions": 40,
+          "speed_target_seconds_per_question": 70,
+          "prerequisites": [],
+          "common_traps": [
+            "Radius vs diameter substitution errors",
+            "Unit mismatch between given dimensions"
+          ],
+          "completion_criteria": [
+            "Formula sheet for 8 standard figures memorized"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 55,
+          "reason": "Low, irregular presence in prelims; formula memorization only, no deep practice.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 13,
+          "topic_id": "QA_13",
+          "topic": "Permutation, Combination and Probability",
+          "subtopics": [
+            "Basic nPr/nCr counting",
+            "Simple probability with cards/dice/balls",
+            "Complement rule"
+          ],
+          "importance": "low",
+          "preparation_category": "supporting",
+          "strategic_role": "cutoff_survival",
+          "recommended_phase": "only_if_time_remains",
+          "coverage_depth": "quick",
+          "expected_questions_min": 0,
+          "expected_questions_max": 1,
+          "likely_question_formats": [
+            "Single question on balls/cards/dice"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 1.5,
+          "recommended_practice_questions": 40,
+          "speed_target_seconds_per_question": 75,
+          "prerequisites": [],
+          "common_traps": [
+            "Order-matters vs order-irrelevant confusion",
+            "'At least one' cases solved without the complement shortcut"
+          ],
+          "completion_criteria": [
+            "Standard ball-selection probability solvable in under 75 seconds"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 55,
+          "reason": "Occasional single question; basic cases only are worth the time in a 23-day window.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 14,
+          "topic_id": "QA_14",
+          "topic": "Data Sufficiency (Quantitative)",
+          "subtopics": [
+            "Two-statement sufficiency over arithmetic facts"
+          ],
+          "importance": "low",
+          "preparation_category": "optional",
+          "strategic_role": "mock_repair_only",
+          "recommended_phase": "days_15_23_repair",
+          "coverage_depth": "skip_unless_mock_exposes",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "Which statement(s) suffice to answer"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 1,
+          "recommended_practice_questions": 30,
+          "speed_target_seconds_per_question": 75,
+          "prerequisites": [
+            "Percentage",
+            "Ratio, Proportion and Partnership"
+          ],
+          "common_traps": [
+            "Fully solving instead of testing sufficiency",
+            "Ignoring that each statement must be tested independently first"
+          ],
+          "completion_criteria": [
+            "Sufficiency-check protocol internalized via 30 questions"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 50,
+          "reason": "Irregular appearance; underlying arithmetic is already covered, so prepare only if mocks expose it.",
+          "source_urls": []
+        }
+      ],
+      "top_topics_to_complete_first": [
+        "Simplification and Approximation",
+        "Number Series",
+        "Quadratic Equations and Inequalities",
+        "Data Interpretation",
+        "Percentage"
+      ],
+      "topics_for_quick_coverage": [
+        "Ratio, Proportion and Partnership",
+        "Profit, Loss and Discount",
+        "Simple and Compound Interest",
+        "Averages, Ages and Mixtures",
+        "Mensuration"
+      ],
+      "topics_to_deprioritize": [
+        "Permutation, Combination and Probability",
+        "Data Sufficiency (Quantitative)"
+      ],
+      "most_likely_25_question_distribution": [
+        {
+          "topic": "Data Interpretation",
+          "predicted_question_count": 6,
+          "confidence_percent": 65
+        },
+        {
+          "topic": "Simplification and Approximation",
+          "predicted_question_count": 5,
+          "confidence_percent": 65
+        },
+        {
+          "topic": "Number Series",
+          "predicted_question_count": 4,
+          "confidence_percent": 60
+        },
+        {
+          "topic": "Quadratic Equations and Inequalities",
+          "predicted_question_count": 4,
+          "confidence_percent": 60
+        },
+        {
+          "topic": "Percentage",
+          "predicted_question_count": 1,
+          "confidence_percent": 45
+        },
+        {
+          "topic": "Ratio, Proportion and Partnership",
+          "predicted_question_count": 1,
+          "confidence_percent": 45
+        },
+        {
+          "topic": "Profit, Loss and Discount",
+          "predicted_question_count": 1,
+          "confidence_percent": 45
+        },
+        {
+          "topic": "Simple and Compound Interest",
+          "predicted_question_count": 1,
+          "confidence_percent": 45
+        },
+        {
+          "topic": "Time and Work (including Pipes and Cisterns)",
+          "predicted_question_count": 1,
+          "confidence_percent": 45
+        },
+        {
+          "topic": "Time, Speed and Distance (including Trains and Boats)",
+          "predicted_question_count": 1,
+          "confidence_percent": 45
+        }
+      ],
+      "section_specific_uncertainties": [
+        "The simplification/series/quadratic block share versus arithmetic-singles share varies across IBPS papers; the split above is a central estimate, not an official allocation.",
+        "Some revised patterns replace part of the quadratic block with more DI; mocks should train both configurations.",
+        "Arithmetic-singles topic identity (which 5-6 topics appear) is genuinely unpredictable at the topic level; that is why each is prepared to moderate depth rather than mastery."
+      ]
+    },
+    {
+      "section_id": "ENGLISH",
+      "section_name": "English Language",
+      "section_role": "sectional_cutoff_with_safety_buffer",
+      "overall_target": {
+        "safe_attempt_min": 15,
+        "safe_attempt_max": 19,
+        "target_accuracy_percent": 80,
+        "target_net_marks_min": 12,
+        "target_net_marks_max": 15,
+        "basis": "prediction",
+        "note": "English cutoffs are usually the most attainable but accuracy varies most between candidates. Strategy: RC (skipping vocabulary-heavy inference traps), then error spotting/fillers, then cloze; attempt para jumbles only if the opening sentence is obvious."
+      },
+      "topics": [
+        {
+          "priority_rank": 1,
+          "topic_id": "ENGLISH_01",
+          "topic": "Reading Comprehension",
+          "subtopics": [
+            "Banking/economy and technology-themed passages",
+            "Main idea and tone questions",
+            "Fact vs inference questions",
+            "Synonym/antonym in context",
+            "True/false-per-passage statements"
+          ],
+          "importance": "very_high",
+          "preparation_category": "core",
+          "strategic_role": "cutoff_survival",
+          "recommended_phase": "week_1_maintenance",
+          "coverage_depth": "deep",
+          "expected_questions_min": 7,
+          "expected_questions_max": 10,
+          "likely_question_formats": [
+            "One or two passages with 5-8 questions each",
+            "Vocabulary-in-context sub-questions"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 6,
+          "recommended_practice_questions": 150,
+          "speed_target_seconds_per_question": 70,
+          "prerequisites": [],
+          "common_traps": [
+            "Choosing options that are true in general but not stated in the passage",
+            "Extreme-word options ('always', 'never') usually wrong in inference questions",
+            "Spending 4+ minutes reading before checking what the questions ask"
+          ],
+          "completion_criteria": [
+            "One medium passage with 6 questions in 7-8 minutes at 5+/6 accuracy",
+            "25 passages practiced, at least 10 on economy/technology themes"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 75,
+          "reason": "RC is the largest single block in essentially every banking English section; daily one-passage practice from Day 1 costs little and compounds.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 2,
+          "topic_id": "ENGLISH_02",
+          "topic": "Cloze Test",
+          "subtopics": [
+            "Grammar-driven blanks",
+            "Vocabulary/collocation-driven blanks",
+            "Connector-driven blanks",
+            "New-pattern replace-the-word variants"
+          ],
+          "importance": "very_high",
+          "preparation_category": "core",
+          "strategic_role": "cutoff_survival",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 4,
+          "expected_questions_max": 6,
+          "likely_question_formats": [
+            "Single passage with 5-6 blanks"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 3,
+          "recommended_practice_questions": 100,
+          "speed_target_seconds_per_question": 45,
+          "prerequisites": [],
+          "common_traps": [
+            "Choosing a word that fits the sentence but breaks passage-level flow",
+            "Ignoring preposition/collocation constraints ('depend on', 'capable of')"
+          ],
+          "completion_criteria": [
+            "A 6-blank cloze in under 4 minutes at 5+/6 accuracy across 15 practice sets"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 70,
+          "reason": "A stable mid-size block; performance improves fast with passage-flow reading habits.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 3,
+          "topic_id": "ENGLISH_03",
+          "topic": "Error Spotting",
+          "subtopics": [
+            "Subject-verb agreement",
+            "Tense consistency",
+            "Preposition usage",
+            "Article usage",
+            "Pronoun agreement",
+            "Parallelism and modifiers"
+          ],
+          "importance": "high",
+          "preparation_category": "core",
+          "strategic_role": "cutoff_survival",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 3,
+          "expected_questions_max": 5,
+          "likely_question_formats": [
+            "Sentence divided into parts, identify the erroneous part",
+            "'No error' option included"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 4,
+          "recommended_practice_questions": 120,
+          "speed_target_seconds_per_question": 50,
+          "prerequisites": [
+            "Core Grammar Rules"
+          ],
+          "common_traps": [
+            "Ignoring the 'no error' option and forcing an error",
+            "Collective nouns and 'either/neither' agreement cases",
+            "Checking meaning instead of grammar first"
+          ],
+          "completion_criteria": [
+            "80%+ accuracy on a 30-question mixed error drill",
+            "Personal error-rule list of 20 recurring rules maintained"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 68,
+          "reason": "Recurring grammar block; a bounded set of about 25 rules covers most exam errors.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 4,
+          "topic_id": "ENGLISH_04",
+          "topic": "Para Jumbles",
+          "subtopics": [
+            "Identifying the opening sentence",
+            "Pronoun and connector linkage",
+            "Chronology and cause-effect ordering",
+            "Fixed-sentence variants"
+          ],
+          "importance": "high",
+          "preparation_category": "core",
+          "strategic_role": "cutoff_survival",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 2,
+          "expected_questions_max": 5,
+          "likely_question_formats": [
+            "5-6 jumbled sentences with 3-5 sub-questions"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 3,
+          "recommended_practice_questions": 60,
+          "speed_target_seconds_per_question": 70,
+          "prerequisites": [],
+          "common_traps": [
+            "Attempting when the opening sentence is ambiguous â the whole set can go wrong together",
+            "Ignoring pronoun antecedents as linking evidence"
+          ],
+          "completion_criteria": [
+            "Can lock sentence pairs via connectors/pronouns in 20 sets",
+            "Can judge attempt/skip within 60 seconds"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 65,
+          "reason": "Common block with correlated risk (one wrong anchor sinks all sub-questions); attempt selectivity is part of the preparation.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 5,
+          "topic_id": "ENGLISH_05",
+          "topic": "Fillers (Single and Double)",
+          "subtopics": [
+            "Single-blank vocabulary fillers",
+            "Double-blank paired-option fillers",
+            "Sentence-connector fillers"
+          ],
+          "importance": "high",
+          "preparation_category": "core",
+          "strategic_role": "cutoff_survival",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 2,
+          "expected_questions_max": 4,
+          "likely_question_formats": [
+            "Choose the word/pair that best completes the sentence"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 2,
+          "recommended_practice_questions": 80,
+          "speed_target_seconds_per_question": 45,
+          "prerequisites": [],
+          "common_traps": [
+            "In double fillers, first blank fits but second doesn't â always verify both",
+            "Choosing a harder synonym over the contextually natural word"
+          ],
+          "completion_criteria": [
+            "85%+ accuracy on 40 mixed filler questions"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 65,
+          "reason": "Frequent quick-mark block that doubles as vocabulary practice.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 6,
+          "topic_id": "ENGLISH_06",
+          "topic": "Sentence Improvement and Phrase Replacement",
+          "subtopics": [
+            "Underlined-phrase replacement",
+            "Idiom and phrasal-verb corrections",
+            "'No improvement' cases"
+          ],
+          "importance": "medium",
+          "preparation_category": "core",
+          "strategic_role": "cutoff_survival",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 1,
+          "expected_questions_max": 4,
+          "likely_question_formats": [
+            "Replace the underlined part with the best option"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 2,
+          "recommended_practice_questions": 60,
+          "speed_target_seconds_per_question": 50,
+          "prerequisites": [
+            "Core Grammar Rules"
+          ],
+          "common_traps": [
+            "Choosing an option that is grammatical but changes the meaning",
+            "Overlooking the 'no improvement' option"
+          ],
+          "completion_criteria": [
+            "80%+ accuracy on 30 mixed improvement questions"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 62,
+          "reason": "Regular small block; shares its rule base with error spotting, so marginal preparation cost is low.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 7,
+          "topic_id": "ENGLISH_07",
+          "topic": "Vocabulary in Context",
+          "subtopics": [
+            "Synonyms/antonyms as asked in RC and standalone",
+            "Word-usage (which sentence uses the word correctly)",
+            "Word-swap questions",
+            "High-frequency banking-exam word list"
+          ],
+          "importance": "medium",
+          "preparation_category": "supporting",
+          "strategic_role": "accuracy_building",
+          "recommended_phase": "week_1_maintenance",
+          "coverage_depth": "quick",
+          "expected_questions_min": 1,
+          "expected_questions_max": 3,
+          "likely_question_formats": [
+            "Standalone vocabulary MCQ",
+            "Word-swap within a sentence"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 3,
+          "recommended_practice_questions": 80,
+          "speed_target_seconds_per_question": 40,
+          "prerequisites": [],
+          "common_traps": [
+            "Relying on rote synonyms while the question tests contextual meaning",
+            "Cramming long word lists in Week 3 instead of drip-learning from Day 1"
+          ],
+          "completion_criteria": [
+            "300-400 high-frequency words reviewed via daily 15-minute drip across the 23 days"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 60,
+          "reason": "Vocabulary leaks into RC, cloze, and fillers; small daily investment protects three other topics.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 8,
+          "topic_id": "ENGLISH_08",
+          "topic": "Core Grammar Rules",
+          "subtopics": [
+            "Subject-verb agreement rule set",
+            "Tense framework",
+            "Articles and determiners",
+            "Prepositions after common verbs/adjectives",
+            "Conditionals and reported speech basics"
+          ],
+          "importance": "high",
+          "preparation_category": "supporting",
+          "strategic_role": "accuracy_building",
+          "recommended_phase": "week_1_maintenance",
+          "coverage_depth": "moderate",
+          "expected_questions_min": 0,
+          "expected_questions_max": 0,
+          "likely_question_formats": [
+            "Not directly asked; tested indirectly through error spotting, improvement, fillers, and cloze"
+          ],
+          "difficulty": "easy_to_moderate",
+          "estimated_learning_hours": 4,
+          "recommended_practice_questions": 100,
+          "speed_target_seconds_per_question": null,
+          "prerequisites": [],
+          "common_traps": [
+            "Studying grammar as theory without immediately applying it to exam-format questions"
+          ],
+          "completion_criteria": [
+            "A one-page personal rule sheet of ~25 rules exists and is revised every 3 days"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 70,
+          "reason": "Zero direct questions but underpins roughly half the section; expected_questions is 0 by design because its marks are counted under the dependent topics.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 9,
+          "topic_id": "ENGLISH_09",
+          "topic": "Sentence Connectors and Starters",
+          "subtopics": [
+            "Join two sentences using a given connector",
+            "Sentence-starter rewrites preserving meaning"
+          ],
+          "importance": "medium",
+          "preparation_category": "supporting",
+          "strategic_role": "cutoff_survival",
+          "recommended_phase": "week_2_primary",
+          "coverage_depth": "quick",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "Which combination(s) correctly join the sentences"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 1.5,
+          "recommended_practice_questions": 40,
+          "speed_target_seconds_per_question": 60,
+          "prerequisites": [
+            "Core Grammar Rules"
+          ],
+          "common_traps": [
+            "Accepting a grammatical join that reverses the logical relationship (contrast vs cause)"
+          ],
+          "completion_criteria": [
+            "Comfortable with the 15 most common connectors and their logic types"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 55,
+          "reason": "Appears intermittently in newer-pattern papers; cheap coverage with decent expected value.",
+          "source_urls": []
+        },
+        {
+          "priority_rank": 10,
+          "topic_id": "ENGLISH_10",
+          "topic": "New-Pattern Miscellaneous (Match the Column, Odd Sentence)",
+          "subtopics": [
+            "Match column A halves with column B halves",
+            "Odd-sentence-out in a paragraph theme",
+            "Paragraph completion"
+          ],
+          "importance": "low",
+          "preparation_category": "optional",
+          "strategic_role": "mock_repair_only",
+          "recommended_phase": "days_15_23_repair",
+          "coverage_depth": "skip_unless_mock_exposes",
+          "expected_questions_min": 0,
+          "expected_questions_max": 2,
+          "likely_question_formats": [
+            "Column matching",
+            "Identify the sentence that doesn't fit the theme"
+          ],
+          "difficulty": "moderate",
+          "estimated_learning_hours": 1.5,
+          "recommended_practice_questions": 30,
+          "speed_target_seconds_per_question": 70,
+          "prerequisites": [],
+          "common_traps": [
+            "Treating these as vocabulary questions when they are coherence/logic questions"
+          ],
+          "completion_criteria": [
+            "Format familiarity via 30 practice questions taken from mocks"
+          ],
+          "basis": "secondary_reconstruction",
+          "confidence_percent": 50,
+          "reason": "New-pattern formats rotate unpredictably; mock exposure during Days 15-23 is the efficient way to cover them.",
+          "source_urls": []
+        }
+      ],
+      "top_topics_to_complete_first": [
+        "Reading Comprehension",
+        "Core Grammar Rules",
+        "Cloze Test",
+        "Error Spotting",
+        "Fillers (Single and Double)"
+      ],
+      "topics_for_quick_coverage": [
+        "Vocabulary in Context",
+        "Sentence Connectors and Starters",
+        "Sentence Improvement and Phrase Replacement"
+      ],
+      "topics_to_deprioritize": [
+        "New-Pattern Miscellaneous (Match the Column, Odd Sentence)"
+      ],
+      "most_likely_25_question_distribution": [
+        {
+          "topic": "Reading Comprehension",
+          "predicted_question_count": 8,
+          "confidence_percent": 65
+        },
+        {
+          "topic": "Cloze Test",
+          "predicted_question_count": 5,
+          "confidence_percent": 60
+        },
+        {
+          "topic": "Error Spotting",
+          "predicted_question_count": 4,
+          "confidence_percent": 55
+        },
+        {
+          "topic": "Para Jumbles",
+          "predicted_question_count": 3,
+          "confidence_percent": 55
+        },
+        {
+          "topic": "Fillers (Single and Double)",
+          "predicted_question_count": 3,
+          "confidence_percent": 50
+        },
+        {
+          "topic": "Sentence Improvement and Phrase Replacement",
+          "predicted_question_count": 2,
+          "confidence_percent": 45
+        }
+      ],
+      "section_specific_uncertainties": [
+        "English sections rotate new-pattern formats more than any other section; the distribution above reflects the classical composition and may shift 3-5 questions toward newer formats.",
+        "RC could be one long passage or two shorter passages; time strategy differs, so practice both.",
+        "Vocabulary difficulty level in the revised pattern is unknown; contextual reading skill is the robust hedge."
+      ]
+    }
+  ],
+  "phase_topic_mapping": {
+    "week_1_days_1_to_7": {
+      "primary_it_topics": [
+        "Database Management Systems (DBMS) and SQL",
+        "Computer Networks",
+        "Information and Cyber Security",
+        "Operating Systems",
+        "Data Structures and Algorithms",
+        "Programming Concepts and OOP",
+        "Software Engineering",
+        "Web Technologies",
+        "Computer Organization and Architecture",
+        "Data Warehousing and Data Mining"
+      ],
+      "reasoning_maintenance_topics": [
+        "Inequality",
+        "Syllogism",
+        "Alphanumeric and Symbol Series",
+        "Reasoning Miscellaneous",
+        "One easy puzzle set daily"
+      ],
+      "qa_maintenance_topics": [
+        "Simplification and Approximation",
+        "Number Series",
+        "Tables/squares/cubes/fraction-percent memorization"
+      ],
+      "english_maintenance_topics": [
+        "Reading Comprehension (one passage daily)",
+        "Core Grammar Rules (drip)",
+        "Vocabulary in Context (15-minute daily drip)"
+      ],
+      "week_1_completion_requirements": [
+        "DBMS, Networks, Security, OS, DSA at completion-criteria level; SE/Web/COA/DW at quick-coverage level",
+        "One timed 25-question, 20-minute IT sectional taken by Day 7 for calibration",
+        "Simplification speed at or under 35 seconds per question",
+        "7 RC passages and 7 easy puzzle sets completed as maintenance"
+      ]
+    },
+    "week_2_days_8_to_14": {
+      "primary_reasoning_topics": [
+        "Puzzles and Seating Arrangement",
+        "Syllogism",
+        "Inequality",
+        "Coding-Decoding",
+        "Blood Relations",
+        "Direction and Distance",
+        "Order and Ranking"
+      ],
+      "primary_qa_topics": [
+        "Data Interpretation",
+        "Quadratic Equations and Inequalities",
+        "Number Series",
+        "Percentage",
+        "Ratio, Proportion and Partnership",
+        "Profit, Loss and Discount",
+        "Simple and Compound Interest",
+        "Time and Work (including Pipes and Cisterns)",
+        "Time, Speed and Distance (including Trains and Boats)",
+        "Averages, Ages and Mixtures"
+      ],
+      "primary_english_topics": [
+        "Cloze Test",
+        "Error Spotting",
+        "Para Jumbles",
+        "Fillers (Single and Double)",
+        "Sentence Improvement and Phrase Replacement",
+        "Sentence Connectors and Starters"
+      ],
+      "secondary_it_revision_topics": [
+        "Daily 45-60 minute mixed IT MCQ drill across DBMS/Networks/OS/DSA/Security",
+        "Cloud Computing and Emerging Technologies (quick pass)",
+        "Banking and Payment Technology (quick pass)"
+      ],
+      "week_2_completion_requirements": [
+        "40+ puzzle sets solved with attempt/skip triage habit formed",
+        "20+ DI sets solved; one set at 5-6 minutes with 4+/5 accuracy",
+        "Quadratic block at under 4 minutes for 5 questions",
+        "One sectional test per section (Reasoning, QA, English) taken under 20-minute timing by Day 14",
+        "IT recall verified via two mixed 50-question MCQ drills"
+      ]
+    },
+    "days_15_to_23": {
+      "topics_that_should_be_repaired_only_if_mocks_expose_weakness": [
+        "Input-Output (Machine Input)",
+        "Data Sufficiency (Reasoning)",
+        "Data Sufficiency (Quantitative)",
+        "Mensuration",
+        "Permutation, Combination and Probability",
+        "New-Pattern Miscellaneous (Match the Column, Odd Sentence)",
+        "Digital Logic",
+        "Compiler Design and Theory Basics"
+      ],
+      "topics_that_require_continuous_revision_regardless_of_mock_score": [
+        "Database Management Systems (DBMS) and SQL",
+        "Computer Networks",
+        "Information and Cyber Security",
+        "Puzzles and Seating Arrangement",
+        "Data Interpretation",
+        "Simplification and Approximation",
+        "Reading Comprehension",
+        "Vocabulary in Context"
+      ],
+      "recommended_sectional_test_frequency": {
+        "IT": "One 20-minute sectional every 2 days, plus daily 20-30 minute factual revision of DBMS/Networks/Security notes",
+        "REASONING": "One 20-minute sectional every 2 days, alternating puzzle-heavy and mixed sets",
+        "QA": "One 20-minute sectional every 2 days, plus daily 10-minute simplification warm-up",
+        "ENGLISH": "One 20-minute sectional every 3 days, plus one RC passage daily"
+      }
+    }
+  },
+  "cross_section_priority": [
+    {
+      "overall_priority_rank": 1,
+      "section_id": "IT",
+      "topic": "Database Management Systems (DBMS) and SQL",
+      "reason_for_position": "Highest expected question count in the double-marks section; best marks-per-hour asset in the entire exam.",
+      "recommended_phase": "week_1_primary",
+      "confidence_percent": 75
+    },
+    {
+      "overall_priority_rank": 2,
+      "section_id": "IT",
+      "topic": "Computer Networks",
+      "reason_for_position": "Co-leader of the IT paper historically; largely factual, so fast to secure at 2 marks per question.",
+      "recommended_phase": "week_1_primary",
+      "confidence_percent": 75
+    },
+    {
+      "overall_priority_rank": 3,
+      "section_id": "QA",
+      "topic": "Simplification and Approximation",
+      "reason_for_position": "Anchors the QA cutoff and accelerates DI; must run as daily maintenance from Day 1.",
+      "recommended_phase": "week_1_maintenance",
+      "confidence_percent": 72
+    },
+    {
+      "overall_priority_rank": 4,
+      "section_id": "REASONING",
+      "topic": "Puzzles and Seating Arrangement",
+      "reason_for_position": "Roughly 40% of the Reasoning section; the cutoff is unreachable with a safe buffer without at least partial puzzle competence.",
+      "recommended_phase": "week_2_primary",
+      "confidence_percent": 72
+    },
+    {
+      "overall_priority_rank": 5,
+      "section_id": "QA",
+      "topic": "Data Interpretation",
+      "reason_for_position": "Largest QA block; one clean DI set plus the easy blocks secures the section.",
+      "recommended_phase": "week_2_primary",
+      "confidence_percent": 70
+    },
+    {
+      "overall_priority_rank": 6,
+      "section_id": "ENGLISH",
+      "topic": "Reading Comprehension",
+      "reason_for_position": "Largest English block and improves only with sustained daily exposure, so it must start in Week 1 maintenance despite English being a Week 2 focus.",
+      "recommended_phase": "week_1_maintenance",
+      "confidence_percent": 70
+    },
+    {
+      "overall_priority_rank": 7,
+      "section_id": "IT",
+      "topic": "Information and Cyber Security",
+      "reason_for_position": "High expected weight in a banking IT paper, low preparation cost, almost entirely factual.",
+      "recommended_phase": "week_1_primary",
+      "confidence_percent": 68
+    },
+    {
+      "overall_priority_rank": 8,
+      "section_id": "REASONING",
+      "topic": "Inequality",
+      "reason_for_position": "Fastest reliable marks in Reasoning; near-guaranteed 3-5 questions at 30 seconds each.",
+      "recommended_phase": "week_2_primary",
+      "confidence_percent": 70
+    },
+    {
+      "overall_priority_rank": 9,
+      "section_id": "REASONING",
+      "topic": "Syllogism",
+      "reason_for_position": "Standard 3-5 question block with high achievable accuracy after a short 'only a few' drill.",
+      "recommended_phase": "week_2_primary",
+      "confidence_percent": 70
+    },
+    {
+      "overall_priority_rank": 10,
+      "section_id": "QA",
+      "topic": "Quadratic Equations and Inequalities",
+      "reason_for_position": "A 4-question block routinely solvable in under 4 minutes; among the highest marks-per-minute topics in QA.",
+      "recommended_phase": "week_2_primary",
+      "confidence_percent": 68
+    },
+    {
+      "overall_priority_rank": 11,
+      "section_id": "IT",
+      "topic": "Operating Systems",
+      "reason_for_position": "Stable mid-weight IT topic; 2-3 questions at 2 marks each justify moderate depth.",
+      "recommended_phase": "week_1_primary",
+      "confidence_percent": 68
+    },
+    {
+      "overall_priority_rank": 12,
+      "section_id": "ENGLISH",
+      "topic": "Cloze Test",
+      "reason_for_position": "Reliable 5-question block that responds quickly to practice; pairs naturally with the vocabulary drip.",
+      "recommended_phase": "week_2_primary",
+      "confidence_percent": 65
+    }
+  ],
+  "minimum_viable_syllabus": {
+    "IT": [
+      "Database Management Systems (DBMS) and SQL",
+      "Computer Networks",
+      "Information and Cyber Security",
+      "Operating Systems",
+      "Data Structures and Algorithms",
+      "Software Engineering"
+    ],
+    "REASONING": [
+      "Inequality",
+      "Syllogism",
+      "Puzzles and Seating Arrangement (easy-moderate variants only)",
+      "Coding-Decoding",
+      "Blood Relations",
+      "Alphanumeric and Symbol Series"
+    ],
+    "QA": [
+      "Simplification and Approximation",
+      "Number Series",
+      "Quadratic Equations and Inequalities",
+      "Data Interpretation (table, bar, pie)",
+      "Percentage",
+      "Ratio, Proportion and Partnership"
+    ],
+    "ENGLISH": [
+      "Reading Comprehension",
+      "Cloze Test",
+      "Error Spotting",
+      "Fillers (Single and Double)",
+      "Core Grammar Rules"
+    ],
+    "note": "These topics represent the smallest realistic syllabus for attempting to clear every sectional cutoff with a safety buffer. They do not guarantee selection."
+  },
+  "major_uncertainties": [
+    "The reported CRP SPL-XVI Prelims pattern (Professional Knowledge inside Prelims, 25 questions at 2 marks, 80 minutes total) departs from all historical IBPS SO SPL patterns and could not be directly verified against the notification text in this analysis; every downstream judgment inherits this uncertainty.",
+    "The 0.50 negative-marking penalty for 2-mark IT questions is inferred from IBPS's standing one-fourth rule, not confirmed from SPL-XVI wording.",
+    "Existence and level of sectional cutoffs for the revised pattern are unknown; the plan assumes sectional cutoffs exist based on IBPS SO history, and no cutoff number in this document is a prediction of the actual cutoff.",
+    "All Professional Knowledge topic weights derive from memory-based Mains-format papers (60 questions, 45 minutes); compression to 25 Prelims questions may change both topic mix and depth in ways no source currently documents.",
+    "Reasoning/QA/English distributions are reconstructed from the general composition of IBPS-style prelims sections, not from any SPL-XVI paper, because none exists to inspect.",
+    "All expected question ranges and the 25-question distributions are explicitly estimates, not official allocations.",
+    "No official topic-wise syllabus exists for any section; IBPS publishes structure only."
+  ],
+  "sources": [
+    {
+      "title": "IBPS official website (notifications and CRP information hub; verify the CRP SPL-XVI notification PDF here for pattern, penalty wording, and cutoff rules)",
+      "url": "https://www.ibps.in",
+      "source_type": "official"
+    },
+    {
+      "title": "Memory-based IBPS SO IT Officer Professional Knowledge papers (Mains format, prior SPL cycles) - aggregate recollection basis for IT topic weights; no specific reconstruction URL is cited to avoid fabricating links",
+      "url": "",
+      "source_type": "memory_based_paper"
+    },
+    {
+      "title": "General composition conventions of IBPS-style prelims Reasoning/QA/English sections across CRP exams - secondary reconstruction basis; no specific URL is cited to avoid fabricating links",
+      "url": "",
+      "source_type": "secondary"
+    }
+  ]
+}
