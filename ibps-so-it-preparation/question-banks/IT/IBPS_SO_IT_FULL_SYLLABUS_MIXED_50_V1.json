@@ -1,0 +1,2775 @@
+{
+    "bank_id": "IBPS_SO_IT_FULL_SYLLABUS_MIXED_50_V1",
+    "schema_version": "1.0.0",
+    "bank_version": "1.0.0",
+    "status": "draft",
+    "exam": {
+        "organization": "IBPS",
+        "post": "IT Officer Scale-I"
+    },
+    "stage": "Prelims",
+    "title": "IBPS SO IT Officer - Full Syllabus Mixed Mock 1",
+    "description": "A 50-question exam-focused mixed mock covering all 13 mandatory IT topics from the locked master syllabus, with greater weight assigned to P0 core topics.",
+    "language": "English",
+    "test_type": "full_syllabus_mixed_mock",
+    "syllabus_id": "IBPS_SO_IT_OFFICER_MASTER_IT_SYLLABUS_V1",
+    "syllabus_version": "1.0.0",
+    "topic_ids": [
+        "IT_01",
+        "IT_02",
+        "IT_03",
+        "IT_04",
+        "IT_05",
+        "IT_06",
+        "IT_07",
+        "IT_08",
+        "IT_09",
+        "IT_10",
+        "IT_11",
+        "IT_12",
+        "IT_13"
+    ],
+    "created_on": "2026-08-06",
+    "updated_on": null,
+    "source_policy": "original_exam_focused_from_locked_master_syllabus",
+    "coverage_policy": {
+        "mandatory_topics_only": true,
+        "optional_extensions_included": false,
+        "volatile_banking_facts_included": false,
+        "priority_weighting": {
+            "P0": 34,
+            "P1": 8,
+            "P2": 8
+        }
+    },
+    "settings": {
+        "total_questions": 50,
+        "time_limit_minutes": 40,
+        "default_marks": 2,
+        "maximum_marks": 100,
+        "negative_marking": {
+            "enabled": true,
+            "mode": "fixed",
+            "value": 0.5,
+            "verification_status": "configurable_unverified"
+        },
+        "shuffle_questions": true,
+        "shuffle_options": false,
+        "allow_clear_response": true,
+        "allow_mark_for_review": true,
+        "allow_previous_navigation": true,
+        "autosave": true,
+        "show_explanations": "after_submission"
+    },
+    "difficulty_distribution": {
+        "easy": 15,
+        "moderate": 27,
+        "hard": 8
+    },
+    "topic_distribution": [
+        {
+            "topic_id": "IT_01",
+            "questions": 8
+        },
+        {
+            "topic_id": "IT_02",
+            "questions": 7
+        },
+        {
+            "topic_id": "IT_03",
+            "questions": 5
+        },
+        {
+            "topic_id": "IT_04",
+            "questions": 5
+        },
+        {
+            "topic_id": "IT_05",
+            "questions": 4
+        },
+        {
+            "topic_id": "IT_06",
+            "questions": 5
+        },
+        {
+            "topic_id": "IT_07",
+            "questions": 2
+        },
+        {
+            "topic_id": "IT_08",
+            "questions": 2
+        },
+        {
+            "topic_id": "IT_09",
+            "questions": 2
+        },
+        {
+            "topic_id": "IT_10",
+            "questions": 3
+        },
+        {
+            "topic_id": "IT_11",
+            "questions": 3
+        },
+        {
+            "topic_id": "IT_12",
+            "questions": 2
+        },
+        {
+            "topic_id": "IT_13",
+            "questions": 2
+        }
+    ],
+    "questions": [
+        {
+            "question_id": "ITM50_Q001",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_01",
+            "subtopic_name": "DBMS architecture and data independence",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question_text": "A DBA replaces a sequential file organization with indexed storage without changing the conceptual schema. Which property is demonstrated?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Logical data independence",
+                    "explanation": "Logical data independence hides conceptual-schema changes from external schemas."
+                },
+                {
+                    "id": "B",
+                    "text": "Physical data independence",
+                    "explanation": "It permits internal storage changes without modifying the conceptual schema."
+                },
+                {
+                    "id": "C",
+                    "text": "Referential integrity",
+                    "explanation": "Referential integrity validates foreign-key references."
+                },
+                {
+                    "id": "D",
+                    "text": "Transaction isolation",
+                    "explanation": "Isolation controls interference among concurrent transactions."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "File organization and indexes belong to the internal level. Hiding their modification from the conceptual level demonstrates physical data independence.",
+            "concept_rule": "Internal-schema change hidden from the conceptual schema means physical data independence.",
+            "common_trap": "Indexes are physical structures, not conceptual-schema elements.",
+            "estimated_time_seconds": 30,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "architecture",
+                "data-independence",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q002",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_04",
+            "subtopic_name": "Keys: super, candidate, primary, alternate, composite and foreign",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "A relation has candidate keys {A, B} and {C, D}. Which attributes are prime?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Only A and B",
+                    "explanation": "This ignores the second candidate key."
+                },
+                {
+                    "id": "B",
+                    "text": "Only C and D",
+                    "explanation": "This ignores the first candidate key."
+                },
+                {
+                    "id": "C",
+                    "text": "A, B, C and D",
+                    "explanation": "Every listed attribute belongs to at least one candidate key."
+                },
+                {
+                    "id": "D",
+                    "text": "Only attributes in the selected primary key",
+                    "explanation": "Prime status depends on all candidate keys, not only the primary key."
+                }
+            ],
+            "correct_option": "C",
+            "explanation": "An attribute is prime if it belongs to any candidate key. Therefore, A, B, C and D are all prime attributes.",
+            "concept_rule": "Prime attribute means membership in at least one candidate key.",
+            "common_trap": "Do not identify prime attributes using only the chosen primary key.",
+            "estimated_time_seconds": 35,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "candidate-key",
+                "prime-attribute",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q003",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_06",
+            "subtopic_name": "Functional dependencies",
+            "difficulty": "hard",
+            "question_type": "single_correct",
+            "question_text": "For R(A, B, C, D), let F = {A -> B, B -> A, C -> D}. Which list contains all candidate keys?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "{A} and {B}",
+                    "explanation": "Neither A nor B determines C."
+                },
+                {
+                    "id": "B",
+                    "text": "{A, C} and {B, C}",
+                    "explanation": "C must be included, while either A or B supplies the mutually determined attributes."
+                },
+                {
+                    "id": "C",
+                    "text": "{A, B, C}",
+                    "explanation": "It is a super key but not minimal."
+                },
+                {
+                    "id": "D",
+                    "text": "{C} and {D}",
+                    "explanation": "C determines only D, while D determines no additional attributes."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "C cannot be derived and must be included. AC determines B and D, while BC determines A and D. Both sets are minimal.",
+            "concept_rule": "A candidate key must determine every attribute and contain no removable attribute.",
+            "common_trap": "A super key containing both mutually determining attributes may fail minimality.",
+            "estimated_time_seconds": 60,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "functional-dependency",
+                "closure",
+                "candidate-key",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q004",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_07",
+            "subtopic_name": "Normalization: 1NF, 2NF, 3NF and BCNF",
+            "difficulty": "hard",
+            "question_type": "single_correct",
+            "question_text": "For R(A, B, C), let F = {AB -> C, C -> B}. What is the highest normal form of R?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Only 1NF",
+                    "explanation": "The relation satisfies the formal 3NF test."
+                },
+                {
+                    "id": "B",
+                    "text": "2NF but not 3NF",
+                    "explanation": "C -> B does not violate 3NF because B is prime."
+                },
+                {
+                    "id": "C",
+                    "text": "3NF but not BCNF",
+                    "explanation": "AB and AC are candidate keys. C is not a super key, but B is prime."
+                },
+                {
+                    "id": "D",
+                    "text": "BCNF",
+                    "explanation": "C -> B violates BCNF because C is not a super key."
+                }
+            ],
+            "correct_option": "C",
+            "explanation": "The candidate keys are AB and AC, making B prime. C -> B satisfies 3NF through the prime-attribute exception but violates BCNF because C is not a super key.",
+            "concept_rule": "3NF permits a prime RHS exception; BCNF requires every non-trivial determinant to be a super key.",
+            "common_trap": "Find every candidate key before classifying prime attributes.",
+            "estimated_time_seconds": 70,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "normalization",
+                "3nf",
+                "bcnf",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q005",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_09",
+            "subtopic_name": "SELECT, WHERE, GROUP BY, HAVING and aggregate functions",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "A table contains five rows. Column Bonus has values 1000, NULL, 2000, NULL and 3000. What are COUNT(*), COUNT(Bonus) and AVG(Bonus), respectively?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "5, 3 and 2000",
+                    "explanation": "COUNT(*) counts all rows, while COUNT and AVG on Bonus ignore NULL values."
+                },
+                {
+                    "id": "B",
+                    "text": "3, 5 and 1200",
+                    "explanation": "This reverses the two COUNT operations and includes NULL as zero in AVG."
+                },
+                {
+                    "id": "C",
+                    "text": "5, 5 and 1200",
+                    "explanation": "COUNT(Bonus) does not count NULL values."
+                },
+                {
+                    "id": "D",
+                    "text": "3, 3 and 2000",
+                    "explanation": "COUNT(*) counts every row, including rows containing NULL."
+                }
+            ],
+            "correct_option": "A",
+            "explanation": "COUNT(*) is 5, COUNT(Bonus) is 3, and AVG(Bonus) is (1000 + 2000 + 3000) / 3 = 2000.",
+            "concept_rule": "COUNT(*) counts rows; most aggregate functions on a column ignore NULL.",
+            "common_trap": "AVG(column) does not treat NULL as zero unless COALESCE or equivalent logic is used.",
+            "estimated_time_seconds": 45,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "sql",
+                "aggregate",
+                "null",
+                "count",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q006",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_10",
+            "subtopic_name": "Joins and output or row-count questions",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "For join key K, table A contains K three times and table B contains K four times. How many inner-join rows are contributed by K?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "4",
+                    "explanation": "This counts only the larger frequency."
+                },
+                {
+                    "id": "B",
+                    "text": "7",
+                    "explanation": "Join matches multiply; the frequencies are not added."
+                },
+                {
+                    "id": "C",
+                    "text": "12",
+                    "explanation": "Each of the three A rows matches each of the four B rows."
+                },
+                {
+                    "id": "D",
+                    "text": "1",
+                    "explanation": "Duplicate key values produce multiple joined rows."
+                }
+            ],
+            "correct_option": "C",
+            "explanation": "The contribution is 3 x 4 = 12 because every matching row in A pairs with every matching row in B.",
+            "concept_rule": "For one join key, inner-join rows equal frequency in A multiplied by frequency in B.",
+            "common_trap": "Do not add duplicate-key frequencies.",
+            "estimated_time_seconds": 30,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "sql",
+                "join",
+                "row-count",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q007",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_12",
+            "subtopic_name": "Transactions, ACID, concurrency anomalies and locking",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "T1 updates a balance but has not committed. T2 reads that updated balance, after which T1 rolls back. Which anomaly occurred?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Lost update",
+                    "explanation": "Lost update occurs when one write overwrites another update."
+                },
+                {
+                    "id": "B",
+                    "text": "Dirty read",
+                    "explanation": "T2 read data written but not committed by T1."
+                },
+                {
+                    "id": "C",
+                    "text": "Phantom read",
+                    "explanation": "A phantom changes the set of rows matching a predicate."
+                },
+                {
+                    "id": "D",
+                    "text": "Non-repeatable read",
+                    "explanation": "A non-repeatable read involves two reads of the same committed row."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "T2 consumed an uncommitted value that was later rolled back, which is a dirty read.",
+            "concept_rule": "Reading another transaction's uncommitted write is a dirty read.",
+            "common_trap": "Non-repeatable reads concern committed changes observed across repeated reads.",
+            "estimated_time_seconds": 30,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "transaction",
+                "dirty-read",
+                "concurrency",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q008",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_13",
+            "subtopic_name": "Indexes, views, triggers, procedures and relational-algebra basics",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "Which index structure is generally most suitable for both equality searches and ordered range queries?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Hash index",
+                    "explanation": "Hash indexes are mainly suitable for equality lookup and do not preserve order."
+                },
+                {
+                    "id": "B",
+                    "text": "B+ tree",
+                    "explanation": "A B+ tree supports equality, range search and ordered traversal."
+                },
+                {
+                    "id": "C",
+                    "text": "Unsorted heap file",
+                    "explanation": "A heap file generally requires scanning for range queries."
+                },
+                {
+                    "id": "D",
+                    "text": "Transaction log",
+                    "explanation": "A transaction log supports recovery, not general indexed retrieval."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "B+ trees are balanced, ordered and have linked leaves, making them effective for equality and range queries.",
+            "concept_rule": "B+ tree supports ordered access; hashing mainly optimizes equality search.",
+            "common_trap": "Fast equality lookup does not imply efficient range traversal.",
+            "estimated_time_seconds": 30,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "index",
+                "b-plus-tree",
+                "range-query",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q009",
+            "topic_id": "IT_02",
+            "subtopic_id": "IT_02_01",
+            "subtopic_name": "OSI model and layer functions",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question_text": "Which OSI layer is primarily responsible for end-to-end process delivery, segmentation and flow control?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Data Link layer",
+                    "explanation": "The Data Link layer provides node-to-node frame delivery."
+                },
+                {
+                    "id": "B",
+                    "text": "Network layer",
+                    "explanation": "The Network layer handles logical addressing and routing."
+                },
+                {
+                    "id": "C",
+                    "text": "Transport layer",
+                    "explanation": "The Transport layer provides end-to-end process communication."
+                },
+                {
+                    "id": "D",
+                    "text": "Presentation layer",
+                    "explanation": "The Presentation layer handles representation, translation and related transformations."
+                }
+            ],
+            "correct_option": "C",
+            "explanation": "Transport-layer responsibilities include segmentation, reassembly and end-to-end flow and reliability functions.",
+            "concept_rule": "Transport provides process-to-process delivery; Network provides host-to-host routing.",
+            "common_trap": "Do not confuse Data Link flow control with end-to-end Transport-layer control.",
+            "estimated_time_seconds": 25,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "networks",
+                "osi",
+                "transport-layer",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q010",
+            "topic_id": "IT_02",
+            "subtopic_id": "IT_02_03",
+            "subtopic_name": "Network devices and their layers",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question_text": "A conventional Ethernet switch primarily forwards frames using which information?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "IP address at the Network layer",
+                    "explanation": "Routers primarily forward packets using network-layer addresses."
+                },
+                {
+                    "id": "B",
+                    "text": "MAC address at the Data Link layer",
+                    "explanation": "A conventional Layer 2 switch learns and forwards using MAC addresses."
+                },
+                {
+                    "id": "C",
+                    "text": "Port number at the Transport layer",
+                    "explanation": "Port numbers identify transport-layer processes."
+                },
+                {
+                    "id": "D",
+                    "text": "URL at the Application layer",
+                    "explanation": "URLs are not the forwarding basis of Ethernet switches."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "A standard Layer 2 Ethernet switch uses its MAC address table to forward frames.",
+            "concept_rule": "Switches use MAC addresses; routers use logical network addresses.",
+            "common_trap": "Multilayer switches exist, but a conventional Ethernet switch is a Layer 2 device.",
+            "estimated_time_seconds": 25,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "networks",
+                "switch",
+                "mac-address",
+                "data-link",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q011",
+            "topic_id": "IT_02",
+            "subtopic_id": "IT_02_04",
+            "subtopic_name": "TCP versus UDP and connection concepts",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "Which feature is provided by TCP but not inherently by UDP?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Connection-oriented reliable byte-stream delivery",
+                    "explanation": "TCP establishes a connection and provides ordered, reliable delivery."
+                },
+                {
+                    "id": "B",
+                    "text": "Transport-layer port numbers",
+                    "explanation": "Both TCP and UDP use port numbers."
+                },
+                {
+                    "id": "C",
+                    "text": "Checksum-based error detection",
+                    "explanation": "Both protocols contain checksum mechanisms, although details differ."
+                },
+                {
+                    "id": "D",
+                    "text": "Process-to-process communication",
+                    "explanation": "Both TCP and UDP support process-to-process communication."
+                }
+            ],
+            "correct_option": "A",
+            "explanation": "TCP provides connection establishment, sequence numbers, acknowledgements and retransmission for reliable ordered delivery. UDP does not inherently provide these guarantees.",
+            "concept_rule": "TCP is connection-oriented and reliable; UDP is connectionless and best effort.",
+            "common_trap": "UDP still provides transport-layer multiplexing through ports.",
+            "estimated_time_seconds": 35,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "networks",
+                "tcp",
+                "udp",
+                "transport",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q012",
+            "topic_id": "IT_02",
+            "subtopic_id": "IT_02_06",
+            "subtopic_name": "DNS, DHCP, ARP, ICMP, SNMP and SSH",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question_text": "Which protocol resolves an IPv4 address to a MAC address on a local network?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "DNS",
+                    "explanation": "DNS resolves domain names to IP addresses and related records."
+                },
+                {
+                    "id": "B",
+                    "text": "ARP",
+                    "explanation": "ARP resolves an IPv4 address to a local-link hardware address."
+                },
+                {
+                    "id": "C",
+                    "text": "DHCP",
+                    "explanation": "DHCP supplies host configuration such as IP addresses."
+                },
+                {
+                    "id": "D",
+                    "text": "ICMP",
+                    "explanation": "ICMP carries control and error-reporting messages."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "ARP discovers the MAC address associated with a local IPv4 address.",
+            "concept_rule": "ARP maps local IPv4 addresses to link-layer addresses.",
+            "common_trap": "DNS maps names to network addresses, not IP addresses to MAC addresses.",
+            "estimated_time_seconds": 25,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "networks",
+                "arp",
+                "ipv4",
+                "mac",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q013",
+            "topic_id": "IT_02",
+            "subtopic_id": "IT_02_07",
+            "subtopic_name": "Common port numbers",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question_text": "Which service commonly uses TCP port 22?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "SSH",
+                    "explanation": "SSH commonly uses TCP port 22."
+                },
+                {
+                    "id": "B",
+                    "text": "HTTPS",
+                    "explanation": "HTTPS commonly uses TCP port 443."
+                },
+                {
+                    "id": "C",
+                    "text": "DNS",
+                    "explanation": "DNS commonly uses port 53."
+                },
+                {
+                    "id": "D",
+                    "text": "SMTP",
+                    "explanation": "Traditional SMTP commonly uses TCP port 25."
+                }
+            ],
+            "correct_option": "A",
+            "explanation": "Secure Shell commonly uses TCP port 22 for encrypted remote login and command execution.",
+            "concept_rule": "SSH uses 22; HTTPS uses 443; DNS uses 53; SMTP traditionally uses 25.",
+            "common_trap": "Do not confuse SSH port 22 with Telnet port 23.",
+            "estimated_time_seconds": 20,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "networks",
+                "ports",
+                "ssh",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q014",
+            "topic_id": "IT_02",
+            "subtopic_id": "IT_02_09",
+            "subtopic_name": "CIDR and basic subnetting",
+            "difficulty": "hard",
+            "question_type": "single_correct",
+            "question_text": "How many usable host addresses are available in a conventional IPv4 /27 subnet?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "14",
+                    "explanation": "Four host bits would provide 14 conventional usable addresses, corresponding to /28."
+                },
+                {
+                    "id": "B",
+                    "text": "30",
+                    "explanation": "A /27 leaves five host bits, giving 32 total addresses and 30 conventional usable host addresses."
+                },
+                {
+                    "id": "C",
+                    "text": "32",
+                    "explanation": "This includes the network and broadcast addresses."
+                },
+                {
+                    "id": "D",
+                    "text": "62",
+                    "explanation": "Six host bits would provide 62 conventional usable addresses, corresponding to /26."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "A /27 prefix leaves 5 host bits. It provides 2^5 = 32 total addresses; excluding the network and broadcast addresses leaves 30 usable host addresses.",
+            "concept_rule": "Conventional usable IPv4 hosts equal 2^(32-prefix) - 2.",
+            "common_trap": "Do not report the total address count when the question asks for usable host addresses.",
+            "estimated_time_seconds": 50,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "networks",
+                "ipv4",
+                "cidr",
+                "subnetting",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": true,
+            "convention_note": "Uses the conventional subnet model that reserves network and broadcast addresses; /31 point-to-point behavior is not involved.",
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q015",
+            "topic_id": "IT_02",
+            "subtopic_id": "IT_02_10",
+            "subtopic_name": "IPv6, NAT and routing fundamentals",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "What is the primary function of a router?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Forward frames within one collision domain using only MAC addresses",
+                    "explanation": "This describes conventional Layer 2 switching behavior."
+                },
+                {
+                    "id": "B",
+                    "text": "Forward packets between networks using logical addressing and routing information",
+                    "explanation": "A router selects paths and forwards packets between different networks."
+                },
+                {
+                    "id": "C",
+                    "text": "Translate domain names into IP addresses",
+                    "explanation": "This is a DNS function."
+                },
+                {
+                    "id": "D",
+                    "text": "Assign IP configuration automatically to hosts",
+                    "explanation": "This is a DHCP function."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "A router operates primarily at the Network layer and forwards packets between networks based on logical addresses and routing information.",
+            "concept_rule": "Routers connect networks and forward packets using network-layer information.",
+            "common_trap": "A router may offer additional services, but its defining role is inter-network packet forwarding.",
+            "estimated_time_seconds": 30,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "networks",
+                "router",
+                "routing",
+                "network-layer",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q016",
+            "topic_id": "IT_03",
+            "subtopic_id": "IT_03_02",
+            "subtopic_name": "Processes, threads, PCB and process states",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question_text": "Which resource is normally shared by threads belonging to the same process?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Program code and heap",
+                    "explanation": "Threads in the same process normally share its address space, including code and heap."
+                },
+                {
+                    "id": "B",
+                    "text": "Individual stack",
+                    "explanation": "Each thread normally has its own stack."
+                },
+                {
+                    "id": "C",
+                    "text": "Program counter",
+                    "explanation": "Each thread needs its own execution position and therefore its own program counter."
+                },
+                {
+                    "id": "D",
+                    "text": "CPU register set",
+                    "explanation": "Each thread has its own execution context, including register state."
+                }
+            ],
+            "correct_option": "A",
+            "explanation": "Threads of one process share code, data and heap resources, while each thread has its own stack, program counter and register context.",
+            "concept_rule": "Threads share process resources but retain separate execution contexts.",
+            "common_trap": "A shared address space does not imply a shared stack.",
+            "estimated_time_seconds": 30,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "operating-system",
+                "process",
+                "thread",
+                "memory",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q017",
+            "topic_id": "IT_03",
+            "subtopic_id": "IT_03_03",
+            "subtopic_name": "CPU scheduling algorithms and metrics",
+            "difficulty": "hard",
+            "question_type": "single_correct",
+            "question_text": "Three processes arrive at time 0 with CPU burst times P1 = 5, P2 = 3 and P3 = 1. Under non-preemptive SJF, what is the average waiting time?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "4/3 time units",
+                    "explanation": "The execution order is P3, P2, P1, with waiting times 0, 1 and 4."
+                },
+                {
+                    "id": "B",
+                    "text": "2 time units",
+                    "explanation": "This does not match the average of waiting times 0, 1 and 4."
+                },
+                {
+                    "id": "C",
+                    "text": "3 time units",
+                    "explanation": "This is not the average waiting time under the SJF order."
+                },
+                {
+                    "id": "D",
+                    "text": "5 time units",
+                    "explanation": "Five is the sum of waiting times, not their average."
+                }
+            ],
+            "correct_option": "A",
+            "explanation": "SJF executes P3, P2 and P1. Their waiting times are 0, 1 and 4, so the average is (0 + 1 + 4) / 3 = 5/3 time units.",
+            "concept_rule": "Under non-preemptive SJF, execute the shortest available burst first and average the individual waiting times.",
+            "common_trap": "The listed option 4/3 does not equal the correctly calculated 5/3.",
+            "estimated_time_seconds": 60,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "operating-system",
+                "cpu-scheduling",
+                "sjf",
+                "numerical",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "needs_correction",
+            "validator_notes": "Correct numerical answer is 5/3 time units, but no option currently contains 5/3. Replace option A with 5/3 before publishing."
+        },
+        {
+            "question_id": "ITM50_Q018",
+            "topic_id": "IT_03",
+            "subtopic_id": "IT_03_04",
+            "subtopic_name": "Deadlock conditions and handling",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "Which set contains all four necessary Coffman conditions for deadlock?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Mutual exclusion, hold and wait, no preemption, circular wait",
+                    "explanation": "These are the four necessary deadlock conditions."
+                },
+                {
+                    "id": "B",
+                    "text": "Mutual exclusion, starvation, preemption, circular wait",
+                    "explanation": "Starvation is not a Coffman condition, and the required condition is no preemption."
+                },
+                {
+                    "id": "C",
+                    "text": "Paging, segmentation, hold and wait, circular wait",
+                    "explanation": "Paging and segmentation are memory-management techniques."
+                },
+                {
+                    "id": "D",
+                    "text": "Mutual exclusion, context switching, aging, no preemption",
+                    "explanation": "Context switching and aging are not Coffman conditions."
+                }
+            ],
+            "correct_option": "A",
+            "explanation": "Deadlock requires mutual exclusion, hold and wait, no preemption and circular wait to hold simultaneously.",
+            "concept_rule": "Breaking any one Coffman condition prevents deadlock.",
+            "common_trap": "Starvation and deadlock are distinct problems.",
+            "estimated_time_seconds": 35,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "operating-system",
+                "deadlock",
+                "coffman-conditions",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q019",
+            "topic_id": "IT_03",
+            "subtopic_id": "IT_03_07",
+            "subtopic_name": "Virtual memory and page replacement",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "Belady's anomaly is classically associated with which page-replacement algorithm?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "FIFO",
+                    "explanation": "FIFO may produce more page faults when the number of frames increases."
+                },
+                {
+                    "id": "B",
+                    "text": "LRU",
+                    "explanation": "LRU is a stack algorithm and does not exhibit Belady's anomaly."
+                },
+                {
+                    "id": "C",
+                    "text": "Optimal",
+                    "explanation": "Optimal replacement is a stack algorithm and does not exhibit the anomaly."
+                },
+                {
+                    "id": "D",
+                    "text": "Both LRU and Optimal only",
+                    "explanation": "Neither LRU nor Optimal exhibits Belady's anomaly."
+                }
+            ],
+            "correct_option": "A",
+            "explanation": "FIFO can exhibit Belady's anomaly, in which increasing the number of page frames increases page faults for some reference strings.",
+            "concept_rule": "FIFO may exhibit Belady's anomaly; stack algorithms such as LRU and Optimal do not.",
+            "common_trap": "More frames do not always reduce FIFO page faults.",
+            "estimated_time_seconds": 30,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "operating-system",
+                "virtual-memory",
+                "fifo",
+                "belady-anomaly",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q020",
+            "topic_id": "IT_03",
+            "subtopic_id": "IT_03_10",
+            "subtopic_name": "Linux commands, permissions and kernel basics",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "What permissions does chmod 754 file assign to owner, group and others, respectively?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "rwx, r-x, r--",
+                    "explanation": "7 means rwx, 5 means r-x and 4 means r--."
+                },
+                {
+                    "id": "B",
+                    "text": "rwx, rw-, r--",
+                    "explanation": "The group digit 5 represents r-x, not rw-."
+                },
+                {
+                    "id": "C",
+                    "text": "rw-, r-x, r-x",
+                    "explanation": "The owner digit 7 includes execute, and the others digit 4 excludes execute."
+                },
+                {
+                    "id": "D",
+                    "text": "r--, r-x, rwx",
+                    "explanation": "This reverses the octal permission order."
+                }
+            ],
+            "correct_option": "A",
+            "explanation": "Octal permissions use read = 4, write = 2 and execute = 1. Thus 7 is rwx, 5 is r-x and 4 is r--.",
+            "concept_rule": "Permission digits are ordered as owner, group and others.",
+            "common_trap": "Do not confuse digit 5 with read plus write; 5 is read plus execute.",
+            "estimated_time_seconds": 35,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "linux",
+                "chmod",
+                "permissions",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q021",
+            "topic_id": "IT_04",
+            "subtopic_id": "IT_04_03",
+            "subtopic_name": "Stacks and their applications",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question_text": "Which data structure is most directly used to evaluate postfix expressions?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Stack",
+                    "explanation": "Operands are pushed and operators consume the most recent operands."
+                },
+                {
+                    "id": "B",
+                    "text": "Queue",
+                    "explanation": "FIFO ordering does not directly support postfix operand handling."
+                },
+                {
+                    "id": "C",
+                    "text": "Binary search tree",
+                    "explanation": "A BST is primarily used for ordered search and update operations."
+                },
+                {
+                    "id": "D",
+                    "text": "Hash table",
+                    "explanation": "Hashing is not the standard mechanism for postfix evaluation."
+                }
+            ],
+            "correct_option": "A",
+            "explanation": "Postfix evaluation uses a stack: operands are pushed, and each operator pops its operands and pushes the result.",
+            "concept_rule": "LIFO behavior makes stacks suitable for expression evaluation and parsing.",
+            "common_trap": "A queue processes the oldest item first, which is unsuitable for the standard postfix algorithm.",
+            "estimated_time_seconds": 20,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "data-structures",
+                "stack",
+                "postfix",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q022",
+            "topic_id": "IT_04",
+            "subtopic_id": "IT_04_05",
+            "subtopic_name": "Trees and binary-tree properties",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "A full binary tree has 15 internal nodes. How many leaf nodes does it have?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "14",
+                    "explanation": "A full binary tree has one more leaf than internal nodes."
+                },
+                {
+                    "id": "B",
+                    "text": "15",
+                    "explanation": "The number of leaves is not equal to the number of internal nodes."
+                },
+                {
+                    "id": "C",
+                    "text": "16",
+                    "explanation": "For a full binary tree, leaves equal internal nodes plus one."
+                },
+                {
+                    "id": "D",
+                    "text": "30",
+                    "explanation": "This incorrectly doubles the internal-node count."
+                }
+            ],
+            "correct_option": "C",
+            "explanation": "In a non-empty full binary tree, if I is the number of internal nodes, the number of leaves is I + 1. Therefore, there are 16 leaves.",
+            "concept_rule": "For a full binary tree, L = I + 1.",
+            "common_trap": "Full binary tree means every internal node has exactly two children.",
+            "estimated_time_seconds": 30,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "data-structures",
+                "binary-tree",
+                "full-tree",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q023",
+            "topic_id": "IT_04",
+            "subtopic_id": "IT_04_06",
+            "subtopic_name": "BST and tree traversals",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "Which traversal of a binary search tree produces keys in nondecreasing order?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Preorder",
+                    "explanation": "Preorder visits root before its subtrees and does not generally produce sorted order."
+                },
+                {
+                    "id": "B",
+                    "text": "Inorder",
+                    "explanation": "Inorder visits left subtree, root and right subtree, producing sorted BST keys."
+                },
+                {
+                    "id": "C",
+                    "text": "Postorder",
+                    "explanation": "Postorder visits the root last and does not generally produce sorted order."
+                },
+                {
+                    "id": "D",
+                    "text": "Level order",
+                    "explanation": "Level-order traversal visits nodes by depth, not by key order."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "Inorder traversal of a BST visits keys from the left subtree, then the root, then the right subtree, producing nondecreasing order.",
+            "concept_rule": "BST inorder traversal returns its keys in sorted order.",
+            "common_trap": "This property depends on the binary-search-tree ordering rule, not merely on being a binary tree.",
+            "estimated_time_seconds": 25,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "data-structures",
+                "bst",
+                "inorder",
+                "traversal",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q024",
+            "topic_id": "IT_04",
+            "subtopic_id": "IT_04_08",
+            "subtopic_name": "Graph representation, BFS and DFS",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "Which algorithm finds shortest-path distances from a source in an unweighted graph?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Depth-first search",
+                    "explanation": "DFS does not generally discover vertices in increasing path-length order."
+                },
+                {
+                    "id": "B",
+                    "text": "Breadth-first search",
+                    "explanation": "BFS explores vertices level by level and finds minimum edge-count distances."
+                },
+                {
+                    "id": "C",
+                    "text": "Heap sort",
+                    "explanation": "Heap sort is a sorting algorithm."
+                },
+                {
+                    "id": "D",
+                    "text": "Binary search",
+                    "explanation": "Binary search operates on sorted search spaces, not arbitrary graphs."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "BFS visits vertices in layers according to their number of edges from the source, giving shortest paths in an unweighted graph.",
+            "concept_rule": "BFS gives shortest paths by edge count in unweighted graphs.",
+            "common_trap": "DFS can find a path but does not guarantee the shortest one.",
+            "estimated_time_seconds": 30,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "data-structures",
+                "graph",
+                "bfs",
+                "shortest-path",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q025",
+            "topic_id": "IT_04",
+            "subtopic_id": "IT_04_11",
+            "subtopic_name": "Sorting, complexity, stability and in-place property",
+            "difficulty": "hard",
+            "question_type": "single_correct",
+            "question_text": "Which sorting algorithm is stable in its standard form and has worst-case time complexity O(n log n), but typically requires O(n) auxiliary space for arrays?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Merge sort",
+                    "explanation": "Standard merge sort is stable, guarantees O(n log n), and uses linear auxiliary array space."
+                },
+                {
+                    "id": "B",
+                    "text": "Heap sort",
+                    "explanation": "Heap sort has O(n log n) worst-case time and is in-place, but is not stable in its standard form."
+                },
+                {
+                    "id": "C",
+                    "text": "Selection sort",
+                    "explanation": "Selection sort has O(n^2) time complexity and is generally unstable."
+                },
+                {
+                    "id": "D",
+                    "text": "Standard in-place quicksort",
+                    "explanation": "Quicksort is generally unstable and has O(n^2) worst-case time without additional guarantees."
+                }
+            ],
+            "correct_option": "A",
+            "explanation": "Merge sort is stable and guarantees O(n log n) time. Its standard array implementation uses O(n) auxiliary space.",
+            "concept_rule": "Merge sort trades auxiliary space for stable worst-case O(n log n) sorting.",
+            "common_trap": "Heap sort guarantees O(n log n) and uses little extra space, but is not stable.",
+            "estimated_time_seconds": 45,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "algorithms",
+                "sorting",
+                "merge-sort",
+                "complexity",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": true,
+            "convention_note": "Refers to standard textbook array implementations.",
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q026",
+            "topic_id": "IT_05",
+            "subtopic_id": "IT_05_02",
+            "subtopic_name": "Control flow, functions and recursion",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "What is the primary purpose of a base case in a recursive function?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "To increase the number of recursive calls",
+                    "explanation": "The base case stops recursion rather than increasing it."
+                },
+                {
+                    "id": "B",
+                    "text": "To provide a terminating condition",
+                    "explanation": "It returns a result without making another recursive call."
+                },
+                {
+                    "id": "C",
+                    "text": "To allocate all variables dynamically",
+                    "explanation": "Dynamic allocation is unrelated to the definition of a base case."
+                },
+                {
+                    "id": "D",
+                    "text": "To convert recursion into iteration automatically",
+                    "explanation": "A base case does not perform this conversion."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "A base case provides a condition under which the function returns without recurring further, preventing unbounded recursion.",
+            "concept_rule": "Every well-founded recursive solution needs progress toward a terminating base case.",
+            "common_trap": "A base case alone is insufficient if recursive calls do not move toward it.",
+            "estimated_time_seconds": 25,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "programming",
+                "recursion",
+                "base-case",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q027",
+            "topic_id": "IT_05",
+            "subtopic_id": "IT_05_05",
+            "subtopic_name": "Encapsulation, abstraction, inheritance and polymorphism",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question_text": "Which OOP principle combines data and related methods while restricting direct access to internal state?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Encapsulation",
+                    "explanation": "Encapsulation bundles state and behavior and controls access to implementation details."
+                },
+                {
+                    "id": "B",
+                    "text": "Inheritance",
+                    "explanation": "Inheritance creates a relationship in which one class derives features from another."
+                },
+                {
+                    "id": "C",
+                    "text": "Polymorphism",
+                    "explanation": "Polymorphism permits a common interface to represent different implementations."
+                },
+                {
+                    "id": "D",
+                    "text": "Recursion",
+                    "explanation": "Recursion is a function-calling technique, not an OOP pillar."
+                }
+            ],
+            "correct_option": "A",
+            "explanation": "Encapsulation bundles data with the operations that manage it and controls external access through a defined interface.",
+            "concept_rule": "Encapsulation protects object state behind controlled operations.",
+            "common_trap": "Abstraction hides unnecessary detail conceptually; encapsulation enforces a boundary around state and behavior.",
+            "estimated_time_seconds": 25,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "programming",
+                "oop",
+                "encapsulation",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q028",
+            "topic_id": "IT_05",
+            "subtopic_id": "IT_05_06",
+            "subtopic_name": "Overloading versus overriding",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "Which statement correctly distinguishes method overloading from method overriding?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Overloading redefines an inherited method with the same signature, while overriding changes parameter lists",
+                    "explanation": "This reverses the usual distinction."
+                },
+                {
+                    "id": "B",
+                    "text": "Overloading uses the same method name with different parameter lists, while overriding supplies a subclass implementation of an inherited method",
+                    "explanation": "This is the standard distinction."
+                },
+                {
+                    "id": "C",
+                    "text": "Both require two unrelated classes",
+                    "explanation": "Overloading can occur within one class, while overriding involves inheritance."
+                },
+                {
+                    "id": "D",
+                    "text": "Both are always resolved only at runtime",
+                    "explanation": "Overloading is commonly associated with compile-time resolution, while overriding supports runtime polymorphism."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "Overloading uses the same name with distinguishable parameter signatures. Overriding replaces inherited behavior in a subtype using a compatible signature.",
+            "concept_rule": "Overloading changes parameters; overriding changes inherited implementation.",
+            "common_trap": "Changing only the return type is generally not sufficient to overload a method.",
+            "estimated_time_seconds": 35,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "programming",
+                "oop",
+                "overloading",
+                "overriding",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": true,
+            "convention_note": "Exact signature and return-type rules vary by programming language; the question uses standard Java/C++-style OOP terminology.",
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q029",
+            "topic_id": "IT_05",
+            "subtopic_id": "IT_05_07",
+            "subtopic_name": "Constructors, static binding and dynamic binding",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "Runtime selection of an overridden method based on the actual object type is known as:",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Static binding",
+                    "explanation": "Static binding resolves the target using compile-time information."
+                },
+                {
+                    "id": "B",
+                    "text": "Dynamic binding",
+                    "explanation": "Dynamic binding selects overridden behavior at runtime."
+                },
+                {
+                    "id": "C",
+                    "text": "Function overloading",
+                    "explanation": "Overloading is commonly resolved using the compile-time parameter signature."
+                },
+                {
+                    "id": "D",
+                    "text": "Data hiding",
+                    "explanation": "Data hiding controls access to state rather than method dispatch."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "Dynamic binding, also called late binding, enables runtime polymorphism by selecting an overridden method according to the actual object.",
+            "concept_rule": "Overridden virtual behavior is selected through dynamic binding.",
+            "common_trap": "Overloading and overriding use different resolution mechanisms.",
+            "estimated_time_seconds": 30,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "programming",
+                "oop",
+                "dynamic-binding",
+                "polymorphism",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": true,
+            "convention_note": "The precise mechanism depends on language rules and whether dynamic dispatch is enabled.",
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q030",
+            "topic_id": "IT_06",
+            "subtopic_id": "IT_06_01",
+            "subtopic_name": "CIA triad and security goals",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question_text": "Which security goal ensures that information is not altered without authorization?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Confidentiality",
+                    "explanation": "Confidentiality protects information from unauthorized disclosure."
+                },
+                {
+                    "id": "B",
+                    "text": "Integrity",
+                    "explanation": "Integrity protects information from unauthorized modification or destruction."
+                },
+                {
+                    "id": "C",
+                    "text": "Availability",
+                    "explanation": "Availability ensures authorized users can access systems and data when required."
+                },
+                {
+                    "id": "D",
+                    "text": "Scalability",
+                    "explanation": "Scalability is a capacity property, not a CIA-triad goal."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "Integrity ensures that data is accurate and protected against unauthorized modification or destruction.",
+            "concept_rule": "Confidentiality prevents disclosure, integrity prevents unauthorized alteration, and availability ensures timely access.",
+            "common_trap": "Integrity in cybersecurity is broader than database entity or referential integrity.",
+            "estimated_time_seconds": 20,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "cybersecurity",
+                "cia-triad",
+                "integrity",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q031",
+            "topic_id": "IT_06",
+            "subtopic_id": "IT_06_02",
+            "subtopic_name": "Authentication versus authorization and access control",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question_text": "A system verifies a user's password and then checks whether the user may approve a transaction. These two actions are, respectively:",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Authorization and authentication",
+                    "explanation": "This reverses the sequence."
+                },
+                {
+                    "id": "B",
+                    "text": "Authentication and authorization",
+                    "explanation": "Password verification establishes identity; permission checking determines allowed actions."
+                },
+                {
+                    "id": "C",
+                    "text": "Encryption and hashing",
+                    "explanation": "These are cryptographic operations, not identity and permission decisions."
+                },
+                {
+                    "id": "D",
+                    "text": "Auditing and accounting",
+                    "explanation": "Auditing records activity but does not establish identity or grant permission."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "Authentication verifies who the user is. Authorization determines what the authenticated user is permitted to do.",
+            "concept_rule": "Authentication establishes identity; authorization grants or denies access.",
+            "common_trap": "Authentication normally occurs before authorization.",
+            "estimated_time_seconds": 25,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "cybersecurity",
+                "authentication",
+                "authorization",
+                "access-control",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q032",
+            "topic_id": "IT_06",
+            "subtopic_id": "IT_06_03",
+            "subtopic_name": "Symmetric versus asymmetric cryptography",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "Which statement correctly describes symmetric encryption?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "It uses a public key for encryption and an unrelated private key for decryption",
+                    "explanation": "This describes asymmetric cryptography."
+                },
+                {
+                    "id": "B",
+                    "text": "It uses the same shared secret, or directly related secret keys, for encryption and decryption",
+                    "explanation": "Symmetric cryptography depends on a shared secret key."
+                },
+                {
+                    "id": "C",
+                    "text": "It is a one-way transformation that cannot be reversed",
+                    "explanation": "This describes a cryptographic hash function."
+                },
+                {
+                    "id": "D",
+                    "text": "It eliminates the need to distribute or protect keys",
+                    "explanation": "Secure key distribution remains a major symmetric-cryptography challenge."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "Symmetric encryption uses a shared secret key for encryption and decryption and is generally efficient for bulk data protection.",
+            "concept_rule": "Symmetric cryptography is fast but requires secure shared-key management.",
+            "common_trap": "Hashing is one-way; symmetric encryption is reversible using the secret key.",
+            "estimated_time_seconds": 35,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "cybersecurity",
+                "cryptography",
+                "symmetric-encryption",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q033",
+            "topic_id": "IT_06",
+            "subtopic_id": "IT_06_05",
+            "subtopic_name": "Digital signatures, certificates and PKI",
+            "difficulty": "hard",
+            "question_type": "single_correct",
+            "question_text": "In the standard digital-signature process, which key does the signer use to create the signature, and which key does a verifier use to verify it?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Signer's public key; signer's private key",
+                    "explanation": "This reverses the normal signing and verification roles."
+                },
+                {
+                    "id": "B",
+                    "text": "Signer's private key; signer's public key",
+                    "explanation": "The private key creates the signature and the corresponding public key verifies it."
+                },
+                {
+                    "id": "C",
+                    "text": "Verifier's private key; signer's public key",
+                    "explanation": "The verifier's private key is not used to verify another party's signature."
+                },
+                {
+                    "id": "D",
+                    "text": "One shared symmetric key for both operations",
+                    "explanation": "A standard public-key digital signature does not use a shared symmetric key for signing and public verification."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "A signer creates a digital signature using the signer's private key. Anyone possessing the corresponding trusted public key can verify the signature.",
+            "concept_rule": "Sign with the private key; verify with the corresponding public key.",
+            "common_trap": "Digital signatures provide integrity, origin authentication and possible non-repudiation properties, not confidentiality by themselves.",
+            "estimated_time_seconds": 40,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "cybersecurity",
+                "digital-signature",
+                "pki",
+                "public-key",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains",
+                "Interview"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q034",
+            "topic_id": "IT_06",
+            "subtopic_id": "IT_06_08",
+            "subtopic_name": "Network and web attacks: DoS, MITM, SQL injection and XSS",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "An application constructs SQL statements by directly concatenating untrusted user input. Which attack becomes most likely?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "SQL injection",
+                    "explanation": "Malicious input may alter the intended SQL query structure."
+                },
+                {
+                    "id": "B",
+                    "text": "Cross-site request forgery",
+                    "explanation": "CSRF causes a victim's browser to send an unwanted authenticated request."
+                },
+                {
+                    "id": "C",
+                    "text": "ARP spoofing",
+                    "explanation": "ARP spoofing targets local-network address resolution."
+                },
+                {
+                    "id": "D",
+                    "text": "Buffering",
+                    "explanation": "Buffering is a normal data-handling technique, not the described attack."
+                }
+            ],
+            "correct_option": "A",
+            "explanation": "Directly concatenating untrusted input can allow attackers to inject SQL syntax and alter the query. Parameterized queries are a primary defense.",
+            "concept_rule": "Separate SQL code from data using parameterized queries or prepared statements.",
+            "common_trap": "Input validation is useful, but string escaping alone should not replace parameterized execution.",
+            "estimated_time_seconds": 30,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "cybersecurity",
+                "sql-injection",
+                "web-security",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains",
+                "Interview"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q035",
+            "topic_id": "IT_07",
+            "subtopic_id": "IT_07_02",
+            "subtopic_name": "Waterfall, prototype, spiral, V-model and incremental models",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "Which software-development model explicitly emphasizes repeated risk analysis during iterative cycles?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Waterfall model",
+                    "explanation": "Waterfall follows a primarily sequential phase progression."
+                },
+                {
+                    "id": "B",
+                    "text": "Spiral model",
+                    "explanation": "Each spiral cycle includes planning, risk analysis, engineering and evaluation."
+                },
+                {
+                    "id": "C",
+                    "text": "V-model",
+                    "explanation": "The V-model emphasizes corresponding development and testing levels."
+                },
+                {
+                    "id": "D",
+                    "text": "Big-bang model",
+                    "explanation": "The big-bang approach does not systematically center development around repeated risk analysis."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "The spiral model is risk-driven and repeatedly performs risk analysis as the product evolves through successive cycles.",
+            "concept_rule": "Spiral is iterative and risk-focused.",
+            "common_trap": "Prototyping reduces requirement uncertainty, but the spiral model is specifically identified with systematic risk analysis.",
+            "estimated_time_seconds": 30,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "software-engineering",
+                "sdlc",
+                "spiral-model",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q036",
+            "topic_id": "IT_07",
+            "subtopic_id": "IT_07_05",
+            "subtopic_name": "Verification, validation and testing types",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "Which statement best distinguishes verification from validation?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Verification asks whether the correct product was built; validation asks whether the product was built correctly",
+                    "explanation": "This reverses the standard distinction."
+                },
+                {
+                    "id": "B",
+                    "text": "Verification asks whether the product was built correctly; validation asks whether the correct product was built",
+                    "explanation": "Verification checks conformance to specifications, while validation checks user needs and intended use."
+                },
+                {
+                    "id": "C",
+                    "text": "Verification is only dynamic testing, while validation is only static review",
+                    "explanation": "Verification is often associated with static activities, while validation commonly involves executing the product."
+                },
+                {
+                    "id": "D",
+                    "text": "Verification and validation are identical terms",
+                    "explanation": "They address related but distinct quality questions."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "Verification evaluates whether work products conform to specifications. Validation evaluates whether the final system satisfies user needs and intended use.",
+            "concept_rule": "Verification: building the product right. Validation: building the right product.",
+            "common_trap": "The two familiar phrases are frequently reversed in MCQs.",
+            "estimated_time_seconds": 35,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "software-engineering",
+                "verification",
+                "validation",
+                "testing",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q037",
+            "topic_id": "IT_08",
+            "subtopic_id": "IT_08_02",
+            "subtopic_name": "Signed numbers and complements",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "What is the 8-bit two's-complement representation of -18?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "11101110",
+                    "explanation": "18 is 00010010; inverting and adding one gives 11101110."
+                },
+                {
+                    "id": "B",
+                    "text": "11101101",
+                    "explanation": "This is the one's complement of 18, before adding one."
+                },
+                {
+                    "id": "C",
+                    "text": "10010010",
+                    "explanation": "Setting only the sign bit is not the two's-complement procedure."
+                },
+                {
+                    "id": "D",
+                    "text": "00010010",
+                    "explanation": "This is positive 18."
+                }
+            ],
+            "correct_option": "A",
+            "explanation": "Positive 18 is 00010010. Its one's complement is 11101101, and adding 1 gives 11101110.",
+            "concept_rule": "To negate a fixed-width two's-complement number, invert all bits and add one.",
+            "common_trap": "Do not stop after taking the one's complement.",
+            "estimated_time_seconds": 40,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "computer-organization",
+                "twos-complement",
+                "signed-number",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q038",
+            "topic_id": "IT_08",
+            "subtopic_id": "IT_08_08",
+            "subtopic_name": "Memory hierarchy, cache, RAM and ROM",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question_text": "Which sequence correctly orders common storage levels from fastest and smallest to slower and larger?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Registers, cache, main memory, secondary storage",
+                    "explanation": "This follows the standard memory hierarchy."
+                },
+                {
+                    "id": "B",
+                    "text": "Cache, registers, secondary storage, main memory",
+                    "explanation": "Registers are normally faster than cache, and main memory is faster than secondary storage."
+                },
+                {
+                    "id": "C",
+                    "text": "Main memory, cache, registers, secondary storage",
+                    "explanation": "This reverses the fastest levels."
+                },
+                {
+                    "id": "D",
+                    "text": "Secondary storage, main memory, cache, registers",
+                    "explanation": "This orders the hierarchy from slowest to fastest."
+                }
+            ],
+            "correct_option": "A",
+            "explanation": "The standard hierarchy proceeds from registers to cache, main memory and secondary storage as capacity generally increases and speed decreases.",
+            "concept_rule": "Higher memory levels are faster, smaller and more expensive per bit.",
+            "common_trap": "Cache is faster than RAM but slower than CPU registers.",
+            "estimated_time_seconds": 25,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "computer-organization",
+                "memory-hierarchy",
+                "cache",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q039",
+            "topic_id": "IT_09",
+            "subtopic_id": "IT_09_03",
+            "subtopic_name": "HTTP methods and status codes",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "Which HTTP method is defined as both safe and idempotent and is primarily used to retrieve a representation?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "GET",
+                    "explanation": "GET is intended for retrieval and is defined as safe and idempotent."
+                },
+                {
+                    "id": "B",
+                    "text": "POST",
+                    "explanation": "POST is generally neither safe nor necessarily idempotent."
+                },
+                {
+                    "id": "C",
+                    "text": "PATCH",
+                    "explanation": "PATCH modifies a resource and is not defined as safe."
+                },
+                {
+                    "id": "D",
+                    "text": "CONNECT",
+                    "explanation": "CONNECT establishes a tunnel and is not a standard safe retrieval method."
+                }
+            ],
+            "correct_option": "A",
+            "explanation": "GET requests retrieve resource representations and are semantically defined as safe and idempotent.",
+            "concept_rule": "Safe methods should not request state changes; idempotent methods have the same intended effect when repeated.",
+            "common_trap": "A poorly implemented server may cause side effects on GET, but that violates the method's intended semantics.",
+            "estimated_time_seconds": 30,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "web-technologies",
+                "http",
+                "get",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q040",
+            "topic_id": "IT_09",
+            "subtopic_id": "IT_09_04",
+            "subtopic_name": "Cookies, sessions, XML and JSON",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "In a typical server-side session design, what is usually stored in the browser?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "The entire server-side session object in executable form",
+                    "explanation": "Server-side session state is normally retained on the server."
+                },
+                {
+                    "id": "B",
+                    "text": "A session identifier, commonly carried in a cookie",
+                    "explanation": "The identifier allows the server to locate the corresponding session state."
+                },
+                {
+                    "id": "C",
+                    "text": "The server's private TLS key",
+                    "explanation": "A server private key must never be distributed to clients."
+                },
+                {
+                    "id": "D",
+                    "text": "The web application's source code",
+                    "explanation": "Server-side application source code is not required for session tracking."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "A browser commonly stores a session identifier in a cookie, while the associated state remains on the server.",
+            "concept_rule": "Cookies are client-side data; server-side sessions are commonly referenced through a cookie-carried identifier.",
+            "common_trap": "A session cookie should not contain sensitive server-side state merely because it contains the word session.",
+            "estimated_time_seconds": 35,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "web-technologies",
+                "cookie",
+                "session",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains",
+                "Interview"
+            ],
+            "convention_dependent": true,
+            "convention_note": "Describes a common server-side session architecture; stateless token-based architectures differ.",
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q041",
+            "topic_id": "IT_10",
+            "subtopic_id": "IT_10_01",
+            "subtopic_name": "IaaS, PaaS and SaaS",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question_text": "A customer uses a complete email application through a web browser while the provider manages the application, runtime, operating system and infrastructure. Which cloud service model is this?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "IaaS",
+                    "explanation": "In IaaS, the customer generally manages the operating system, runtime and applications."
+                },
+                {
+                    "id": "B",
+                    "text": "PaaS",
+                    "explanation": "PaaS provides a managed platform for deploying customer-created applications."
+                },
+                {
+                    "id": "C",
+                    "text": "SaaS",
+                    "explanation": "SaaS delivers a complete provider-managed application to the user."
+                },
+                {
+                    "id": "D",
+                    "text": "On-premises computing",
+                    "explanation": "On-premises computing requires the organization to manage its own environment."
+                }
+            ],
+            "correct_option": "C",
+            "explanation": "Software as a Service delivers a complete application over a network. The provider manages the application and supporting technology stack.",
+            "concept_rule": "SaaS provides applications, PaaS provides an application platform, and IaaS provides virtualized infrastructure.",
+            "common_trap": "Using a browser does not automatically make every service SaaS; the responsibility split determines the model.",
+            "estimated_time_seconds": 25,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "cloud",
+                "saas",
+                "service-model",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains",
+                "Interview"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q042",
+            "topic_id": "IT_10",
+            "subtopic_id": "IT_10_03",
+            "subtopic_name": "Virtualization, virtual machines and hypervisors",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "Which statement correctly distinguishes Type 1 and Type 2 hypervisors?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "A Type 1 hypervisor runs directly on hardware, while a Type 2 hypervisor runs on a host operating system",
+                    "explanation": "This is the standard distinction between bare-metal and hosted hypervisors."
+                },
+                {
+                    "id": "B",
+                    "text": "A Type 1 hypervisor requires a host operating system, while a Type 2 hypervisor runs directly on hardware",
+                    "explanation": "This reverses the standard distinction."
+                },
+                {
+                    "id": "C",
+                    "text": "Type 1 supports only one virtual machine, while Type 2 supports many",
+                    "explanation": "Both types may support multiple virtual machines."
+                },
+                {
+                    "id": "D",
+                    "text": "Type 1 is used only for containers, while Type 2 is used only for virtual machines",
+                    "explanation": "The classification concerns hypervisor placement, not a container-versus-VM division."
+                }
+            ],
+            "correct_option": "A",
+            "explanation": "A Type 1 or bare-metal hypervisor runs directly on the physical hardware. A Type 2 or hosted hypervisor runs as software on a conventional host operating system.",
+            "concept_rule": "Type 1 is bare metal; Type 2 is hosted.",
+            "common_trap": "Containers generally share a host kernel and are not full virtual machines managed through this classification.",
+            "estimated_time_seconds": 35,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "cloud",
+                "virtualization",
+                "hypervisor",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains",
+                "Interview"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q043",
+            "topic_id": "IT_10",
+            "subtopic_id": "IT_10_06",
+            "subtopic_name": "Disaster recovery, RPO and RTO",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "A bank requires a failed service to be restored within 30 minutes and can tolerate losing at most 5 minutes of data. Which mapping is correct?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "RTO = 5 minutes; RPO = 30 minutes",
+                    "explanation": "This reverses the recovery-time and data-loss requirements."
+                },
+                {
+                    "id": "B",
+                    "text": "RTO = 30 minutes; RPO = 5 minutes",
+                    "explanation": "RTO is the restoration-time target, while RPO is the tolerable data-loss window."
+                },
+                {
+                    "id": "C",
+                    "text": "RTO = 35 minutes; RPO = 25 minutes",
+                    "explanation": "RTO and RPO are not calculated by adding or subtracting the stated values."
+                },
+                {
+                    "id": "D",
+                    "text": "Both RTO and RPO equal 30 minutes",
+                    "explanation": "The service-restoration target and data-loss tolerance are different."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "The Recovery Time Objective is 30 minutes because that is the maximum targeted restoration duration. The Recovery Point Objective is 5 minutes because that is the maximum tolerable data-loss interval.",
+            "concept_rule": "RTO concerns downtime; RPO concerns data loss measured backward from disruption.",
+            "common_trap": "RPO is not the time required to restore a service.",
+            "estimated_time_seconds": 35,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "disaster-recovery",
+                "rto",
+                "rpo",
+                "banking-infrastructure",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains",
+                "Interview"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q044",
+            "topic_id": "IT_11",
+            "subtopic_id": "IT_11_01",
+            "subtopic_name": "Core Banking Solution and digital-banking channels",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question_text": "What is a principal benefit of a Core Banking Solution?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Each branch maintains an isolated customer database with no centralized access",
+                    "explanation": "CBS is intended to reduce isolated branch-level information silos."
+                },
+                {
+                    "id": "B",
+                    "text": "Centralized or integrated processing enables customers to access banking services across channels and branches",
+                    "explanation": "CBS integrates customer accounts and transaction processing across the bank."
+                },
+                {
+                    "id": "C",
+                    "text": "All transactions must be processed manually at the home branch",
+                    "explanation": "CBS supports anywhere and multi-channel banking rather than home-branch-only processing."
+                },
+                {
+                    "id": "D",
+                    "text": "Network connectivity is unnecessary",
+                    "explanation": "A distributed CBS environment depends heavily on reliable and secure connectivity."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "CBS integrates banking operations and customer records, enabling consistent services across branches and digital channels.",
+            "concept_rule": "Core banking centralizes or integrates account processing beyond an isolated branch system.",
+            "common_trap": "CBS does not imply that every component must exist on one physical server.",
+            "estimated_time_seconds": 25,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "banking-technology",
+                "cbs",
+                "digital-banking",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains",
+                "Interview"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q045",
+            "topic_id": "IT_11",
+            "subtopic_id": "IT_11_03",
+            "subtopic_name": "ATM, POS, cards and EMV",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "Compared with a static magnetic stripe, what is a major security advantage of an EMV chip during a chip transaction?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "It generates transaction-specific cryptographic data that makes simple cloning more difficult",
+                    "explanation": "EMV chip transactions use dynamic cryptographic processing rather than relying only on static stripe data."
+                },
+                {
+                    "id": "B",
+                    "text": "It guarantees that card fraud can never occur",
+                    "explanation": "EMV reduces certain counterfeit risks but cannot eliminate every form of fraud."
+                },
+                {
+                    "id": "C",
+                    "text": "It eliminates the need for issuer authorization in all transactions",
+                    "explanation": "Authorization requirements depend on transaction and system rules; EMV does not universally remove them."
+                },
+                {
+                    "id": "D",
+                    "text": "It publicly reveals the cardholder's PIN for verification",
+                    "explanation": "A secure system does not publicly expose the PIN."
+                }
+            ],
+            "correct_option": "A",
+            "explanation": "EMV chips support dynamic transaction cryptograms, making straightforward duplication of static card data substantially harder.",
+            "concept_rule": "EMV improves counterfeit-card resistance through chip-based dynamic authentication data.",
+            "common_trap": "EMV mitigates important risks but does not guarantee complete protection from fraud.",
+            "estimated_time_seconds": 35,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "banking-technology",
+                "emv",
+                "cards",
+                "payment-security",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains",
+                "Interview"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q046",
+            "topic_id": "IT_11",
+            "subtopic_id": "IT_11_04",
+            "subtopic_name": "Payment security, tokenization and two-factor authentication",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "In payment-card tokenization, what typically replaces the original card number in downstream systems?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "A non-sensitive surrogate token",
+                    "explanation": "The token represents the card number within a controlled tokenization system."
+                },
+                {
+                    "id": "B",
+                    "text": "The cardholder's plaintext PIN",
+                    "explanation": "A PIN must not replace the card number or be exposed as ordinary application data."
+                },
+                {
+                    "id": "C",
+                    "text": "The issuer's private cryptographic key",
+                    "explanation": "Private keys must remain protected and are not payment identifiers."
+                },
+                {
+                    "id": "D",
+                    "text": "A publicly reversible copy of the card number",
+                    "explanation": "A token is intended to reduce exposure of the underlying account number."
+                }
+            ],
+            "correct_option": "A",
+            "explanation": "Tokenization substitutes the primary account number with a surrogate token. Mapping or controlled resolution is handled by a secure token service or vault.",
+            "concept_rule": "Tokenization reduces the number of systems that directly handle sensitive payment identifiers.",
+            "common_trap": "Tokenization and encryption both protect data, but a token is generally a substitute identifier rather than ciphertext produced through a public algorithm.",
+            "estimated_time_seconds": 35,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "banking-technology",
+                "tokenization",
+                "payment-security",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains",
+                "Interview"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q047",
+            "topic_id": "IT_12",
+            "subtopic_id": "IT_12_02",
+            "subtopic_name": "Supervised, unsupervised and reinforcement learning",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question_text": "A model is trained using transactions labelled as fraudulent or legitimate. Which learning approach is being used?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Supervised learning",
+                    "explanation": "The model learns from examples containing known target labels."
+                },
+                {
+                    "id": "B",
+                    "text": "Unsupervised learning",
+                    "explanation": "Unsupervised learning operates without known target labels."
+                },
+                {
+                    "id": "C",
+                    "text": "Reinforcement learning",
+                    "explanation": "Reinforcement learning learns policies through rewards and interactions."
+                },
+                {
+                    "id": "D",
+                    "text": "Database normalization",
+                    "explanation": "Normalization organizes relational schemas and is not an ML learning approach."
+                }
+            ],
+            "correct_option": "A",
+            "explanation": "Because each training example has a known fraud or legitimate label, this is supervised classification.",
+            "concept_rule": "Known target labels indicate supervised learning.",
+            "common_trap": "Fraud detection can also use anomaly detection, but the stated labelled training setup is supervised.",
+            "estimated_time_seconds": 25,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "ai",
+                "machine-learning",
+                "supervised-learning",
+                "fraud-detection",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains",
+                "Interview"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q048",
+            "topic_id": "IT_12",
+            "subtopic_id": "IT_12_03",
+            "subtopic_name": "OLTP versus OLAP, ETL, star and snowflake schemas",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "Which workload is most characteristic of an OLTP system?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Frequent short insert, update and lookup transactions with high concurrency",
+                    "explanation": "OLTP systems support day-to-day operational transactions."
+                },
+                {
+                    "id": "B",
+                    "text": "Long-running analytical queries over historical aggregated data only",
+                    "explanation": "This is more characteristic of OLAP."
+                },
+                {
+                    "id": "C",
+                    "text": "Training neural networks on unstructured images",
+                    "explanation": "This is a machine-learning workload, not a defining OLTP workload."
+                },
+                {
+                    "id": "D",
+                    "text": "Storing only offline backup archives",
+                    "explanation": "Backup storage is not an online transaction-processing workload."
+                }
+            ],
+            "correct_option": "A",
+            "explanation": "OLTP is designed for numerous concurrent, short and atomic operational transactions. OLAP emphasizes complex analysis over large historical datasets.",
+            "concept_rule": "OLTP runs the business; OLAP analyzes the business.",
+            "common_trap": "A data warehouse may receive data from OLTP systems but is not normally optimized for the same workload.",
+            "estimated_time_seconds": 30,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "data-warehouse",
+                "oltp",
+                "olap",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains",
+                "Interview"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q049",
+            "topic_id": "IT_13",
+            "subtopic_id": "IT_13_01",
+            "subtopic_name": "Hardware, software, storage units, generations and common abbreviations",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question_text": "Using the binary convention, one kibibyte equals:",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "1000 bytes",
+                    "explanation": "1000 bytes is one kilobyte under the SI decimal convention."
+                },
+                {
+                    "id": "B",
+                    "text": "1024 bytes",
+                    "explanation": "One kibibyte is exactly 2^10 or 1024 bytes."
+                },
+                {
+                    "id": "C",
+                    "text": "1024 bits",
+                    "explanation": "A kibibyte is measured in bytes, not bits."
+                },
+                {
+                    "id": "D",
+                    "text": "1000 bits",
+                    "explanation": "This is neither one kibibyte nor one kilobyte."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "The IEC binary unit kibibyte, abbreviated KiB, is exactly 1024 bytes.",
+            "concept_rule": "KiB is 1024 bytes; kB is 1000 bytes under SI notation.",
+            "common_trap": "Older exam material may use KB ambiguously for 1024 bytes, so the explicit word kibibyte removes that ambiguity.",
+            "estimated_time_seconds": 20,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "computer-fundamentals",
+                "storage-units",
+                "kibibyte",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains"
+            ],
+            "convention_dependent": false,
+            "convention_note": "Uses the IEC binary unit kibibyte rather than the potentially ambiguous abbreviation KB.",
+            "validation_status": "reviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "ITM50_Q050",
+            "topic_id": "IT_13",
+            "subtopic_id": "IT_13_02",
+            "subtopic_name": "MIS, DSS, ERP, CRM, e-commerce and system types",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "Which enterprise system is primarily designed to integrate processes such as finance, procurement, inventory and human resources using a common information base?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "ERP",
+                    "explanation": "Enterprise Resource Planning integrates major internal business processes and data."
+                },
+                {
+                    "id": "B",
+                    "text": "CRM",
+                    "explanation": "Customer Relationship Management primarily focuses on customer interactions, sales, service and related information."
+                },
+                {
+                    "id": "C",
+                    "text": "DSS",
+                    "explanation": "A Decision Support System assists analysis and semi-structured decision-making."
+                },
+                {
+                    "id": "D",
+                    "text": "DNS",
+                    "explanation": "DNS is a network naming system, not an enterprise process-integration platform."
+                }
+            ],
+            "correct_option": "A",
+            "explanation": "ERP systems integrate core organizational functions and information flows through coordinated modules and a shared data foundation.",
+            "concept_rule": "ERP integrates internal enterprise processes; CRM focuses on customer relationships; DSS supports decision-making.",
+            "common_trap": "CRM may integrate with ERP, but it does not replace the broad enterprise-resource-planning function.",
+            "estimated_time_seconds": 30,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "computer-fundamentals",
+                "erp",
+                "enterprise-system",
+                "mixed-mock"
+            ],
+            "stage_relevance": [
+                "Prelims",
+                "Mains",
+                "Interview"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "reviewed",
+            "validator_notes": null
+        }
+    ],
+    "validation_summary": {
+        "total_questions": 50,
+        "questions_with_one_correct_option": 49,
+        "questions_requiring_correction": [
+            {
+                "question_id": "ITM50_Q017",
+                "issue": "The calculated average waiting time is 5/3 time units, but option A currently says 4/3.",
+                "required_fix": "Change option A text to 5/3 time units and update its option explanation."
+            }
+        ],
+        "volatile_banking_facts_used": false,
+        "optional_extension_questions_used": false,
+        "publication_status": "blocked_until_flagged_question_is_corrected"
+    }
+}

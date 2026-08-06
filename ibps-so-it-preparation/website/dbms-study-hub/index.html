@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" data-theme-pref="system" data-size="md">
+<html lang="en" data-theme="light" data-theme-pref="system" data-size="md" data-doc="dbms-foundations">
 
 <head>
     <meta charset="utf-8">
@@ -40,6 +40,7 @@
             }
         })();
     </script>
+    <script src="documents.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 
@@ -62,6 +63,14 @@
                     <span class="brand__doc">Foundations, Functional Dependencies &amp; Normalization</span>
                 </span>
             </a>
+
+            <nav class="doc-switch" aria-label="Study documents">
+                <ul class="doc-switch__list">
+                    <li><a class="doc-switch__link" href="index.html" aria-current="page">Foundations</a></li>
+                    <li><a class="doc-switch__link" href="sql-transactions-indexing.html">SQL &amp; Transactions</a>
+                    </li>
+                </ul>
+            </nav>
 
             <div class="app-header__tools">
                 <p class="progress-chip" title="Reading progress">
@@ -108,6 +117,21 @@
         <!-- ------------------- LEFT NAVIGATION ------------------- -->
         <nav class="sidebar" id="sidebar" aria-label="Chapter navigation">
             <div class="sidebar__inner">
+
+                <section class="panel" aria-labelledby="panel-docs-title">
+                    <h2 class="panel__title" id="panel-docs-title">Documents</h2>
+                    <ul class="doc-list">
+                        <li><a href="index.html" aria-current="page">DBMS Foundations and Normalization
+                                <span class="doc-list__meta">IT_01_01 to IT_01_07 · open</span></a></li>
+                        <li><a href="sql-transactions-indexing.html">SQL, Transactions, Concurrency and Indexing
+                                <span class="doc-list__meta">IT_01_08 to IT_01_13</span></a></li>
+                    </ul>
+                    <div class="docnav">
+                        <span class="btn btn--quiet is-disabled" aria-disabled="true">No previous document</span>
+                        <a class="btn btn--quiet" href="sql-transactions-indexing.html">Next document <span
+                                aria-hidden="true">→</span></a>
+                    </div>
+                </section>
 
                 <section class="panel" aria-labelledby="panel-progress-title">
                     <h2 class="panel__title" id="panel-progress-title">Study progress</h2>
@@ -245,6 +269,9 @@
                             <dd>First-pass study notes</dd>
                         </div>
                     </dl>
+                      <p class="doc-head__cross">Document 1 of 2. The companion document is <a
+                            href="sql-transactions-indexing.html">SQL, Transactions, Concurrency and Indexing</a>
+                        (<code>IT_01_08</code> to <code>IT_01_13</code>).</p>
                     <noscript>
                         <p class="callout callout--important">JavaScript is disabled. All notes, tables and diagrams
                             below remain fully readable; search, bookmarks, progress tracking and the practice tools are
@@ -735,7 +762,8 @@
                     <h4>Multivalued attribute</h4>
                     <p>A multivalued attribute may have multiple values for one entity. Example:
                         <code>PhoneNumber</code>. In ER notation, a multivalued attribute is represented by a
-                        <strong>double ellipse</strong>.</p>
+                        <strong>double ellipse</strong>.
+                    </p>
 
                     <h4>Derived attribute</h4>
                     <p>A derived attribute is computed from other attributes. Example:</p>
@@ -846,7 +874,8 @@
                     <h4>Total participation</h4>
                     <p>Every entity in the entity set must participate in the relationship. It is represented by a
                         <strong>double line</strong> in traditional ER notation. Example: every dependent must be
-                        related to an employee.</p>
+                        related to an employee.
+                    </p>
                     <h4>Partial participation</h4>
                     <p>Some entities may not participate in the relationship. It is represented by a <strong>single
                             line</strong>.</p>
@@ -1070,7 +1099,8 @@
                         <li>A blank character</li>
                     </ul>
                     <p>In SQL, comparisons involving <code>NULL</code> use three-valued logic and often produce
-                        <code>UNKNOWN</code>. SQL-related details are covered more fully in the Day 2 notes.</p>
+                        <code>UNKNOWN</code>. SQL-related details are covered more fully in the <a href="sql-transactions-indexing.html#where-operators-null">Day 2 notes</a>.
+                    </p>
 
                     <div class="notepad" data-notepad>
                         <label class="notepad__label" for="note-relational-model">Personal notes — Relational
@@ -1146,7 +1176,8 @@
                     <div class="formula copyable">
                         <p class="formula__label">Key relation</p>
                         <p class="formula__body" data-copy-text>
-                            <code>Candidate keys = Primary key + Alternate keys</code></p>
+                            <code>Candidate keys = Primary key + Alternate keys</code>
+                        </p>
                     </div>
 
                     <h3 id="composite-key">7.4 Composite key</h3>
@@ -1336,7 +1367,8 @@ Status must be one of ACTIVE, INACTIVE or CLOSED.</code></pre>
                         <pre data-copy-text><code>EMPLOYEE.DeptID -> DEPARTMENT.DeptID</code></pre>
                     </div>
                     <p>then an employee's non-<code>NULL</code> <code>DeptID</code> must exist in
-                        <code>DEPARTMENT</code>.</p>
+                        <code>DEPARTMENT</code>.
+                    </p>
                     <p>A valid foreign-key value is normally either:</p>
                     <ul>
                         <li>A matching referenced-key value, or</li>
@@ -1392,7 +1424,8 @@ Status must be one of ACTIVE, INACTIVE or CLOSED.</code></pre>
                     <aside class="callout callout--mistake" role="note">
                         <p class="callout__tag"><span aria-hidden="true">✕</span> Common mistake</p>
                         <p><code>CASCADE</code> does not always mean update only. Separate actions can be specified for
-                            <code>ON UPDATE</code> and <code>ON DELETE</code>.</p>
+                            <code>ON UPDATE</code> and <code>ON DELETE</code>.
+                        </p>
                     </aside>
 
                     <div class="notepad" data-notepad>
@@ -1436,7 +1469,8 @@ Status must be one of ACTIVE, INACTIVE or CLOSED.</code></pre>
                     </div>
                     <p>means that if two valid tuples agree on all attributes in <code>X</code>, they must also agree on
                         all attributes in <code>Y</code>. <code>X</code> is called the <strong>determinant</strong>, and
-                        <code>Y</code> is functionally dependent on <code>X</code>.</p>
+                        <code>Y</code> is functionally dependent on <code>X</code>.
+                    </p>
                     <p>Example:</p>
                     <div class="formula copyable">
                         <p class="formula__label">Example dependency</p>
@@ -1473,7 +1507,8 @@ Status must be one of ACTIVE, INACTIVE or CLOSED.</code></pre>
                     <p>A functional dependency is non-trivial when <code>Y ⊄ X</code>. Example: <code>A → B</code></p>
                     <h4>Completely non-trivial dependency</h4>
                     <p>A dependency is completely non-trivial when <code>X ∩ Y = ∅</code>. Example:
-                        <code>{A,B} → {C,D}</code></p>
+                        <code>{A,B} → {C,D}</code>
+                    </p>
 
                     <h3 id="full-functional-dependency">9.3 Full functional dependency</h3>
                     <p><code>Y</code> is fully functionally dependent on <code>X</code> when:</p>
@@ -1483,7 +1518,8 @@ Status must be one of ACTIVE, INACTIVE or CLOSED.</code></pre>
                     </ul>
                     <p>Example: <code>{StudentID, CourseID} → Grade</code>. If neither <code>StudentID</code> nor
                         <code>CourseID</code> alone determines <code>Grade</code>, then <code>Grade</code> is fully
-                        dependent on the composite determinant.</p>
+                        dependent on the composite determinant.
+                    </p>
 
                     <h3 id="partial-dependency">9.4 Partial dependency</h3>
                     <p>A partial dependency exists when a non-prime attribute depends on a proper subset of a composite
@@ -1513,7 +1549,8 @@ CourseID → CourseName
                         attribute. If <code>X → Y</code> and <code>Y → Z</code>, then <code>X → Z</code> by
                         transitivity.</p>
                     <p>Example: <code>EmployeeID → DeptID</code> and <code>DeptID → DeptName</code>, therefore
-                        <code>EmployeeID → DeptName</code>.</p>
+                        <code>EmployeeID → DeptName</code>.
+                    </p>
                     <p>For 3NF analysis, the problematic pattern usually involves a non-prime attribute determining
                         another non-prime attribute.</p>
 
@@ -1567,13 +1604,15 @@ CourseID → CourseName
                     <div class="example">
                         <p class="example__tag">Solved example — closure</p>
                         <p>Let <code>R(A, B, C, D, E)</code> and <code>F = {A → B, B → C, AC → D, D → E}</code>. Find
-                            <code>A<sup>+</sup></code>.</p>
+                            <code>A<sup>+</sup></code>.
+                        </p>
                         <ol>
                             <li>Start: <code>A<sup>+</sup> = {A}</code></li>
                             <li>Using <code>A → B</code>: <code>A<sup>+</sup> = {A,B}</code></li>
                             <li>Using <code>B → C</code>: <code>A<sup>+</sup> = {A,B,C}</code></li>
                             <li>Because <code>A</code> and <code>C</code> are now available, use <code>AC → D</code>:
-                                <code>A<sup>+</sup> = {A,B,C,D}</code></li>
+                                <code>A<sup>+</sup> = {A,B,C,D}</code>
+                            </li>
                             <li>Using <code>D → E</code>: <code>A<sup>+</sup> = {A,B,C,D,E}</code></li>
                         </ol>
                         <p>Therefore, <code>A</code> determines every attribute and is a <strong>super key</strong>.
@@ -1597,15 +1636,19 @@ CourseID → CourseName
                         <p class="example__tag">Solved example — candidate keys</p>
                         <p>Let <code>R(A, B, C, D)</code> with <code>F = {A → B, B → A, C → D}</code>.</p>
                         <p><code>C</code> never appears on a right-hand side, so every candidate key must include
-                            <code>C</code>.</p>
+                            <code>C</code>.
+                        </p>
                         <p>Check <code>{A,C}</code>: <code>A</code> gives <code>B</code>; <code>C</code> gives
                             <code>D</code>. Therefore <code>(AC)<sup>+</sup> = {A,B,C,D}</code>, so <code>{A,C}</code>
-                            is a candidate key.</p>
+                            is a candidate key.
+                        </p>
                         <p>Check <code>{B,C}</code>: <code>B</code> gives <code>A</code>; <code>C</code> gives
                             <code>D</code>. Therefore <code>(BC)<sup>+</sup> = {A,B,C,D}</code>, so <code>{B,C}</code>
-                            is also a candidate key.</p>
+                            is also a candidate key.
+                        </p>
                         <p>Candidate keys: <code>{A,C}</code> and <code>{B,C}</code>. Prime attributes are
-                            <code>A</code>, <code>B</code> and <code>C</code>. <code>D</code> is non-prime.</p>
+                            <code>A</code>, <code>B</code> and <code>C</code>. <code>D</code> is non-prime.
+                        </p>
                     </div>
 
                     <!-- Candidate key practice widget -->
@@ -1776,7 +1819,8 @@ CUSTOMER_PHONE(CustomerID, PhoneNumber)</code></pre>
                                 data-copy-text><code>ENROLLMENT(StudentID, CourseID, StudentName, CourseName, Grade)</code></pre>
                         </div>
                         <p>Dependencies: <code>StudentID → StudentName</code>, <code>CourseID → CourseName</code>,
-                            <code>{StudentID, CourseID} → Grade</code>.</p>
+                            <code>{StudentID, CourseID} → Grade</code>.
+                        </p>
                         <p>Candidate key: <code>{StudentID, CourseID}</code>. Partial dependencies violate 2NF.
                             Decompose into:</p>
                         <div class="codeblock copyable">
@@ -1865,11 +1909,13 @@ DEPARTMENT(DeptID, DeptName)</code></pre>
                     <div class="example">
                         <p class="example__tag">Classic 3NF but not BCNF example</p>
                         <p>Let <code>R(Student, Course, Instructor)</code> with dependencies
-                            <code>{Student, Course} → Instructor</code> and <code>Instructor → Course</code>.</p>
+                            <code>{Student, Course} → Instructor</code> and <code>Instructor → Course</code>.
+                        </p>
                         <p>Candidate keys: <code>{Student, Course}</code> and <code>{Student, Instructor}</code>. Every
                             attribute is prime because each belongs to at least one candidate key.</p>
                         <p>For <code>Instructor → Course</code>: <code>Instructor</code> is not a super key, and
-                            <code>Course</code> is prime. Therefore, the dependency satisfies 3NF but violates BCNF.</p>
+                            <code>Course</code> is prime. Therefore, the dependency satisfies 3NF but violates BCNF.
+                        </p>
                     </div>
 
                     <aside class="callout callout--trap" role="note">
@@ -2043,7 +2089,8 @@ DEPARTMENT(DeptID, DeptName)</code></pre>
                     <div class="formula copyable">
                         <p class="formula__label">Lossless-join condition</p>
                         <p class="formula__body" data-copy-text><code>(R1 ∩ R2) → R1</code> or
-                            <code>(R1 ∩ R2) → R2</code></p>
+                            <code>(R1 ∩ R2) → R2</code>
+                        </p>
                     </div>
                     <p>In other words, the common attributes must functionally determine all attributes of at least one
                         component.</p>
@@ -2140,7 +2187,8 @@ R2(A, C)</code></pre>
                         <p><strong>Step 1: Find the candidate key.</strong> Compute <code>A<sup>+</sup></code>. From
                             <code>A → B</code>, obtain <code>B</code>. From <code>B → C</code>, obtain <code>C</code>.
                             From <code>A → D</code>, obtain <code>D</code>. Therefore
-                            <code>A<sup>+</sup> = {A,B,C,D}</code> and <code>A</code> is a candidate key.</p>
+                            <code>A<sup>+</sup> = {A,B,C,D}</code> and <code>A</code> is a candidate key.
+                        </p>
                         <p><strong>Step 2: Check 2NF.</strong> The candidate key has one attribute, so partial
                             dependency is impossible. The relation is in 2NF.</p>
                         <p><strong>Step 3: Check 3NF.</strong> Consider <code>B → C</code>. <code>B</code> is not a
@@ -2241,7 +2289,8 @@ R2(A, B, D)</code></pre>
                                 <tr>
                                     <th scope="row">3NF</th>
                                     <td>For every non-trivial <code>X → A</code>, <code>X</code> is a super key or
-                                        <code>A</code> is prime</td>
+                                        <code>A</code> is prime
+                                    </td>
                                 </tr>
                                 <tr>
                                     <th scope="row">BCNF</th>
@@ -2554,7 +2603,8 @@ Dependency preservation protects local constraint enforcement.</code></pre>
                                         class="recall__cue">Reveal answer</span></summary>
                                 <div class="recall__a">
                                     <p>When the right-hand side is a subset of the left-hand side, that is
-                                        <code>Y ⊆ X</code> for <code>X → Y</code>.</p>
+                                        <code>Y ⊆ X</code> for <code>X → Y</code>.
+                                    </p>
                                 </div>
                             </details>
                             <div class="recall__actions">
@@ -2630,7 +2680,8 @@ Dependency preservation protects local constraint enforcement.</code></pre>
                                 <div class="recall__a">
                                     <p>Determination through an intermediate attribute: <code>X → Y</code> and
                                         <code>Y → Z</code> give <code>X → Z</code>. It is problematic for 3NF when a
-                                        non-prime attribute determines another non-prime attribute.</p>
+                                        non-prime attribute determines another non-prime attribute.
+                                    </p>
                                 </div>
                             </details>
                             <div class="recall__actions">
@@ -2649,7 +2700,8 @@ Dependency preservation protects local constraint enforcement.</code></pre>
                                         class="recall__cue">Reveal answer</span></summary>
                                 <div class="recall__a">
                                     <p>For every non-trivial <code>X → A</code>, either <code>X</code> is a super key or
-                                        <code>A</code> is a prime attribute.</p>
+                                        <code>A</code> is a prime attribute.
+                                    </p>
                                 </div>
                             </details>
                             <div class="recall__actions">
@@ -2688,7 +2740,8 @@ Dependency preservation protects local constraint enforcement.</code></pre>
                                 <div class="recall__a">
                                     <p>3NF allows a non-super-key determinant when the dependent attribute is prime, as
                                         in <code>R(Student, Course, Instructor)</code> with
-                                        <code>Instructor → Course</code>. BCNF forbids it.</p>
+                                        <code>Instructor → Course</code>. BCNF forbids it.
+                                    </p>
                                 </div>
                             </details>
                             <div class="recall__actions">
@@ -2897,6 +2950,11 @@ Dependency preservation protects local constraint enforcement.</code></pre>
                 <p class="doc-footer__note">DBMS Study Hub stores bookmarks, completion, recall status and personal
                     notes only in this browser using localStorage. Nothing is uploaded, and no analytics or external
                     resources are used.</p>
+                <nav class="docpager" aria-label="Document navigation">
+                    <span class="docpager__spacer"></span>
+                    <a class="btn btn--quiet" href="sql-transactions-indexing.html">Next document: SQL, Transactions,
+                        Concurrency and Indexing <span aria-hidden="true">→</span></a>
+                </nav>
             </footer>
         </main>
 

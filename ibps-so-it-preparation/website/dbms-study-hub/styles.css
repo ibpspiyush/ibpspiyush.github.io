@@ -100,7 +100,8 @@ Responsive rules, reduced motion and print
     --measure: 68ch;
 }
 
-::before,
+*,
+*::before,
 *::after {
     box-sizing: border-box;
 }
@@ -2300,5 +2301,853 @@ html[data-focus="on"] .doc-footer {
     a {
         color: #000;
         text-decoration: none;
+    }
+}
+
+/* =========================================================================
+   15. SHARED DOCUMENT NAVIGATION
+   ========================================================================= */
+.doc-switch {
+    display: none;
+    flex: 0 0 auto;
+    min-width: 0;
+}
+
+.doc-switch__list {
+    display: flex;
+    align-items: center;
+    gap: .2rem;
+    list-style: none;
+    margin: 0;
+    padding: .15rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface-2);
+}
+
+.doc-switch__list li {
+    margin: 0;
+}
+
+.doc-switch__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: .2rem .75rem;
+    border-radius: 999px;
+    font-size: .82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.doc-switch__link:hover {
+    background: var(--surface);
+    color: var(--text);
+}
+
+.doc-switch__link[aria-current="page"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-contrast);
+}
+
+.doc-switch__link[aria-current="page"]:hover {
+    color: var(--accent-contrast);
+}
+
+.doc-list {
+    list-style: none;
+    margin: 0 0 .6rem;
+    padding: 0;
+}
+
+.doc-list li {
+    margin: 0 0 .3rem;
+}
+
+.doc-list a {
+    display: block;
+    min-height: 44px;
+    padding: .45rem .6rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+    font-size: .87rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.doc-list a:hover {
+    border-color: var(--accent);
+}
+
+.doc-list a[aria-current="page"] {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.doc-list__meta {
+    display: block;
+    font-size: .74rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.doc-list a[aria-current="page"] .doc-list__meta {
+    color: var(--accent);
+}
+
+.docnav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+}
+
+.docnav .btn {
+    flex: 1 1 auto;
+    font-size: .82rem;
+}
+
+.btn.is-disabled,
+.btn[aria-disabled="true"] {
+    opacity: .55;
+    cursor: default;
+    pointer-events: none;
+}
+
+.doc-head__cross {
+    font-size: .88rem;
+    color: var(--text-muted);
+    margin-top: 1rem;
+}
+
+.docpager {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .6rem;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+}
+
+.docpager__spacer {
+    flex: 1 1 auto;
+}
+
+.docpager .btn {
+    flex: 1 1 auto;
+}
+
+/* =========================================================================
+   16. SQL CODE BLOCKS
+   ========================================================================= */
+.codeblock--sql {
+    padding-top: 1.9rem;
+}
+
+.codeblock--sql .codeblock__lang {
+    position: absolute;
+    top: .5rem;
+    left: .75rem;
+    font-family: var(--font-mono);
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.codeblock--sql code {
+    font-variant-numeric: tabular-nums;
+    tab-size: 4;
+}
+
+.codeblock--out {
+    border-left: 4px solid var(--important);
+}
+
+.codeblock--out .codeblock__lang {
+    color: var(--important);
+}
+
+.out-panel {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--important);
+    border-radius: var(--radius);
+    background: var(--important-soft);
+    padding: .85rem;
+    margin: 0 0 1.35rem;
+}
+
+.out-panel__tag {
+    display: inline-flex;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--important);
+    margin: 0 0 .5rem;
+}
+
+.out-panel .table-wrap,
+.out-panel .codeblock {
+    margin-bottom: 0;
+}
+
+.num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================================
+   17. NEW DIAGRAMS (execution order, states, hierarchy, phases, comparison)
+   ========================================================================= */
+.pipeline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: .4rem;
+    counter-reset: step;
+}
+
+.pstep {
+    flex: 1 1 7.5rem;
+    min-width: 0;
+    position: relative;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    padding: .5rem .6rem .5rem 1.9rem;
+    font-family: var(--font-mono);
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+.pstep::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: .45rem;
+    top: .45rem;
+    display: grid;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--font-sans);
+    font-size: .7rem;
+}
+
+.pstep--key {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+.pstep__note {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: .72rem;
+    font-weight: 400;
+    color: var(--text-muted);
+}
+
+.tflow {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+}
+
+.tflow__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem;
+}
+
+.tstate {
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    padding: .4rem .7rem;
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.tstate--ok {
+    border-color: var(--ok);
+    color: var(--ok);
+}
+
+.tstate--bad {
+    border-color: var(--mistake);
+    color: var(--mistake);
+}
+
+.tflow__label {
+    width: 100%;
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.hier {
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+}
+
+.hier__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .5rem;
+    border: 1px solid var(--border-strong);
+    border-left-width: 4px;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    padding: .5rem .7rem;
+    font-size: .88rem;
+    font-weight: 600;
+}
+
+.hier__item--1 {
+    border-left-color: var(--accent);
+    margin-right: 0;
+}
+
+.hier__item--2 {
+    border-left-color: var(--important);
+    margin-right: 6%;
+}
+
+.hier__item--3 {
+    border-left-color: var(--memory);
+    margin-right: 12%;
+}
+
+.hier__item--4 {
+    border-left-color: var(--text-muted);
+    margin-right: 18%;
+}
+
+.hier__note {
+    font-size: .76rem;
+    font-weight: 400;
+    color: var(--text-muted);
+}
+
+.hier__caption {
+    font-size: .76rem;
+    color: var(--text-muted);
+    margin: .5rem 0 0;
+}
+
+.phases {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: .4rem;
+}
+
+.phase {
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    padding: .6rem .7rem;
+}
+
+.phase--point {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    text-align: center;
+}
+
+.phase__title {
+    margin: 0 0 .2rem;
+    font-size: .84rem;
+    font-weight: 700;
+}
+
+.phase--point .phase__title {
+    color: var(--accent);
+}
+
+.phase__body {
+    margin: 0;
+    font-size: .8rem;
+    color: var(--text-muted);
+}
+
+.vs-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: .6rem;
+}
+
+.vs-card {
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: .8rem;
+}
+
+.vs-card--alt {
+    border-top-color: var(--important);
+}
+
+.vs-card__title {
+    font-family: var(--font-sans);
+    font-size: .92rem;
+    font-weight: 700;
+    margin: 0 0 .5rem;
+}
+
+.vs-card ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    font-size: .86rem;
+}
+
+.vs-card li {
+    margin-bottom: .25rem;
+}
+
+.ra-flow {
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+}
+
+.ra-op {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .5rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    padding: .5rem .7rem;
+}
+
+.ra-op__sym {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 1.4em;
+    text-align: center;
+}
+
+.ra-op__name {
+    font-weight: 700;
+    font-size: .88rem;
+}
+
+.ra-op__desc {
+    flex: 1 1 10rem;
+    min-width: 0;
+    font-size: .82rem;
+    color: var(--text-muted);
+}
+
+/* =========================================================================
+   18. MATRICES, ANOMALY CARDS, QUIZ FEEDBACK, TIMER, DASHBOARD
+   ========================================================================= */
+.matrix td,
+.matrix th {
+    text-align: center;
+}
+
+.matrix tbody th {
+    text-align: left;
+}
+
+.cell--yes,
+.cell--no {
+    font-weight: 700;
+    font-size: .85rem;
+}
+
+.cell--yes {
+    color: var(--ok);
+}
+
+.cell--yes::before {
+    content: "✓ ";
+}
+
+.cell--no {
+    color: var(--mistake);
+}
+
+.cell--no::before {
+    content: "✕ ";
+}
+
+tr.is-highlight {
+    background: var(--accent-soft);
+    box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.anomaly-card {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--mistake);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: .85rem;
+    margin: 0 0 1rem;
+}
+
+.anomaly-card__title {
+    font-family: var(--font-sans);
+    font-size: .95rem;
+    font-weight: 700;
+    margin: 0 0 .4rem;
+    color: var(--mistake);
+}
+
+.anomaly-card .codeblock {
+    margin-bottom: .6rem;
+}
+
+.anomaly-card> :last-child {
+    margin-bottom: 0;
+}
+
+.quiz__q {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 0;
+    padding: .9rem 0 .5rem;
+}
+
+.quiz__q:first-of-type {
+    border-top: 0;
+}
+
+.quiz__legend {
+    padding: 0;
+    font-size: .92rem;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.quiz__num {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.7em;
+    height: 1.7em;
+    margin-right: .4rem;
+    border-radius: 999px;
+    background: var(--surface-3);
+    color: var(--text-muted);
+    font-size: .74rem;
+    font-weight: 700;
+}
+
+.quiz__options {
+    display: flex;
+    flex-direction: column;
+    gap: .1rem;
+    margin-top: .3rem;
+}
+
+.quiz__options .radio {
+    align-items: flex-start;
+    line-height: 1.5;
+}
+
+.quiz__options .radio input {
+    margin-top: .35rem;
+    flex: 0 0 auto;
+}
+
+.quiz__mark {
+    display: block;
+    font-size: .84rem;
+    margin: .4rem 0 0;
+    padding: .45rem .6rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+}
+
+.quiz__mark.is-correct {
+    border-color: var(--ok);
+    color: var(--ok);
+}
+
+.quiz__mark.is-correct::before {
+    content: "✓ Correct — ";
+    font-weight: 700;
+}
+
+.quiz__mark.is-incorrect {
+    border-color: var(--mistake);
+    color: var(--mistake);
+}
+
+.quiz__mark.is-incorrect::before {
+    content: "✕ Incorrect — ";
+    font-weight: 700;
+}
+
+.quiz__mark.is-blank::before {
+    content: "○ Not answered — ";
+    font-weight: 700;
+}
+
+.score {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .5rem;
+    padding: .7rem .85rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    margin: 0 0 .75rem;
+}
+
+.score__value {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+}
+
+.score__meta {
+    font-size: .84rem;
+    color: var(--text-muted);
+}
+
+.timer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    padding: .6rem .75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    margin: 0 0 1rem;
+}
+
+.timer__value {
+    font-family: var(--font-mono);
+    font-size: 1.2rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    min-width: 5.2ch;
+}
+
+.timer__label {
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.dash {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: .6rem;
+    margin: 0 0 1.35rem;
+}
+
+.dash__item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: .75rem;
+}
+
+.dash__label {
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 0 0 .3rem;
+}
+
+.dash__value {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    margin: 0;
+}
+
+.dash__note {
+    font-size: .78rem;
+    color: var(--text-muted);
+    margin: .2rem 0 0;
+}
+
+.recall--practice .recall__q {
+    flex: 1 1 100%;
+}
+
+.recall.is-correct {
+    border-left-color: var(--ok);
+}
+
+.recall.is-incorrect {
+    border-left-color: var(--mistake);
+}
+
+.recall__status.is-correct {
+    color: var(--ok);
+}
+
+.recall__status.is-correct::before {
+    content: "✓ ";
+}
+
+.recall__status.is-incorrect {
+    color: var(--mistake);
+}
+
+.recall__status.is-incorrect::before {
+    content: "✕ ";
+}
+
+.tool__row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: .75rem;
+}
+
+.tool__error {
+    font-size: .85rem;
+    color: var(--mistake);
+    font-weight: 600;
+    margin: 0 0 .5rem;
+}
+
+.tool__error::before {
+    content: "✕ ";
+}
+
+.sresult__type {
+    display: inline-block;
+    margin-left: .4rem;
+    padding: 0 .45rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    vertical-align: .1em;
+}
+
+.sresult__btn[data-search-doc] .sresult__chapter::after {
+    content: " · other document";
+    color: var(--accent);
+}
+
+/* =========================================================================
+   19. RESPONSIVE ADDITIONS
+   ========================================================================= */
+@media (min-width: 560px) {
+    .phases {
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+    }
+
+    .vs-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .dash {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .tool__row {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (min-width: 900px) {
+    .doc-switch {
+        display: block;
+    }
+
+    .dash {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* =========================================================================
+   20. PRINT ADDITIONS
+   ========================================================================= */
+@media print {
+
+    .doc-switch,
+    .docnav,
+    .doc-list,
+    .timer,
+    .tool__form,
+    .quiz__options,
+    .dash {
+        display: none !important;
+    }
+
+    .docpager {
+        display: none !important;
+    }
+
+    .pstep,
+    .tstate,
+    .hier__item,
+    .phase,
+    .vs-card,
+    .ra-op,
+    .anomaly-card,
+    .out-panel,
+    .score {
+        background: #fff !important;
+        border: 1px solid #999 !important;
+        color: #000 !important;
+    }
+
+    .anomaly-card,
+    .out-panel,
+    .vs-card,
+    .score,
+    .recall,
+    .hier {
+        page-break-inside: avoid;
+    }
+
+    .codeblock code {
+        white-space: pre-wrap;
+        word-break: break-word;
+    }
+
+    .doc-head__cross a::after {
+        content: " (" attr(href) ")";
+        font-size: .85em;
+    }
+
+    .recall__cue,
+    .recall__actions {
+        display: none !important;
     }
 }
