@@ -1,0 +1,1777 @@
+{
+    "question_bank_id": "IT_02_NETWORKS_CORE_100",
+    "version": "1.0.0",
+    "plan_id": "IBPS_SO_IT_WEEK_1_2026",
+    "day_number": 3,
+    "date": "2026-08-08",
+    "topic_id": "IT_02",
+    "title": "Computer Networks Core - 100 MCQs",
+    "stage": "Prelims",
+    "total_questions": 100,
+    "recommended_test_questions": 90,
+    "recommended_time_minutes": 72,
+    "marks_per_question": 1,
+    "negative_marking": 0.25,
+    "blind_guessing_allowed": false,
+    "accuracy_gate_percent": 85,
+    "instructions": [
+        "Attempt any 90 questions in 72 minutes for the scheduled Day 3 test.",
+        "Use the remaining 10 questions for targeted repair or retesting.",
+        "Do not check answers during a timed block.",
+        "Review every wrong and guessed-correct response.",
+        "Record confidence, time taken and error type for each attempted question."
+    ],
+    "questions": [
+        {
+            "question_id": "IT02_CORE_001",
+            "subtopic_id": "IT_02_01",
+            "subtopic": "OSI model and layer functions",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which OSI layer is primarily responsible for routing and logical addressing?",
+            "options": {
+                "A": "Physical layer",
+                "B": "Data Link layer",
+                "C": "Network layer",
+                "D": "Transport layer"
+            },
+            "correct_answer": "C",
+            "explanation": "The Network layer performs logical addressing and selects routes between different networks.",
+            "exam_fact": "Routing and IP addressing belong to OSI Layer 3."
+        },
+        {
+            "question_id": "IT02_CORE_002",
+            "subtopic_id": "IT_02_01",
+            "subtopic": "OSI model and layer functions",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "What is the Protocol Data Unit of the Data Link layer?",
+            "options": {
+                "A": "Bit",
+                "B": "Frame",
+                "C": "Packet",
+                "D": "Segment"
+            },
+            "correct_answer": "B",
+            "explanation": "The Data Link layer encapsulates Network-layer packets into frames.",
+            "exam_fact": "Physical: bits; Data Link: frames; Network: packets; Transport: segments or datagrams."
+        },
+        {
+            "question_id": "IT02_CORE_003",
+            "subtopic_id": "IT_02_01",
+            "subtopic": "OSI model and layer functions",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which OSI layer handles translation, compression and encryption?",
+            "options": {
+                "A": "Application layer",
+                "B": "Presentation layer",
+                "C": "Session layer",
+                "D": "Transport layer"
+            },
+            "correct_answer": "B",
+            "explanation": "The Presentation layer handles data-format translation, compression and encryption.",
+            "exam_fact": "Presentation is OSI Layer 6."
+        },
+        {
+            "question_id": "IT02_CORE_004",
+            "subtopic_id": "IT_02_01",
+            "subtopic": "OSI model and layer functions",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Process-to-process delivery is primarily a function of which layer?",
+            "options": {
+                "A": "Transport layer",
+                "B": "Network layer",
+                "C": "Data Link layer",
+                "D": "Physical layer"
+            },
+            "correct_answer": "A",
+            "explanation": "The Transport layer uses port numbers to deliver data to the appropriate process.",
+            "exam_fact": "Transport-layer delivery is process-to-process."
+        },
+        {
+            "question_id": "IT02_CORE_005",
+            "subtopic_id": "IT_02_01",
+            "subtopic": "OSI model and layer functions",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "Which sequence correctly shows encapsulation from the Transport layer downward?",
+            "options": {
+                "A": "Segment, frame, packet, bits",
+                "B": "Packet, segment, frame, bits",
+                "C": "Segment, packet, frame, bits",
+                "D": "Frame, packet, segment, bits"
+            },
+            "correct_answer": "C",
+            "explanation": "Transport produces a segment or datagram, Network produces a packet, Data Link produces a frame and Physical transmits bits.",
+            "exam_fact": "Segment to packet to frame to bits."
+        },
+        {
+            "question_id": "IT02_CORE_006",
+            "subtopic_id": "IT_02_01",
+            "subtopic": "OSI model and layer functions",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "Which Data Link sublayer controls access to the transmission medium?",
+            "options": {
+                "A": "LLC",
+                "B": "MAC",
+                "C": "IP",
+                "D": "RPC"
+            },
+            "correct_answer": "B",
+            "explanation": "The Media Access Control sublayer handles MAC addressing and access to a shared transmission medium.",
+            "exam_fact": "Data Link is commonly divided into LLC and MAC."
+        },
+        {
+            "question_id": "IT02_CORE_007",
+            "subtopic_id": "IT_02_01",
+            "subtopic": "OSI model and layer functions",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "Dialog control and synchronization checkpoints are functions of which OSI layer?",
+            "options": {
+                "A": "Session layer",
+                "B": "Presentation layer",
+                "C": "Transport layer",
+                "D": "Application layer"
+            },
+            "correct_answer": "A",
+            "explanation": "The Session layer establishes, manages and terminates dialogs and can provide synchronization.",
+            "exam_fact": "Session is OSI Layer 5."
+        },
+        {
+            "question_id": "IT02_CORE_008",
+            "subtopic_id": "IT_02_01",
+            "subtopic": "OSI model and layer functions",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which OSI layer transmits raw bits through a communication medium?",
+            "options": {
+                "A": "Physical layer",
+                "B": "Data Link layer",
+                "C": "Network layer",
+                "D": "Transport layer"
+            },
+            "correct_answer": "A",
+            "explanation": "The Physical layer defines electrical, optical, mechanical and signaling aspects of bit transmission.",
+            "exam_fact": "The Physical-layer PDU is a bit."
+        },
+        {
+            "question_id": "IT02_CORE_009",
+            "subtopic_id": "IT_02_02",
+            "subtopic": "TCP/IP model and OSI mapping",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which OSI layers are combined into the TCP/IP Application layer?",
+            "options": {
+                "A": "Application, Presentation and Session",
+                "B": "Presentation, Session and Transport",
+                "C": "Transport, Network and Data Link",
+                "D": "Network, Data Link and Physical"
+            },
+            "correct_answer": "A",
+            "explanation": "The TCP/IP Application layer includes the functions of the OSI Application, Presentation and Session layers.",
+            "exam_fact": "OSI Layers 7, 6 and 5 map to the TCP/IP Application layer."
+        },
+        {
+            "question_id": "IT02_CORE_010",
+            "subtopic_id": "IT_02_02",
+            "subtopic": "TCP/IP model and OSI mapping",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "The TCP/IP Internet layer corresponds most closely to which OSI layer?",
+            "options": {
+                "A": "Transport layer",
+                "B": "Network layer",
+                "C": "Data Link layer",
+                "D": "Session layer"
+            },
+            "correct_answer": "B",
+            "explanation": "The TCP/IP Internet layer and OSI Network layer both handle logical addressing and routing.",
+            "exam_fact": "IP and ICMP operate at the Internet or Network layer."
+        },
+        {
+            "question_id": "IT02_CORE_011",
+            "subtopic_id": "IT_02_02",
+            "subtopic": "TCP/IP model and OSI mapping",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "Which statement correctly distinguishes the OSI and TCP/IP models?",
+            "options": {
+                "A": "OSI is a four-layer practical protocol suite",
+                "B": "TCP/IP has separate Session and Presentation layers",
+                "C": "OSI is a seven-layer reference model, while TCP/IP is a practical protocol suite",
+                "D": "TCP/IP does not contain a Transport layer"
+            },
+            "correct_answer": "C",
+            "explanation": "OSI is primarily a conceptual seven-layer reference model, while TCP/IP is the practical suite underlying Internet communication.",
+            "exam_fact": "TCP/IP is commonly represented using four layers."
+        },
+        {
+            "question_id": "IT02_CORE_012",
+            "subtopic_id": "IT_02_02",
+            "subtopic": "TCP/IP model and OSI mapping",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Ethernet and Wi-Fi belong primarily to which TCP/IP layer?",
+            "options": {
+                "A": "Application",
+                "B": "Transport",
+                "C": "Internet",
+                "D": "Network Access"
+            },
+            "correct_answer": "D",
+            "explanation": "The TCP/IP Network Access layer covers the functions of the OSI Data Link and Physical layers.",
+            "exam_fact": "Ethernet and Wi-Fi provide local-link access."
+        },
+        {
+            "question_id": "IT02_CORE_013",
+            "subtopic_id": "IT_02_03",
+            "subtopic": "Network devices and their layers",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which device regenerates weakened signals without examining MAC or IP addresses?",
+            "options": {
+                "A": "Router",
+                "B": "Repeater",
+                "C": "Bridge",
+                "D": "Gateway"
+            },
+            "correct_answer": "B",
+            "explanation": "A repeater operates at the Physical layer and regenerates signals.",
+            "exam_fact": "A repeater is a Layer 1 device."
+        },
+        {
+            "question_id": "IT02_CORE_014",
+            "subtopic_id": "IT_02_03",
+            "subtopic": "Network devices and their layers",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "A standard Layer-2 switch forwards frames primarily using which information?",
+            "options": {
+                "A": "Destination IP address",
+                "B": "Destination port number",
+                "C": "Destination MAC address",
+                "D": "URL"
+            },
+            "correct_answer": "C",
+            "explanation": "A Layer-2 switch consults its MAC address table to forward frames.",
+            "exam_fact": "A switch learns source MAC addresses and forwards using destination MAC addresses."
+        },
+        {
+            "question_id": "IT02_CORE_015",
+            "subtopic_id": "IT_02_03",
+            "subtopic": "Network devices and their layers",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which device normally separates broadcast domains?",
+            "options": {
+                "A": "Hub",
+                "B": "Repeater",
+                "C": "Router",
+                "D": "Bridge"
+            },
+            "correct_answer": "C",
+            "explanation": "A router does not forward Layer-2 broadcasts between its interfaces by default.",
+            "exam_fact": "Each router interface belongs to a separate broadcast domain."
+        },
+        {
+            "question_id": "IT02_CORE_016",
+            "subtopic_id": "IT_02_03",
+            "subtopic": "Network devices and their layers",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "A 24-port switch with one device connected to every port creates how many collision domains?",
+            "options": {
+                "A": "1",
+                "B": "2",
+                "C": "12",
+                "D": "24"
+            },
+            "correct_answer": "D",
+            "explanation": "Each switch port forms a separate collision domain.",
+            "exam_fact": "A switch divides collision domains on a per-port basis."
+        },
+        {
+            "question_id": "IT02_CORE_017",
+            "subtopic_id": "IT_02_03",
+            "subtopic": "Network devices and their layers",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "When a switch receives an unknown unicast frame, what does it normally do?",
+            "options": {
+                "A": "Drops it immediately",
+                "B": "Sends it only to the default gateway",
+                "C": "Floods it through relevant ports except the incoming port",
+                "D": "Changes it into a broadcast IP packet"
+            },
+            "correct_answer": "C",
+            "explanation": "If the destination MAC is unknown, the switch floods the frame within the relevant VLAN except through the receiving port.",
+            "exam_fact": "Unknown unicast frames are flooded."
+        },
+        {
+            "question_id": "IT02_CORE_018",
+            "subtopic_id": "IT_02_03",
+            "subtopic": "Network devices and their layers",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "Which device is primarily used to connect networks that use dissimilar protocols or architectures?",
+            "options": {
+                "A": "Hub",
+                "B": "Gateway",
+                "C": "Repeater",
+                "D": "NIC"
+            },
+            "correct_answer": "B",
+            "explanation": "A gateway can perform protocol conversion between dissimilar systems and may operate across multiple layers.",
+            "exam_fact": "A gateway is more than a simple Layer-3 forwarding device."
+        },
+        {
+            "question_id": "IT02_CORE_019",
+            "subtopic_id": "IT_02_03",
+            "subtopic": "Network devices and their layers",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "A proxy server primarily operates at which OSI layer?",
+            "options": {
+                "A": "Physical",
+                "B": "Data Link",
+                "C": "Network",
+                "D": "Application"
+            },
+            "correct_answer": "D",
+            "explanation": "A proxy intermediates application requests and therefore primarily functions at the Application layer.",
+            "exam_fact": "Examples include HTTP proxies and application gateways."
+        },
+        {
+            "question_id": "IT02_CORE_020",
+            "subtopic_id": "IT_02_03",
+            "subtopic": "Network devices and their layers",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "Which statement about VLANs is correct?",
+            "options": {
+                "A": "Every VLAN is a separate collision domain only",
+                "B": "A VLAN creates a separate logical broadcast domain",
+                "C": "VLANs can be created only by routers",
+                "D": "Devices in different VLANs communicate without Layer-3 routing"
+            },
+            "correct_answer": "B",
+            "explanation": "A VLAN logically divides a switch into separate broadcast domains. Inter-VLAN communication requires routing.",
+            "exam_fact": "A router or Layer-3 switch is required for inter-VLAN communication."
+        },
+        {
+            "question_id": "IT02_CORE_021",
+            "subtopic_id": "IT_02_04",
+            "subtopic": "TCP versus UDP",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which characteristic belongs to TCP but not inherently to UDP?",
+            "options": {
+                "A": "Connectionless communication",
+                "B": "Ordered reliable delivery",
+                "C": "Eight-byte header",
+                "D": "Broadcast support"
+            },
+            "correct_answer": "B",
+            "explanation": "TCP provides acknowledgments, retransmission and ordered delivery. UDP does not inherently provide these mechanisms.",
+            "exam_fact": "TCP is connection-oriented and reliable."
+        },
+        {
+            "question_id": "IT02_CORE_022",
+            "subtopic_id": "IT_02_04",
+            "subtopic": "TCP versus UDP",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "What is the size of the standard UDP header?",
+            "options": {
+                "A": "4 bytes",
+                "B": "8 bytes",
+                "C": "16 bytes",
+                "D": "20 bytes"
+            },
+            "correct_answer": "B",
+            "explanation": "A UDP header contains source port, destination port, length and checksum fields, each of two bytes.",
+            "exam_fact": "UDP header size is fixed at 8 bytes."
+        },
+        {
+            "question_id": "IT02_CORE_023",
+            "subtopic_id": "IT_02_04",
+            "subtopic": "TCP versus UDP",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "What is the minimum size of a TCP header?",
+            "options": {
+                "A": "8 bytes",
+                "B": "12 bytes",
+                "C": "20 bytes",
+                "D": "32 bytes"
+            },
+            "correct_answer": "C",
+            "explanation": "A TCP header without options is 20 bytes.",
+            "exam_fact": "TCP options can make the header larger than 20 bytes."
+        },
+        {
+            "question_id": "IT02_CORE_024",
+            "subtopic_id": "IT_02_04",
+            "subtopic": "TCP versus UDP",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which sequence represents the TCP three-way handshake?",
+            "options": {
+                "A": "ACK, SYN, FIN",
+                "B": "SYN, SYN-ACK, ACK",
+                "C": "FIN, ACK, SYN",
+                "D": "SYN, ACK, FIN"
+            },
+            "correct_answer": "B",
+            "explanation": "A client sends SYN, the server responds with SYN-ACK and the client completes the handshake with ACK.",
+            "exam_fact": "TCP connection establishment uses three messages."
+        },
+        {
+            "question_id": "IT02_CORE_025",
+            "subtopic_id": "IT_02_04",
+            "subtopic": "TCP versus UDP",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "Which application is generally the best match for UDP?",
+            "options": {
+                "A": "A file transfer requiring guaranteed delivery",
+                "B": "A remote shell requiring ordered commands",
+                "C": "A real-time voice call that prioritizes low delay",
+                "D": "A database transaction requiring retransmission"
+            },
+            "correct_answer": "C",
+            "explanation": "Real-time voice commonly prioritizes low latency and can tolerate some loss, making UDP suitable.",
+            "exam_fact": "UDP is common in real-time streaming, voice and simple request-response services."
+        },
+        {
+            "question_id": "IT02_CORE_026",
+            "subtopic_id": "IT_02_04",
+            "subtopic": "TCP versus UDP",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "Which TCP mechanism prevents a fast sender from overwhelming a slow receiver?",
+            "options": {
+                "A": "Routing table",
+                "B": "Sliding-window flow control",
+                "C": "ARP cache",
+                "D": "Frequency division"
+            },
+            "correct_answer": "B",
+            "explanation": "TCP uses receiver-advertised windows to regulate how much unacknowledged data may be sent.",
+            "exam_fact": "Flow control protects the receiver."
+        },
+        {
+            "question_id": "IT02_CORE_027",
+            "subtopic_id": "IT_02_04",
+            "subtopic": "TCP versus UDP",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "Which sequence is normally associated with an orderly TCP connection termination?",
+            "options": {
+                "A": "SYN, SYN-ACK, ACK",
+                "B": "FIN, ACK, FIN, ACK",
+                "C": "ACK, ACK, SYN, FIN",
+                "D": "RST, SYN, ACK, FIN"
+            },
+            "correct_answer": "B",
+            "explanation": "Each direction of a full-duplex TCP connection is normally closed separately using FIN and ACK exchanges.",
+            "exam_fact": "A normal TCP close commonly requires four segments."
+        },
+        {
+            "question_id": "IT02_CORE_028",
+            "subtopic_id": "IT_02_05",
+            "subtopic": "Application protocols",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which protocol is used for secure remote login and normally uses TCP port 22?",
+            "options": {
+                "A": "Telnet",
+                "B": "SSH",
+                "C": "TFTP",
+                "D": "SNMP"
+            },
+            "correct_answer": "B",
+            "explanation": "SSH provides encrypted remote login, tunnelling and command execution over TCP port 22.",
+            "exam_fact": "SSH securely replaces Telnet."
+        },
+        {
+            "question_id": "IT02_CORE_029",
+            "subtopic_id": "IT_02_05",
+            "subtopic": "Application protocols",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "Which statement correctly distinguishes SFTP from FTPS?",
+            "options": {
+                "A": "SFTP uses UDP, while FTPS uses ICMP",
+                "B": "SFTP operates through SSH, while FTPS is FTP protected by TLS",
+                "C": "SFTP and FTPS are two names for TFTP",
+                "D": "SFTP uses port 80, while FTPS uses port 53"
+            },
+            "correct_answer": "B",
+            "explanation": "SFTP is the SSH File Transfer Protocol, whereas FTPS extends FTP with TLS protection.",
+            "exam_fact": "SFTP is not simply FTP over SSH."
+        },
+        {
+            "question_id": "IT02_CORE_030",
+            "subtopic_id": "IT_02_05",
+            "subtopic": "Application protocols",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which protocol is primarily used to send and relay email?",
+            "options": {
+                "A": "SMTP",
+                "B": "POP3",
+                "C": "IMAP",
+                "D": "ARP"
+            },
+            "correct_answer": "A",
+            "explanation": "SMTP is used to submit, send and relay email messages.",
+            "exam_fact": "POP3 and IMAP are used to retrieve or synchronize email."
+        },
+        {
+            "question_id": "IT02_CORE_031",
+            "subtopic_id": "IT_02_05",
+            "subtopic": "Application protocols",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "Which protocol is more suitable for synchronizing server-side mailboxes across multiple devices?",
+            "options": {
+                "A": "IMAP",
+                "B": "TFTP",
+                "C": "ARP",
+                "D": "ICMP"
+            },
+            "correct_answer": "A",
+            "explanation": "IMAP maintains mailbox state and folders on the server, making it suitable for multiple devices.",
+            "exam_fact": "IMAP normally uses TCP port 143 or secure port 993."
+        },
+        {
+            "question_id": "IT02_CORE_032",
+            "subtopic_id": "IT_02_05",
+            "subtopic": "Application protocols",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which protocol synchronizes clocks over a network?",
+            "options": {
+                "A": "NTP",
+                "B": "LDAP",
+                "C": "SMB",
+                "D": "RDP"
+            },
+            "correct_answer": "A",
+            "explanation": "Network Time Protocol synchronizes clocks and commonly uses UDP port 123.",
+            "exam_fact": "NTP uses UDP 123."
+        },
+        {
+            "question_id": "IT02_CORE_033",
+            "subtopic_id": "IT_02_05",
+            "subtopic": "Application protocols",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which protocol is commonly used to access directory services?",
+            "options": {
+                "A": "LDAP",
+                "B": "RTP",
+                "C": "HTTP",
+                "D": "NTP"
+            },
+            "correct_answer": "A",
+            "explanation": "LDAP is used for querying and modifying directory services.",
+            "exam_fact": "LDAP commonly uses port 389; LDAPS uses 636."
+        },
+        {
+            "question_id": "IT02_CORE_034",
+            "subtopic_id": "IT_02_05",
+            "subtopic": "Application protocols",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "Which pair is most directly associated with initiating and carrying real-time multimedia sessions?",
+            "options": {
+                "A": "SIP and RTP",
+                "B": "ARP and ICMP",
+                "C": "POP3 and SMTP",
+                "D": "FTP and TFTP"
+            },
+            "correct_answer": "A",
+            "explanation": "SIP commonly establishes and manages multimedia sessions, while RTP carries real-time audio or video.",
+            "exam_fact": "Session signaling and media transport are separate functions."
+        },
+        {
+            "question_id": "IT02_CORE_035",
+            "subtopic_id": "IT_02_06",
+            "subtopic": "DNS, DHCP, ARP, ICMP, SNMP and SSH",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which DNS record maps a hostname to an IPv4 address?",
+            "options": {
+                "A": "AAAA",
+                "B": "MX",
+                "C": "A",
+                "D": "PTR"
+            },
+            "correct_answer": "C",
+            "explanation": "An A record maps a hostname to an IPv4 address.",
+            "exam_fact": "AAAA maps a hostname to an IPv6 address."
+        },
+        {
+            "question_id": "IT02_CORE_036",
+            "subtopic_id": "IT_02_06",
+            "subtopic": "DNS, DHCP, ARP, ICMP, SNMP and SSH",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which DNS record identifies the mail server responsible for a domain?",
+            "options": {
+                "A": "NS",
+                "B": "MX",
+                "C": "PTR",
+                "D": "CNAME"
+            },
+            "correct_answer": "B",
+            "explanation": "An MX record identifies mail-exchange servers for a domain.",
+            "exam_fact": "MX stands for Mail Exchange."
+        },
+        {
+            "question_id": "IT02_CORE_037",
+            "subtopic_id": "IT_02_06",
+            "subtopic": "DNS, DHCP, ARP, ICMP, SNMP and SSH",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "Which DNS record is used for reverse lookup from an IP address to a hostname?",
+            "options": {
+                "A": "PTR",
+                "B": "TXT",
+                "C": "SOA",
+                "D": "MX"
+            },
+            "correct_answer": "A",
+            "explanation": "PTR records are used in reverse DNS zones to map addresses to hostnames.",
+            "exam_fact": "PTR means pointer record."
+        },
+        {
+            "question_id": "IT02_CORE_038",
+            "subtopic_id": "IT_02_06",
+            "subtopic": "DNS, DHCP, ARP, ICMP, SNMP and SSH",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "Which statement about DNS transport is correct?",
+            "options": {
+                "A": "DNS uses only TCP",
+                "B": "DNS uses only UDP",
+                "C": "DNS commonly uses UDP for queries and can use TCP when required",
+                "D": "DNS uses ICMP and has no port number"
+            },
+            "correct_answer": "C",
+            "explanation": "DNS commonly uses UDP port 53 for standard queries and TCP port 53 for cases such as zone transfer or responses requiring TCP.",
+            "exam_fact": "DNS is not UDP-only."
+        },
+        {
+            "question_id": "IT02_CORE_039",
+            "subtopic_id": "IT_02_06",
+            "subtopic": "DNS, DHCP, ARP, ICMP, SNMP and SSH",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "What is the correct DHCP DORA sequence?",
+            "options": {
+                "A": "Discover, Offer, Request, Acknowledge",
+                "B": "Discover, Request, Offer, Acknowledge",
+                "C": "Request, Offer, Discover, Acknowledge",
+                "D": "Offer, Discover, Acknowledge, Request"
+            },
+            "correct_answer": "A",
+            "explanation": "A client discovers servers, receives an offer, requests the configuration and receives an acknowledgment.",
+            "exam_fact": "DORA is a high-frequency DHCP exam fact."
+        },
+        {
+            "question_id": "IT02_CORE_040",
+            "subtopic_id": "IT_02_06",
+            "subtopic": "DNS, DHCP, ARP, ICMP, SNMP and SSH",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which UDP ports are used by the DHCP server and client respectively?",
+            "options": {
+                "A": "53 and 54",
+                "B": "67 and 68",
+                "C": "68 and 69",
+                "D": "161 and 162"
+            },
+            "correct_answer": "B",
+            "explanation": "The DHCP server listens on UDP port 67 and the DHCP client uses UDP port 68.",
+            "exam_fact": "Server 67, client 68."
+        },
+        {
+            "question_id": "IT02_CORE_041",
+            "subtopic_id": "IT_02_06",
+            "subtopic": "DNS, DHCP, ARP, ICMP, SNMP and SSH",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "ARP is used to determine which value on a local IPv4 network?",
+            "options": {
+                "A": "Port number from a process name",
+                "B": "MAC address from an IPv4 address",
+                "C": "Domain name from a URL",
+                "D": "IPv6 address from a MAC address"
+            },
+            "correct_answer": "B",
+            "explanation": "ARP resolves a local IPv4 address to its corresponding MAC address.",
+            "exam_fact": "IPv6 uses Neighbor Discovery rather than ARP."
+        },
+        {
+            "question_id": "IT02_CORE_042",
+            "subtopic_id": "IT_02_06",
+            "subtopic": "DNS, DHCP, ARP, ICMP, SNMP and SSH",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "When sending an Ethernet frame to a host on a remote network, which MAC address does the sender normally use?",
+            "options": {
+                "A": "The remote host's MAC address",
+                "B": "The DNS server's MAC address",
+                "C": "The default gateway's MAC address",
+                "D": "The Ethernet broadcast address in every case"
+            },
+            "correct_answer": "C",
+            "explanation": "For an off-subnet destination, the sender sends the local frame to its default gateway.",
+            "exam_fact": "MAC addresses provide local-link delivery and are not routed end-to-end."
+        },
+        {
+            "question_id": "IT02_CORE_043",
+            "subtopic_id": "IT_02_06",
+            "subtopic": "DNS, DHCP, ARP, ICMP, SNMP and SSH",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which protocol carries Echo Request and Echo Reply messages used by ping?",
+            "options": {
+                "A": "ICMP",
+                "B": "ARP",
+                "C": "TCP",
+                "D": "SNMP"
+            },
+            "correct_answer": "A",
+            "explanation": "Ping uses ICMP Echo Request and Echo Reply messages.",
+            "exam_fact": "ICMP does not use TCP or UDP port numbers."
+        },
+        {
+            "question_id": "IT02_CORE_044",
+            "subtopic_id": "IT_02_06",
+            "subtopic": "DNS, DHCP, ARP, ICMP, SNMP and SSH",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "Traceroute discovers intermediate hops primarily by manipulating which IP field?",
+            "options": {
+                "A": "Port number",
+                "B": "TTL or hop limit",
+                "C": "MAC address",
+                "D": "Frame Check Sequence"
+            },
+            "correct_answer": "B",
+            "explanation": "Traceroute sends probes with increasing TTL or hop-limit values and observes expiration responses from routers.",
+            "exam_fact": "An expired IPv4 TTL commonly causes an ICMP Time Exceeded response."
+        },
+        {
+            "question_id": "IT02_CORE_045",
+            "subtopic_id": "IT_02_06",
+            "subtopic": "DNS, DHCP, ARP, ICMP, SNMP and SSH",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which ports are associated with SNMP queries and traps respectively?",
+            "options": {
+                "A": "67 and 68",
+                "B": "80 and 443",
+                "C": "161 and 162",
+                "D": "20 and 21"
+            },
+            "correct_answer": "C",
+            "explanation": "SNMP queries normally use UDP 161 and traps use UDP 162.",
+            "exam_fact": "Remember 161 for management queries and 162 for alerts."
+        },
+        {
+            "question_id": "IT02_CORE_046",
+            "subtopic_id": "IT_02_06",
+            "subtopic": "DNS, DHCP, ARP, ICMP, SNMP and SSH",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "In SNMP, what is an MIB?",
+            "options": {
+                "A": "A table of transport ports",
+                "B": "A structured collection of managed objects",
+                "C": "A wireless encryption algorithm",
+                "D": "A packet-switching method"
+            },
+            "correct_answer": "B",
+            "explanation": "A Management Information Base organizes the objects that can be monitored or managed.",
+            "exam_fact": "Each managed object can be identified using an OID."
+        },
+        {
+            "question_id": "IT02_CORE_047",
+            "subtopic_id": "IT_02_07",
+            "subtopic": "Common port numbers",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which service normally uses TCP port 443?",
+            "options": {
+                "A": "HTTP",
+                "B": "HTTPS",
+                "C": "SSH",
+                "D": "SMTP"
+            },
+            "correct_answer": "B",
+            "explanation": "HTTPS normally uses TCP port 443.",
+            "exam_fact": "HTTP uses TCP 80; HTTPS uses TCP 443."
+        },
+        {
+            "question_id": "IT02_CORE_048",
+            "subtopic_id": "IT_02_07",
+            "subtopic": "Common port numbers",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which port is used by Telnet by default?",
+            "options": {
+                "A": "21",
+                "B": "22",
+                "C": "23",
+                "D": "25"
+            },
+            "correct_answer": "C",
+            "explanation": "Telnet uses TCP port 23 and sends data without modern transport encryption.",
+            "exam_fact": "SSH 22 and Telnet 23 are a common comparison pair."
+        },
+        {
+            "question_id": "IT02_CORE_049",
+            "subtopic_id": "IT_02_07",
+            "subtopic": "Common port numbers",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which service commonly uses TCP port 110?",
+            "options": {
+                "A": "POP3",
+                "B": "IMAP",
+                "C": "SMTP",
+                "D": "LDAP"
+            },
+            "correct_answer": "A",
+            "explanation": "POP3 normally uses TCP port 110.",
+            "exam_fact": "Secure POP3 uses TCP port 995."
+        },
+        {
+            "question_id": "IT02_CORE_050",
+            "subtopic_id": "IT_02_07",
+            "subtopic": "Common port numbers",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which service normally uses TCP port 143?",
+            "options": {
+                "A": "NTP",
+                "B": "IMAP",
+                "C": "SNMP",
+                "D": "SMB"
+            },
+            "correct_answer": "B",
+            "explanation": "IMAP normally uses TCP port 143.",
+            "exam_fact": "Secure IMAP uses TCP port 993."
+        },
+        {
+            "question_id": "IT02_CORE_051",
+            "subtopic_id": "IT_02_07",
+            "subtopic": "Common port numbers",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "Which port is commonly used for authenticated SMTP message submission by a mail client?",
+            "options": {
+                "A": "25",
+                "B": "53",
+                "C": "587",
+                "D": "995"
+            },
+            "correct_answer": "C",
+            "explanation": "TCP port 587 is commonly used for client SMTP submission.",
+            "exam_fact": "Port 25 is traditionally associated with SMTP relay."
+        },
+        {
+            "question_id": "IT02_CORE_052",
+            "subtopic_id": "IT_02_07",
+            "subtopic": "Common port numbers",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "TFTP normally uses which port and transport protocol?",
+            "options": {
+                "A": "TCP 20",
+                "B": "TCP 21",
+                "C": "UDP 69",
+                "D": "UDP 80"
+            },
+            "correct_answer": "C",
+            "explanation": "Trivial File Transfer Protocol uses UDP port 69.",
+            "exam_fact": "TFTP is simpler than FTP and lacks FTP's authentication and feature set."
+        },
+        {
+            "question_id": "IT02_CORE_053",
+            "subtopic_id": "IT_02_07",
+            "subtopic": "Common port numbers",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which port is normally used by SMB/CIFS for direct hosting?",
+            "options": {
+                "A": "389",
+                "B": "443",
+                "C": "445",
+                "D": "514"
+            },
+            "correct_answer": "C",
+            "explanation": "SMB commonly uses TCP port 445 for file and printer sharing.",
+            "exam_fact": "Port 445 is frequently tested in security and networking questions."
+        },
+        {
+            "question_id": "IT02_CORE_054",
+            "subtopic_id": "IT_02_07",
+            "subtopic": "Common port numbers",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which service normally uses UDP port 123?",
+            "options": {
+                "A": "NTP",
+                "B": "DNS",
+                "C": "DHCP client",
+                "D": "SNMP trap"
+            },
+            "correct_answer": "A",
+            "explanation": "NTP normally uses UDP port 123.",
+            "exam_fact": "NTP synchronizes network clocks."
+        },
+        {
+            "question_id": "IT02_CORE_055",
+            "subtopic_id": "IT_02_07",
+            "subtopic": "Common port numbers",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which service normally uses TCP port 3389?",
+            "options": {
+                "A": "RDP",
+                "B": "LDAP",
+                "C": "MySQL",
+                "D": "Syslog"
+            },
+            "correct_answer": "A",
+            "explanation": "Remote Desktop Protocol commonly uses port 3389.",
+            "exam_fact": "RDP commonly uses TCP and UDP port 3389."
+        },
+        {
+            "question_id": "IT02_CORE_056",
+            "subtopic_id": "IT_02_07",
+            "subtopic": "Common port numbers",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "Which correctly matches a database service with its default port?",
+            "options": {
+                "A": "MySQL - 1433",
+                "B": "PostgreSQL - 5432",
+                "C": "Oracle listener - 3306",
+                "D": "Microsoft SQL Server - 1521"
+            },
+            "correct_answer": "B",
+            "explanation": "PostgreSQL commonly uses TCP port 5432. MySQL uses 3306, Microsoft SQL Server uses 1433 and the Oracle listener commonly uses 1521.",
+            "exam_fact": "SQL Server 1433, Oracle 1521, MySQL 3306 and PostgreSQL 5432."
+        },
+        {
+            "question_id": "IT02_CORE_057",
+            "subtopic_id": "IT_02_11",
+            "subtopic": "LAN, MAN, WAN and VPN",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "A network covering a city or metropolitan region is generally classified as which type?",
+            "options": {
+                "A": "PAN",
+                "B": "LAN",
+                "C": "MAN",
+                "D": "WAN"
+            },
+            "correct_answer": "C",
+            "explanation": "A Metropolitan Area Network covers a city or a similar metropolitan area.",
+            "exam_fact": "LAN is local, MAN is metropolitan and WAN covers a large geographical area."
+        },
+        {
+            "question_id": "IT02_CORE_058",
+            "subtopic_id": "IT_02_11",
+            "subtopic": "LAN, MAN, WAN and VPN",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "A Bluetooth connection between a phone and wireless earphones is an example of which network type?",
+            "options": {
+                "A": "PAN",
+                "B": "MAN",
+                "C": "WAN",
+                "D": "CAN"
+            },
+            "correct_answer": "A",
+            "explanation": "A Personal Area Network covers a very short range around an individual.",
+            "exam_fact": "Bluetooth is commonly associated with PAN or WPAN."
+        },
+        {
+            "question_id": "IT02_CORE_059",
+            "subtopic_id": "IT_02_11",
+            "subtopic": "LAN, MAN, WAN and VPN",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "Which VPN type most directly connects two branch-office networks through an untrusted network?",
+            "options": {
+                "A": "Remote-access VPN",
+                "B": "Site-to-site VPN",
+                "C": "Personal-area VPN",
+                "D": "Loopback VPN"
+            },
+            "correct_answer": "B",
+            "explanation": "A site-to-site VPN establishes a protected connection between two organizational networks.",
+            "exam_fact": "Remote-access VPN connects an individual user; site-to-site VPN connects networks."
+        },
+        {
+            "question_id": "IT02_CORE_060",
+            "subtopic_id": "IT_02_11",
+            "subtopic": "LAN, MAN, WAN and VPN",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "Which statement about a VPN is correct?",
+            "options": {
+                "A": "It automatically removes malware from every endpoint",
+                "B": "It can provide an encrypted tunnel over a shared network",
+                "C": "It guarantees that every application is secure",
+                "D": "It operates only on physically private cables"
+            },
+            "correct_answer": "B",
+            "explanation": "A VPN can provide authentication, integrity and encryption through a logical tunnel over a shared or untrusted network.",
+            "exam_fact": "A VPN protects communication but does not automatically secure compromised endpoints."
+        },
+        {
+            "question_id": "IT02_CORE_061",
+            "subtopic_id": "IT_02_12",
+            "subtopic": "Topologies and transmission media",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "In which topology is every device normally connected to a central networking device?",
+            "options": {
+                "A": "Bus",
+                "B": "Ring",
+                "C": "Star",
+                "D": "Full mesh"
+            },
+            "correct_answer": "C",
+            "explanation": "In a star topology, all devices have individual links to a central device such as a switch.",
+            "exam_fact": "A central-device failure can affect the entire star network."
+        },
+        {
+            "question_id": "IT02_CORE_062",
+            "subtopic_id": "IT_02_12",
+            "subtopic": "Topologies and transmission media",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "How many point-to-point links are required for a full-mesh network containing 8 devices?",
+            "options": {
+                "A": "16",
+                "B": "24",
+                "C": "28",
+                "D": "64"
+            },
+            "correct_answer": "C",
+            "explanation": "A full mesh requires n(n-1)/2 links. For 8 devices, 8 x 7 / 2 equals 28.",
+            "exam_fact": "Full-mesh links equal n(n-1)/2."
+        },
+        {
+            "question_id": "IT02_CORE_063",
+            "subtopic_id": "IT_02_12",
+            "subtopic": "Topologies and transmission media",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which topology uses one shared backbone cable?",
+            "options": {
+                "A": "Bus",
+                "B": "Star",
+                "C": "Mesh",
+                "D": "Tree"
+            },
+            "correct_answer": "A",
+            "explanation": "A bus topology connects devices to a common backbone cable.",
+            "exam_fact": "Failure of the main backbone can disrupt a bus network."
+        },
+        {
+            "question_id": "IT02_CORE_064",
+            "subtopic_id": "IT_02_12",
+            "subtopic": "Topologies and transmission media",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which transmission medium is immune to electromagnetic interference?",
+            "options": {
+                "A": "Unshielded twisted pair",
+                "B": "Coaxial cable",
+                "C": "Optical fibre",
+                "D": "Microwave"
+            },
+            "correct_answer": "C",
+            "explanation": "Optical fibre carries light instead of electrical signals and is immune to electromagnetic interference.",
+            "exam_fact": "Fibre provides high bandwidth and supports long-distance transmission."
+        },
+        {
+            "question_id": "IT02_CORE_065",
+            "subtopic_id": "IT_02_12",
+            "subtopic": "Topologies and transmission media",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "Which statement correctly compares STP with UTP cable?",
+            "options": {
+                "A": "STP has additional shielding against interference",
+                "B": "UTP always supports greater distances than fibre",
+                "C": "STP carries light instead of electrical signals",
+                "D": "UTP is immune to electromagnetic interference"
+            },
+            "correct_answer": "A",
+            "explanation": "Shielded Twisted Pair includes metallic shielding that provides better protection from electromagnetic interference.",
+            "exam_fact": "UTP is generally cheaper and easier to install than STP."
+        },
+        {
+            "question_id": "IT02_CORE_066",
+            "subtopic_id": "IT_02_12",
+            "subtopic": "Topologies and transmission media",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "Which feature is most closely associated with single-mode fibre?",
+            "options": {
+                "A": "Larger core and greater modal dispersion",
+                "B": "Smaller core and longer-distance transmission",
+                "C": "Transmission through electrical current",
+                "D": "Lower distance than twisted-pair cable in every case"
+            },
+            "correct_answer": "B",
+            "explanation": "Single-mode fibre has a small core and low modal dispersion, making it suitable for long distances.",
+            "exam_fact": "Multimode fibre has a larger core and is commonly used for shorter distances."
+        },
+        {
+            "question_id": "IT02_CORE_067",
+            "subtopic_id": "IT_02_12",
+            "subtopic": "Topologies and transmission media",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which unguided medium is generally directional and requires line-of-sight communication?",
+            "options": {
+                "A": "Microwave",
+                "B": "Twisted pair",
+                "C": "Coaxial cable",
+                "D": "Optical fibre"
+            },
+            "correct_answer": "A",
+            "explanation": "Terrestrial microwave communication is directional and generally requires line of sight.",
+            "exam_fact": "Microwave is an unguided transmission medium."
+        },
+        {
+            "question_id": "IT02_CORE_068",
+            "subtopic_id": "IT_02_12",
+            "subtopic": "Topologies and transmission media",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "Which communication medium offers very broad geographical coverage but generally has comparatively high propagation delay?",
+            "options": {
+                "A": "Infrared",
+                "B": "Satellite",
+                "C": "UTP",
+                "D": "NFC"
+            },
+            "correct_answer": "B",
+            "explanation": "Satellite communication provides broad coverage, but the long signal path creates relatively high latency.",
+            "exam_fact": "Geostationary satellite links have especially noticeable propagation delay."
+        },
+        {
+            "question_id": "IT02_CORE_069",
+            "subtopic_id": "IT_02_13",
+            "subtopic": "Switching, multiplexing and communication modes",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which switching technique reserves a dedicated end-to-end path before data transfer?",
+            "options": {
+                "A": "Packet switching",
+                "B": "Circuit switching",
+                "C": "Message switching",
+                "D": "Statistical multiplexing"
+            },
+            "correct_answer": "B",
+            "explanation": "Circuit switching establishes a dedicated path and reserves resources before communication.",
+            "exam_fact": "Traditional telephone networks are commonly associated with circuit switching."
+        },
+        {
+            "question_id": "IT02_CORE_070",
+            "subtopic_id": "IT_02_13",
+            "subtopic": "Switching, multiplexing and communication modes",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which switching technique is used by IP networks and divides data into independently handled units?",
+            "options": {
+                "A": "Circuit switching",
+                "B": "Packet switching",
+                "C": "Frequency switching",
+                "D": "Code switching"
+            },
+            "correct_answer": "B",
+            "explanation": "Packet switching divides data into packets that share communication links.",
+            "exam_fact": "The Internet is based primarily on packet switching."
+        },
+        {
+            "question_id": "IT02_CORE_071",
+            "subtopic_id": "IT_02_13",
+            "subtopic": "Switching, multiplexing and communication modes",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "Which statement describes datagram packet switching?",
+            "options": {
+                "A": "A dedicated physical path is always reserved",
+                "B": "Every packet may be routed independently",
+                "C": "The complete message is stored at every intermediate node before forwarding",
+                "D": "All packets must use a permanent circuit"
+            },
+            "correct_answer": "B",
+            "explanation": "In a datagram network, packets are handled independently and may follow different routes.",
+            "exam_fact": "Datagram packets may arrive out of order."
+        },
+        {
+            "question_id": "IT02_CORE_072",
+            "subtopic_id": "IT_02_13",
+            "subtopic": "Switching, multiplexing and communication modes",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which multiplexing method separates multiple signals by assigning different frequency bands?",
+            "options": {
+                "A": "TDM",
+                "B": "FDM",
+                "C": "WDM",
+                "D": "CDMA"
+            },
+            "correct_answer": "B",
+            "explanation": "Frequency Division Multiplexing divides available bandwidth into separate frequency bands.",
+            "exam_fact": "FDM separates users by frequency."
+        },
+        {
+            "question_id": "IT02_CORE_073",
+            "subtopic_id": "IT_02_13",
+            "subtopic": "Switching, multiplexing and communication modes",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which multiplexing technique assigns different time slots to signals?",
+            "options": {
+                "A": "TDM",
+                "B": "FDM",
+                "C": "WDM",
+                "D": "CRC"
+            },
+            "correct_answer": "A",
+            "explanation": "Time Division Multiplexing allows multiple signals to share a link through different time slots.",
+            "exam_fact": "TDM separates users by time."
+        },
+        {
+            "question_id": "IT02_CORE_074",
+            "subtopic_id": "IT_02_13",
+            "subtopic": "Switching, multiplexing and communication modes",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which multiplexing method carries several optical signals through different wavelengths?",
+            "options": {
+                "A": "FDM",
+                "B": "TDM",
+                "C": "WDM",
+                "D": "CSMA"
+            },
+            "correct_answer": "C",
+            "explanation": "Wavelength Division Multiplexing uses distinct light wavelengths over optical fibre.",
+            "exam_fact": "WDM is the optical-fibre counterpart of frequency-based multiplexing."
+        },
+        {
+            "question_id": "IT02_CORE_075",
+            "subtopic_id": "IT_02_13",
+            "subtopic": "Switching, multiplexing and communication modes",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "A walkie-talkie is an example of which communication mode?",
+            "options": {
+                "A": "Simplex",
+                "B": "Half-duplex",
+                "C": "Full-duplex",
+                "D": "Parallel duplex"
+            },
+            "correct_answer": "B",
+            "explanation": "A walkie-talkie allows both sides to transmit, but only one side can transmit at a time.",
+            "exam_fact": "Half-duplex supports both directions, one at a time."
+        },
+        {
+            "question_id": "IT02_CORE_076",
+            "subtopic_id": "IT_02_13",
+            "subtopic": "Switching, multiplexing and communication modes",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which communication mode allows simultaneous data transmission in both directions?",
+            "options": {
+                "A": "Simplex",
+                "B": "Half-duplex",
+                "C": "Full-duplex",
+                "D": "Asynchronous simplex"
+            },
+            "correct_answer": "C",
+            "explanation": "Full-duplex permits both endpoints to transmit at the same time.",
+            "exam_fact": "Telephone calls and modern switched Ethernet are full-duplex examples."
+        },
+        {
+            "question_id": "IT02_CORE_077",
+            "subtopic_id": "IT_02_13",
+            "subtopic": "Switching, multiplexing and communication modes",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "Which statement correctly describes asynchronous transmission?",
+            "options": {
+                "A": "It always requires a dedicated circuit",
+                "B": "It commonly uses start and stop bits for individual units",
+                "C": "It sends several bits through separate wires simultaneously",
+                "D": "It cannot contain gaps between transmissions"
+            },
+            "correct_answer": "B",
+            "explanation": "Asynchronous transmission commonly identifies individual characters using start and stop bits and permits gaps.",
+            "exam_fact": "Synchronous transmission commonly sends data in coordinated blocks or frames."
+        },
+        {
+            "question_id": "IT02_CORE_078",
+            "subtopic_id": "IT_02_13",
+            "subtopic": "Switching, multiplexing and communication modes",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "Which statement correctly compares serial and parallel transmission?",
+            "options": {
+                "A": "Serial transmission sends multiple bits simultaneously over multiple lines",
+                "B": "Parallel transmission always performs better over long distances",
+                "C": "Serial transmission uses fewer communication lines and has fewer skew problems",
+                "D": "Parallel transmission uses only one communication line"
+            },
+            "correct_answer": "C",
+            "explanation": "Serial transmission sends bits sequentially and generally avoids the inter-line timing skew experienced by parallel transmission.",
+            "exam_fact": "Modern long-distance communication commonly uses serial transmission."
+        },
+        {
+            "question_id": "IT02_CORE_079",
+            "subtopic_id": "IT_02_14",
+            "subtopic": "Error detection, flow control and wireless basics",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which method is particularly effective for detecting burst errors?",
+            "options": {
+                "A": "Simple parity",
+                "B": "CRC",
+                "C": "Stop-and-Wait",
+                "D": "FDM"
+            },
+            "correct_answer": "B",
+            "explanation": "Cyclic Redundancy Check provides strong burst-error detection using polynomial division.",
+            "exam_fact": "Ethernet uses a CRC-based Frame Check Sequence."
+        },
+        {
+            "question_id": "IT02_CORE_080",
+            "subtopic_id": "IT_02_14",
+            "subtopic": "Error detection, flow control and wireless basics",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "What is a key limitation of a single parity bit?",
+            "options": {
+                "A": "It cannot detect any odd number of errors",
+                "B": "It may fail to detect an even number of bit errors",
+                "C": "It always corrects two-bit errors",
+                "D": "It requires an IP address"
+            },
+            "correct_answer": "B",
+            "explanation": "Simple parity detects any odd number of bit changes but can miss an even number of changed bits.",
+            "exam_fact": "Simple parity detects errors but does not correct them."
+        },
+        {
+            "question_id": "IT02_CORE_081",
+            "subtopic_id": "IT_02_14",
+            "subtopic": "Error detection, flow control and wireless basics",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "For 4 data bits, how many redundant bits are required by the standard Hamming-code condition?",
+            "options": {
+                "A": "1",
+                "B": "2",
+                "C": "3",
+                "D": "4"
+            },
+            "correct_answer": "C",
+            "explanation": "The condition is 2^r >= m+r+1. For m=4, r=3 gives 8 >= 8.",
+            "exam_fact": "Hamming parity bits occupy positions 1, 2, 4, 8 and so on."
+        },
+        {
+            "question_id": "IT02_CORE_082",
+            "subtopic_id": "IT_02_14",
+            "subtopic": "Error detection, flow control and wireless basics",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "What does SECDED provide?",
+            "options": {
+                "A": "Single-error correction and double-error detection",
+                "B": "Single-error detection and double-error correction",
+                "C": "Simultaneous encryption and compression",
+                "D": "Selective routing and congestion detection"
+            },
+            "correct_answer": "A",
+            "explanation": "SECDED stands for Single Error Correction, Double Error Detection.",
+            "exam_fact": "An extended Hamming code can provide SECDED."
+        },
+        {
+            "question_id": "IT02_CORE_083",
+            "subtopic_id": "IT_02_14",
+            "subtopic": "Error detection, flow control and wireless basics",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "What is the primary purpose of flow control?",
+            "options": {
+                "A": "To protect a slow receiver from a fast sender",
+                "B": "To select the shortest path between networks",
+                "C": "To map IP addresses to domain names",
+                "D": "To assign different frequencies to users"
+            },
+            "correct_answer": "A",
+            "explanation": "Flow control regulates the sender so that the receiver's buffers are not overwhelmed.",
+            "exam_fact": "Flow control protects the receiver; congestion control protects the network."
+        },
+        {
+            "question_id": "IT02_CORE_084",
+            "subtopic_id": "IT_02_14",
+            "subtopic": "Error detection, flow control and wireless basics",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Why is Stop-and-Wait inefficient on a link with a large propagation delay?",
+            "options": {
+                "A": "It cannot detect transmission errors",
+                "B": "The sender remains idle while waiting for each acknowledgment",
+                "C": "It sends all frames at the same time",
+                "D": "It requires multiple frequency channels"
+            },
+            "correct_answer": "B",
+            "explanation": "Only one frame is outstanding, so the sender spends substantial time waiting for acknowledgments on long-delay links.",
+            "exam_fact": "Sliding-window protocols improve link utilization."
+        },
+        {
+            "question_id": "IT02_CORE_085",
+            "subtopic_id": "IT_02_14",
+            "subtopic": "Error detection, flow control and wireless basics",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "In Go-Back-N ARQ, what happens after a frame is lost?",
+            "options": {
+                "A": "Only the lost frame is retransmitted in every case",
+                "B": "The lost frame and subsequent outstanding frames are retransmitted",
+                "C": "The receiver permanently closes the connection",
+                "D": "All previously acknowledged frames are retransmitted"
+            },
+            "correct_answer": "B",
+            "explanation": "Go-Back-N retransmits from the missing or erroneous frame onward among outstanding frames.",
+            "exam_fact": "Go-Back-N normally uses a receiver window of one."
+        },
+        {
+            "question_id": "IT02_CORE_086",
+            "subtopic_id": "IT_02_14",
+            "subtopic": "Error detection, flow control and wireless basics",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "Which ARQ method buffers correctly received out-of-order frames and retransmits only missing frames?",
+            "options": {
+                "A": "Stop-and-Wait",
+                "B": "Go-Back-N",
+                "C": "Selective Repeat",
+                "D": "Pure ALOHA"
+            },
+            "correct_answer": "C",
+            "explanation": "Selective Repeat accepts and buffers valid out-of-order frames and retransmits only specific missing or damaged frames.",
+            "exam_fact": "Selective Repeat is more efficient but more complex than Go-Back-N."
+        },
+        {
+            "question_id": "IT02_CORE_087",
+            "subtopic_id": "IT_02_14",
+            "subtopic": "Error detection, flow control and wireless basics",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "With a 4-bit sequence-number field, what is the maximum sender-window size for Go-Back-N?",
+            "options": {
+                "A": "4",
+                "B": "8",
+                "C": "15",
+                "D": "16"
+            },
+            "correct_answer": "C",
+            "explanation": "The maximum Go-Back-N sender window is 2^m - 1. For m=4, it is 16-1, or 15.",
+            "exam_fact": "Go-Back-N maximum sender window equals 2^m-1."
+        },
+        {
+            "question_id": "IT02_CORE_088",
+            "subtopic_id": "IT_02_14",
+            "subtopic": "Error detection, flow control and wireless basics",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "With a 4-bit sequence-number field, what is the maximum Selective Repeat window size?",
+            "options": {
+                "A": "4",
+                "B": "8",
+                "C": "15",
+                "D": "16"
+            },
+            "correct_answer": "B",
+            "explanation": "The maximum Selective Repeat window is 2^(m-1). For m=4, it is 8.",
+            "exam_fact": "Selective Repeat uses at most half of the sequence-number space."
+        },
+        {
+            "question_id": "IT02_CORE_089",
+            "subtopic_id": "IT_02_14",
+            "subtopic": "Error detection, flow control and wireless basics",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which access method is associated with traditional shared half-duplex Ethernet?",
+            "options": {
+                "A": "CSMA/CA",
+                "B": "CSMA/CD",
+                "C": "Token bucket",
+                "D": "WDM"
+            },
+            "correct_answer": "B",
+            "explanation": "CSMA/CD listens for the carrier and detects collisions during transmission in shared half-duplex Ethernet.",
+            "exam_fact": "Modern full-duplex switched Ethernet does not normally use CSMA/CD."
+        },
+        {
+            "question_id": "IT02_CORE_090",
+            "subtopic_id": "IT_02_14",
+            "subtopic": "Error detection, flow control and wireless basics",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which access method is associated with IEEE 802.11 wireless LANs?",
+            "options": {
+                "A": "CSMA/CA",
+                "B": "CSMA/CD",
+                "C": "Circuit switching",
+                "D": "FDM only"
+            },
+            "correct_answer": "A",
+            "explanation": "Wireless LANs use collision avoidance because stations cannot reliably detect collisions while transmitting.",
+            "exam_fact": "IEEE 802.11 uses CSMA/CA."
+        },
+        {
+            "question_id": "IT02_CORE_091",
+            "subtopic_id": "IT_02_14",
+            "subtopic": "Error detection, flow control and wireless basics",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "What is the maximum theoretical efficiency of Slotted ALOHA?",
+            "options": {
+                "A": "Approximately 18.4%",
+                "B": "Approximately 25%",
+                "C": "Approximately 36.8%",
+                "D": "Approximately 50%"
+            },
+            "correct_answer": "C",
+            "explanation": "Slotted ALOHA has a maximum theoretical efficiency of approximately 1/e, or 36.8%.",
+            "exam_fact": "Pure ALOHA is approximately 18.4%; Slotted ALOHA is approximately 36.8%."
+        },
+        {
+            "question_id": "IT02_CORE_092",
+            "subtopic_id": "IT_02_14",
+            "subtopic": "Error detection, flow control and wireless basics",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which IEEE standard is associated with Ethernet?",
+            "options": {
+                "A": "802.3",
+                "B": "802.11",
+                "C": "802.15",
+                "D": "802.16"
+            },
+            "correct_answer": "A",
+            "explanation": "IEEE 802.3 defines Ethernet technologies.",
+            "exam_fact": "IEEE 802.11 defines wireless LAN technologies."
+        },
+        {
+            "question_id": "IT02_CORE_093",
+            "subtopic_id": "IT_02_14",
+            "subtopic": "Error detection, flow control and wireless basics",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which IEEE standard is associated with wireless LANs?",
+            "options": {
+                "A": "802.3",
+                "B": "802.11",
+                "C": "802.15",
+                "D": "802.16"
+            },
+            "correct_answer": "B",
+            "explanation": "IEEE 802.11 defines wireless LAN or Wi-Fi technologies.",
+            "exam_fact": "802.3 is Ethernet; 802.11 is WLAN."
+        },
+        {
+            "question_id": "IT02_CORE_094",
+            "subtopic_id": "IT_02_14",
+            "subtopic": "Error detection, flow control and wireless basics",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "Which Wi-Fi standard introduced broad use of MIMO and can operate in both 2.4 GHz and 5 GHz bands?",
+            "options": {
+                "A": "802.11a",
+                "B": "802.11b",
+                "C": "802.11g",
+                "D": "802.11n"
+            },
+            "correct_answer": "D",
+            "explanation": "IEEE 802.11n supports operation in 2.4 GHz and 5 GHz bands and introduced broad MIMO use.",
+            "exam_fact": "802.11n is commonly associated with MIMO."
+        },
+        {
+            "question_id": "IT02_CORE_095",
+            "subtopic_id": "IT_02_14",
+            "subtopic": "Error detection, flow control and wireless basics",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "Which wireless-security mechanism is obsolete and uses RC4?",
+            "options": {
+                "A": "WEP",
+                "B": "WPA2",
+                "C": "WPA3",
+                "D": "AES-CCMP"
+            },
+            "correct_answer": "A",
+            "explanation": "WEP uses RC4 and contains serious design weaknesses, making it insecure.",
+            "exam_fact": "WPA2 commonly uses AES-based CCMP."
+        },
+        {
+            "question_id": "IT02_CORE_096",
+            "subtopic_id": "IT_02_14",
+            "subtopic": "Error detection, flow control and wireless basics",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "What does SSID identify?",
+            "options": {
+                "A": "The name of a wireless network",
+                "B": "The IP address of a DNS server",
+                "C": "The port number of an access point",
+                "D": "The Ethernet error-detection field"
+            },
+            "correct_answer": "A",
+            "explanation": "The Service Set Identifier is the name used to identify a wireless network.",
+            "exam_fact": "BSSID generally identifies a particular access-point radio using a MAC-like identifier."
+        },
+        {
+            "question_id": "IT02_CORE_097",
+            "subtopic_id": "IT_02_14",
+            "subtopic": "Error detection, flow control and wireless basics",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "In which wireless mode do stations communicate through an access point?",
+            "options": {
+                "A": "Ad hoc mode",
+                "B": "Infrastructure mode",
+                "C": "Simplex mode",
+                "D": "Loopback mode"
+            },
+            "correct_answer": "B",
+            "explanation": "In infrastructure mode, wireless stations communicate through an access point.",
+            "exam_fact": "In ad hoc mode, stations communicate directly without an access point."
+        },
+        {
+            "question_id": "IT02_CORE_098",
+            "subtopic_id": "IT_02_14",
+            "subtopic": "Error detection, flow control and wireless basics",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question": "What is the length of a standard MAC address?",
+            "options": {
+                "A": "16 bits",
+                "B": "32 bits",
+                "C": "48 bits",
+                "D": "128 bits"
+            },
+            "correct_answer": "C",
+            "explanation": "A standard MAC address is 48 bits long and is represented using 12 hexadecimal digits.",
+            "exam_fact": "The Ethernet broadcast MAC address is FF:FF:FF:FF:FF:FF."
+        },
+        {
+            "question_id": "IT02_CORE_099",
+            "subtopic_id": "IT_02_14",
+            "subtopic": "Error detection, flow control and wireless basics",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "What is the standard Ethernet payload range?",
+            "options": {
+                "A": "8 to 512 bytes",
+                "B": "20 to 1024 bytes",
+                "C": "46 to 1500 bytes",
+                "D": "64 to 1518 bytes"
+            },
+            "correct_answer": "C",
+            "explanation": "A standard Ethernet frame carries a payload of 46 to 1500 bytes.",
+            "exam_fact": "The standard Ethernet MTU is 1500 bytes; the frame size is normally 64 to 1518 bytes."
+        },
+        {
+            "question_id": "IT02_CORE_100",
+            "subtopic_id": "IT_02_14",
+            "subtopic": "Error detection, flow control and wireless basics",
+            "difficulty": "medium",
+            "question_type": "single_correct",
+            "question": "Which statement correctly distinguishes throughput from bandwidth?",
+            "options": {
+                "A": "Bandwidth is actual achieved speed, while throughput is theoretical capacity",
+                "B": "Bandwidth is theoretical capacity, while throughput is the actual achieved transfer rate",
+                "C": "Bandwidth and throughput always have identical values",
+                "D": "Throughput measures only propagation delay"
+            },
+            "correct_answer": "B",
+            "explanation": "Bandwidth describes the maximum theoretical channel capacity, while throughput measures the actual achieved transfer rate.",
+            "exam_fact": "Goodput measures useful application data delivered per unit time."
+        }
+    ],
+    "test_configuration": {
+        "scheduled_question_ids": {
+            "block_1": {
+                "question_range": "IT02_CORE_001 to IT02_CORE_030",
+                "questions": 30,
+                "time_minutes": 24
+            },
+            "block_2": {
+                "question_range": "IT02_CORE_031 to IT02_CORE_060",
+                "questions": 30,
+                "time_minutes": 24
+            },
+            "block_3": {
+                "question_range": "IT02_CORE_061 to IT02_CORE_090",
+                "questions": 30,
+                "time_minutes": 24
+            }
+        },
+        "repair_question_ids": [
+            "IT02_CORE_091",
+            "IT02_CORE_092",
+            "IT02_CORE_093",
+            "IT02_CORE_094",
+            "IT02_CORE_095",
+            "IT02_CORE_096",
+            "IT02_CORE_097",
+            "IT02_CORE_098",
+            "IT02_CORE_099",
+            "IT02_CORE_100"
+        ],
+        "completion_gate": [
+            "Attempt 90 scheduled questions in 72 minutes.",
+            "Map protocols and network devices to the correct layers.",
+            "Recall at least 15 common port numbers.",
+            "Differentiate TCP and UDP with suitable use cases.",
+            "Achieve at least 85 percent accuracy on direct network facts.",
+            "Review every wrong and guessed-correct response.",
+            "Update the error log and schedule spaced revision."
+        ]
+    },
+    "result_tracking_schema": {
+        "question_id": "string",
+        "selected_answer": "A|B|C|D|null",
+        "result": "correct|wrong|unattempted",
+        "marked_for_review": "boolean",
+        "guessed_correct": "boolean",
+        "confidence": "low|medium|high",
+        "time_seconds": "integer",
+        "error_type": "concept_gap|fact_recall_gap|confusion_pair|question_reading_error|overthinking|time_pressure_error|blind_guess|null",
+        "notes": "string"
+    }
+}

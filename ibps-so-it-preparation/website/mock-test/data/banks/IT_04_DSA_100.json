@@ -1,0 +1,1689 @@
+{
+    "question_bank_id": "IT_04_DSA_100",
+    "version": "1.0.0",
+    "plan_id": "IBPS_SO_IT_WEEK_1_2026",
+    "day_number": 5,
+    "date": "2026-08-10",
+    "exam": "IBPS SO IT Officer - Prelims",
+    "topic_id": "IT_04",
+    "topic": "Data Structures and Algorithms",
+    "total_questions": 100,
+    "default_test": {
+        "test_id": "W1_D5_DSA_MIXED",
+        "questions": 75,
+        "time_minutes": 60,
+        "minimum_questions_if_internship_is_heavy": 50,
+        "negative_marking": 0.25,
+        "accuracy_gate_percent": 80,
+        "blind_guessing_allowed": false
+    },
+    "instructions": [
+        "Attempt questions without checking the answer key.",
+        "Use marked_for_review when elimination is incomplete.",
+        "Record confidence as low, medium or high.",
+        "Review every wrong and guessed-correct response.",
+        "Questions 76 to 100 are stretch and retest questions."
+    ],
+    "questions": [
+        {
+            "id": "IT04_Q001",
+            "subtopic_id": "IT_04_01",
+            "subtopic": "Arrays",
+            "difficulty": "easy",
+            "type": "single_correct",
+            "question": "Which property primarily enables constant-time random access in an array?",
+            "options": {
+                "A": "Elements are connected through pointers",
+                "B": "Elements are stored in contiguous memory locations",
+                "C": "Elements are always sorted",
+                "D": "The array uses a hash function"
+            },
+            "answer": "B",
+            "explanation": "Contiguous storage and fixed element size allow an element address to be calculated directly from its index."
+        },
+        {
+            "id": "IT04_Q002",
+            "subtopic_id": "IT_04_01",
+            "subtopic": "Arrays",
+            "difficulty": "easy",
+            "type": "single_correct",
+            "question": "What is the worst-case time complexity of inserting an element at the beginning of an array containing n elements?",
+            "options": {
+                "A": "O(1)",
+                "B": "O(log n)",
+                "C": "O(n)",
+                "D": "O(n log n)"
+            },
+            "answer": "C",
+            "explanation": "Existing elements may need to be shifted one position to the right."
+        },
+        {
+            "id": "IT04_Q003",
+            "subtopic_id": "IT_04_01",
+            "subtopic": "Arrays",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "An integer array A starts at address 1000. Each integer occupies 4 bytes and indexing starts from 0. What is the address of A[7]?",
+            "options": {
+                "A": "1007",
+                "B": "1014",
+                "C": "1028",
+                "D": "1032"
+            },
+            "answer": "C",
+            "explanation": "Address = 1000 + 7 x 4 = 1028."
+        },
+        {
+            "id": "IT04_Q004",
+            "subtopic_id": "IT_04_01",
+            "subtopic": "Arrays",
+            "difficulty": "easy",
+            "type": "single_correct",
+            "question": "Which condition is essential for applying standard binary search to an array?",
+            "options": {
+                "A": "The array must contain distinct values",
+                "B": "The array must be sorted",
+                "C": "The array size must be a power of two",
+                "D": "The array must contain integers only"
+            },
+            "answer": "B",
+            "explanation": "Binary search relies on ordering to discard half of the search interval."
+        },
+        {
+            "id": "IT04_Q005",
+            "subtopic_id": "IT_04_01",
+            "subtopic": "Arrays",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "Which is a disadvantage of an array compared with a linked list?",
+            "options": {
+                "A": "Array elements cannot be accessed using an index",
+                "B": "Arrays always require pointers with every element",
+                "C": "Insertion in the middle may require shifting elements",
+                "D": "Arrays cannot store values of the same type"
+            },
+            "answer": "C",
+            "explanation": "Middle insertion can require moving all subsequent elements."
+        },
+        {
+            "id": "IT04_Q006",
+            "subtopic_id": "IT_04_01",
+            "subtopic": "Arrays",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "What is the time complexity of deleting the last element of a non-empty array when the current size is maintained separately?",
+            "options": {
+                "A": "O(1)",
+                "B": "O(log n)",
+                "C": "O(n)",
+                "D": "O(n squared)"
+            },
+            "answer": "A",
+            "explanation": "The logical size can be reduced directly without shifting other elements."
+        },
+        {
+            "id": "IT04_Q007",
+            "subtopic_id": "IT_04_01",
+            "subtopic": "Arrays",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "Which data structure generally provides better cache locality during sequential traversal?",
+            "options": {
+                "A": "Array",
+                "B": "Singly linked list",
+                "C": "Binary search tree",
+                "D": "Graph adjacency list"
+            },
+            "answer": "A",
+            "explanation": "Array elements are contiguous, so nearby elements are likely to be loaded into the same cache line."
+        },
+        {
+            "id": "IT04_Q008",
+            "subtopic_id": "IT_04_02",
+            "subtopic": "Linked Lists",
+            "difficulty": "easy",
+            "type": "single_correct",
+            "question": "What does each node of a singly linked list contain?",
+            "options": {
+                "A": "Data and a pointer to the next node",
+                "B": "Only data",
+                "C": "Data and pointers to every other node",
+                "D": "An array index and no pointer"
+            },
+            "answer": "A",
+            "explanation": "A singly linked-list node stores data and one link to its successor."
+        },
+        {
+            "id": "IT04_Q009",
+            "subtopic_id": "IT_04_02",
+            "subtopic": "Linked Lists",
+            "difficulty": "easy",
+            "type": "single_correct",
+            "question": "What is the time complexity of accessing the kth element of a singly linked list from its head?",
+            "options": {
+                "A": "O(1)",
+                "B": "O(log k)",
+                "C": "O(k)",
+                "D": "O(k log k)"
+            },
+            "answer": "C",
+            "explanation": "Nodes must be traversed sequentially from the head."
+        },
+        {
+            "id": "IT04_Q010",
+            "subtopic_id": "IT_04_02",
+            "subtopic": "Linked Lists",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "Insertion after a given node in a singly linked list takes:",
+            "options": {
+                "A": "O(1), if the node pointer is already available",
+                "B": "O(log n) in every case",
+                "C": "O(n) in every case",
+                "D": "O(n squared)"
+            },
+            "answer": "A",
+            "explanation": "Only a constant number of pointer updates is required when the node is known."
+        },
+        {
+            "id": "IT04_Q011",
+            "subtopic_id": "IT_04_02",
+            "subtopic": "Linked Lists",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "Which linked-list type permits direct traversal in both forward and backward directions?",
+            "options": {
+                "A": "Singly linked list",
+                "B": "Doubly linked list",
+                "C": "Header-only linked list",
+                "D": "Unrolled array"
+            },
+            "answer": "B",
+            "explanation": "Doubly linked-list nodes contain both previous and next links."
+        },
+        {
+            "id": "IT04_Q012",
+            "subtopic_id": "IT_04_02",
+            "subtopic": "Linked Lists",
+            "difficulty": "easy",
+            "type": "single_correct",
+            "question": "In a circular singly linked list, the next pointer of the last node points to:",
+            "options": {
+                "A": "NULL",
+                "B": "The first node",
+                "C": "The previous node",
+                "D": "Itself in every case"
+            },
+            "answer": "B",
+            "explanation": "The last node reconnects to the first node, forming a cycle."
+        },
+        {
+            "id": "IT04_Q013",
+            "subtopic_id": "IT_04_02",
+            "subtopic": "Linked Lists",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "Which statement about linked-list insertion is correct?",
+            "options": {
+                "A": "Insertion is always O(1), regardless of whether the position is known",
+                "B": "Insertion is O(1) after locating the required node, but locating it may take O(n)",
+                "C": "Insertion always requires shifting every node",
+                "D": "Insertion is possible only at the head"
+            },
+            "answer": "B",
+            "explanation": "Pointer modification is constant-time, but searching for the position can be linear."
+        },
+        {
+            "id": "IT04_Q014",
+            "subtopic_id": "IT_04_02",
+            "subtopic": "Linked Lists",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "Which additional memory overhead does a linked list have compared with a simple array?",
+            "options": {
+                "A": "Memory for links or pointers",
+                "B": "Memory for sorting every element",
+                "C": "A compulsory hash table",
+                "D": "A compulsory recursion stack"
+            },
+            "answer": "A",
+            "explanation": "Each node stores one or more links in addition to its data."
+        },
+        {
+            "id": "IT04_Q015",
+            "subtopic_id": "IT_04_03",
+            "subtopic": "Stacks",
+            "difficulty": "easy",
+            "type": "single_correct",
+            "question": "A stack follows which processing principle?",
+            "options": {
+                "A": "FIFO",
+                "B": "LIFO",
+                "C": "Priority only",
+                "D": "Random order"
+            },
+            "answer": "B",
+            "explanation": "The last element pushed is the first one popped."
+        },
+        {
+            "id": "IT04_Q016",
+            "subtopic_id": "IT_04_03",
+            "subtopic": "Stacks",
+            "difficulty": "easy",
+            "type": "single_correct",
+            "question": "Attempting to remove an element from an empty stack causes:",
+            "options": {
+                "A": "Overflow",
+                "B": "Underflow",
+                "C": "Collision",
+                "D": "Deadlock"
+            },
+            "answer": "B",
+            "explanation": "Stack underflow occurs when pop is performed on an empty stack."
+        },
+        {
+            "id": "IT04_Q017",
+            "subtopic_id": "IT_04_03",
+            "subtopic": "Stacks",
+            "difficulty": "easy",
+            "type": "single_correct",
+            "question": "Which data structure is directly used for managing recursive function calls?",
+            "options": {
+                "A": "Queue",
+                "B": "Stack",
+                "C": "Heap priority queue",
+                "D": "Hash table"
+            },
+            "answer": "B",
+            "explanation": "Activation records for nested function calls are maintained on the call stack."
+        },
+        {
+            "id": "IT04_Q018",
+            "subtopic_id": "IT_04_03",
+            "subtopic": "Stacks",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "Evaluate the postfix expression: 5 2 + 3 *",
+            "options": {
+                "A": "11",
+                "B": "15",
+                "C": "21",
+                "D": "25"
+            },
+            "answer": "C",
+            "explanation": "First compute 5 + 2 = 7, then 7 x 3 = 21."
+        },
+        {
+            "id": "IT04_Q019",
+            "subtopic_id": "IT_04_03",
+            "subtopic": "Stacks",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "Which application most naturally uses a stack?",
+            "options": {
+                "A": "Breadth-first graph traversal",
+                "B": "Printer job scheduling in arrival order",
+                "C": "Parentheses matching",
+                "D": "Round-robin scheduling"
+            },
+            "answer": "C",
+            "explanation": "Opening symbols are pushed, and matching closing symbols cause them to be popped."
+        },
+        {
+            "id": "IT04_Q020",
+            "subtopic_id": "IT_04_03",
+            "subtopic": "Stacks",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "The prefix form of A + B is:",
+            "options": {
+                "A": "A B +",
+                "B": "+ A B",
+                "C": "A + B",
+                "D": "B A +"
+            },
+            "answer": "B",
+            "explanation": "In prefix notation, the operator appears before its operands."
+        },
+        {
+            "id": "IT04_Q021",
+            "subtopic_id": "IT_04_03",
+            "subtopic": "Stacks",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "Starting with an empty stack, the operations push(10), push(20), pop(), push(30), and peek() are performed. What does peek return?",
+            "options": {
+                "A": "10",
+                "B": "20",
+                "C": "30",
+                "D": "The stack is empty"
+            },
+            "answer": "C",
+            "explanation": "20 is popped, after which 30 is pushed onto the top."
+        },
+        {
+            "id": "IT04_Q022",
+            "subtopic_id": "IT_04_04",
+            "subtopic": "Queues",
+            "difficulty": "easy",
+            "type": "single_correct",
+            "question": "A basic queue follows which principle?",
+            "options": {
+                "A": "LIFO",
+                "B": "FIFO",
+                "C": "Random selection",
+                "D": "Largest value first"
+            },
+            "answer": "B",
+            "explanation": "The first element inserted is the first element removed."
+        },
+        {
+            "id": "IT04_Q023",
+            "subtopic_id": "IT_04_04",
+            "subtopic": "Queues",
+            "difficulty": "easy",
+            "type": "single_correct",
+            "question": "In a standard queue, insertion and deletion normally occur at:",
+            "options": {
+                "A": "Front and front",
+                "B": "Rear and rear",
+                "C": "Rear and front",
+                "D": "Front and rear"
+            },
+            "answer": "C",
+            "explanation": "Enqueue inserts at the rear and dequeue removes from the front."
+        },
+        {
+            "id": "IT04_Q024",
+            "subtopic_id": "IT_04_04",
+            "subtopic": "Queues",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "What is the primary advantage of a circular queue over a simple linear array queue?",
+            "options": {
+                "A": "It always sorts its elements",
+                "B": "It reuses positions freed at the front",
+                "C": "It removes the need for a rear pointer",
+                "D": "It processes elements using LIFO"
+            },
+            "answer": "B",
+            "explanation": "Modulo-based wraparound allows vacant array slots to be reused."
+        },
+        {
+            "id": "IT04_Q025",
+            "subtopic_id": "IT_04_04",
+            "subtopic": "Queues",
+            "difficulty": "easy",
+            "type": "single_correct",
+            "question": "Which structure permits insertion and deletion at both ends?",
+            "options": {
+                "A": "Stack",
+                "B": "Deque",
+                "C": "Binary search tree",
+                "D": "Hash table"
+            },
+            "answer": "B",
+            "explanation": "A double-ended queue supports operations at both the front and rear."
+        },
+        {
+            "id": "IT04_Q026",
+            "subtopic_id": "IT_04_04",
+            "subtopic": "Queues",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "Which statement is correct about a priority queue?",
+            "options": {
+                "A": "It must always process elements in insertion order",
+                "B": "It processes elements according to priority",
+                "C": "It can be implemented only using a linked list",
+                "D": "It is identical to a stack"
+            },
+            "answer": "B",
+            "explanation": "Priority determines removal order; a heap is a common implementation."
+        },
+        {
+            "id": "IT04_Q027",
+            "subtopic_id": "IT_04_04",
+            "subtopic": "Queues",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "A queue initially contains 4, 8, 12 from front to rear. After one dequeue and enqueue(16), what is its order?",
+            "options": {
+                "A": "4, 8, 12, 16",
+                "B": "8, 12, 16",
+                "C": "16, 8, 12",
+                "D": "12, 8, 16"
+            },
+            "answer": "B",
+            "explanation": "4 is removed from the front and 16 is inserted at the rear."
+        },
+        {
+            "id": "IT04_Q028",
+            "subtopic_id": "IT_04_04",
+            "subtopic": "Queues",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "Which graph traversal uses a queue?",
+            "options": {
+                "A": "Depth-First Search",
+                "B": "Breadth-First Search",
+                "C": "Postorder traversal only",
+                "D": "Heap construction"
+            },
+            "answer": "B",
+            "explanation": "BFS maintains discovered vertices in a FIFO queue."
+        },
+        {
+            "id": "IT04_Q029",
+            "subtopic_id": "IT_04_05",
+            "subtopic": "Trees",
+            "difficulty": "easy",
+            "type": "single_correct",
+            "question": "A non-empty tree containing n nodes has how many edges?",
+            "options": {
+                "A": "n",
+                "B": "n - 1",
+                "C": "n + 1",
+                "D": "2n"
+            },
+            "answer": "B",
+            "explanation": "Every node except the root has exactly one incoming parent edge."
+        },
+        {
+            "id": "IT04_Q030",
+            "subtopic_id": "IT_04_05",
+            "subtopic": "Trees",
+            "difficulty": "easy",
+            "type": "single_correct",
+            "question": "A leaf node in a tree has:",
+            "options": {
+                "A": "No children",
+                "B": "Exactly one child",
+                "C": "Exactly two children",
+                "D": "No parent in every case"
+            },
+            "answer": "A",
+            "explanation": "A leaf is a node with degree zero."
+        },
+        {
+            "id": "IT04_Q031",
+            "subtopic_id": "IT_04_05",
+            "subtopic": "Trees",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "What is the maximum number of nodes at level 4 of a binary tree when the root is at level 0?",
+            "options": {
+                "A": "4",
+                "B": "8",
+                "C": "16",
+                "D": "31"
+            },
+            "answer": "C",
+            "explanation": "The maximum number at level i is 2 raised to i, so level 4 can contain 16 nodes."
+        },
+        {
+            "id": "IT04_Q032",
+            "subtopic_id": "IT_04_05",
+            "subtopic": "Trees",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "A perfect binary tree has height 3, with the root at height 0. What is its total number of nodes?",
+            "options": {
+                "A": "7",
+                "B": "8",
+                "C": "15",
+                "D": "16"
+            },
+            "answer": "C",
+            "explanation": "A perfect binary tree has 2 raised to h + 1 minus 1 nodes: 16 - 1 = 15."
+        },
+        {
+            "id": "IT04_Q033",
+            "subtopic_id": "IT_04_05",
+            "subtopic": "Trees",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "In a full or strict binary tree, every internal node has:",
+            "options": {
+                "A": "Exactly one child",
+                "B": "Exactly two children",
+                "C": "At most three children",
+                "D": "No children"
+            },
+            "answer": "B",
+            "explanation": "A full binary tree permits each node to have either zero or two children."
+        },
+        {
+            "id": "IT04_Q034",
+            "subtopic_id": "IT_04_05",
+            "subtopic": "Trees",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "Which definition best describes a complete binary tree?",
+            "options": {
+                "A": "Every node has exactly two children",
+                "B": "All levels are completely filled without exception",
+                "C": "All levels except possibly the last are full, and the last is filled from left to right",
+                "D": "Every left subtree is larger than its right subtree"
+            },
+            "answer": "C",
+            "explanation": "Completeness concerns level filling and left alignment at the last level."
+        },
+        {
+            "id": "IT04_Q035",
+            "subtopic_id": "IT_04_06",
+            "subtopic": "BST and Traversals",
+            "difficulty": "easy",
+            "type": "single_correct",
+            "question": "Which traversal of a standard Binary Search Tree produces keys in sorted order?",
+            "options": {
+                "A": "Preorder",
+                "B": "Inorder",
+                "C": "Postorder",
+                "D": "Level order"
+            },
+            "answer": "B",
+            "explanation": "Inorder visits the left subtree, root, and right subtree."
+        },
+        {
+            "id": "IT04_Q036",
+            "subtopic_id": "IT_04_06",
+            "subtopic": "BST and Traversals",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "What is the worst-case search complexity in an unbalanced Binary Search Tree?",
+            "options": {
+                "A": "O(1)",
+                "B": "O(log n)",
+                "C": "O(n)",
+                "D": "O(n log n)"
+            },
+            "answer": "C",
+            "explanation": "An unbalanced BST may become a linear chain."
+        },
+        {
+            "id": "IT04_Q037",
+            "subtopic_id": "IT_04_06",
+            "subtopic": "BST and Traversals",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "Consider a tree with root A; A has left child B and right child C; B has children D and E. What is its preorder traversal?",
+            "options": {
+                "A": "D B E A C",
+                "B": "D E B C A",
+                "C": "A B D E C",
+                "D": "A C B E D"
+            },
+            "answer": "C",
+            "explanation": "Preorder follows root, left subtree, and right subtree."
+        },
+        {
+            "id": "IT04_Q038",
+            "subtopic_id": "IT_04_06",
+            "subtopic": "BST and Traversals",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "For the same tree, what is its postorder traversal?",
+            "options": {
+                "A": "D E B C A",
+                "B": "A B D E C",
+                "C": "D B E A C",
+                "D": "B D E C A"
+            },
+            "answer": "A",
+            "explanation": "Postorder visits left subtree, right subtree, and then the root."
+        },
+        {
+            "id": "IT04_Q039",
+            "subtopic_id": "IT_04_06",
+            "subtopic": "BST and Traversals",
+            "difficulty": "easy",
+            "type": "single_correct",
+            "question": "Which data structure is normally used for level-order traversal of a tree?",
+            "options": {
+                "A": "Stack",
+                "B": "Queue",
+                "C": "Hash table only",
+                "D": "Binary heap only"
+            },
+            "answer": "B",
+            "explanation": "Level-order traversal is breadth-first and therefore uses a queue."
+        },
+        {
+            "id": "IT04_Q040",
+            "subtopic_id": "IT_04_06",
+            "subtopic": "BST and Traversals",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "When deleting a BST node with two children, it can be replaced by:",
+            "options": {
+                "A": "Any leaf from the tree",
+                "B": "Only the root",
+                "C": "Its inorder predecessor or inorder successor",
+                "D": "The deepest node regardless of key"
+            },
+            "answer": "C",
+            "explanation": "Either adjacent key in sorted order preserves the BST ordering when deletion is completed correctly."
+        },
+        {
+            "id": "IT04_Q041",
+            "subtopic_id": "IT_04_06",
+            "subtopic": "BST and Traversals",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "Keys 40, 20, 60, 10, 30 are inserted into an empty BST in this order. Which node is the right child of 20?",
+            "options": {
+                "A": "10",
+                "B": "30",
+                "C": "40",
+                "D": "60"
+            },
+            "answer": "B",
+            "explanation": "30 is greater than 20 but less than 40, so it becomes 20's right child."
+        },
+        {
+            "id": "IT04_Q042",
+            "subtopic_id": "IT_04_07",
+            "subtopic": "Heaps and AVL",
+            "difficulty": "easy",
+            "type": "single_correct",
+            "question": "A binary heap must be:",
+            "options": {
+                "A": "A complete binary tree",
+                "B": "A perfect BST",
+                "C": "A linked list",
+                "D": "A directed graph with cycles"
+            },
+            "answer": "A",
+            "explanation": "A binary heap combines the complete-tree shape property with a heap-order property."
+        },
+        {
+            "id": "IT04_Q043",
+            "subtopic_id": "IT_04_07",
+            "subtopic": "Heaps and AVL",
+            "difficulty": "easy",
+            "type": "single_correct",
+            "question": "In a max-heap, the root contains:",
+            "options": {
+                "A": "The minimum element",
+                "B": "The maximum element",
+                "C": "The median element",
+                "D": "The most recently inserted element in every case"
+            },
+            "answer": "B",
+            "explanation": "Every parent in a max-heap is at least as large as its children."
+        },
+        {
+            "id": "IT04_Q044",
+            "subtopic_id": "IT_04_07",
+            "subtopic": "Heaps and AVL",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "What is the time complexity of bottom-up heap construction from n elements?",
+            "options": {
+                "A": "O(1)",
+                "B": "O(log n)",
+                "C": "O(n)",
+                "D": "O(n log n)"
+            },
+            "answer": "C",
+            "explanation": "Bottom-up build-heap runs in linear time, despite individual heap adjustments being logarithmic."
+        },
+        {
+            "id": "IT04_Q045",
+            "subtopic_id": "IT_04_07",
+            "subtopic": "Heaps and AVL",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "For a zero-based heap array, what is the left-child index of a node at index i?",
+            "options": {
+                "A": "2i",
+                "B": "2i + 1",
+                "C": "2i + 2",
+                "D": "i divided by 2"
+            },
+            "answer": "B",
+            "explanation": "In zero-based representation, left = 2i + 1 and right = 2i + 2."
+        },
+        {
+            "id": "IT04_Q046",
+            "subtopic_id": "IT_04_07",
+            "subtopic": "Heaps and AVL",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "Which statement about a heap is correct?",
+            "options": {
+                "A": "Its inorder traversal is always sorted",
+                "B": "It guarantees ordering only between each parent and its children",
+                "C": "It is always a Binary Search Tree",
+                "D": "Every level can have arbitrary gaps"
+            },
+            "answer": "B",
+            "explanation": "Heap order is partial, and the complete-tree property prevents arbitrary gaps."
+        },
+        {
+            "id": "IT04_Q047",
+            "subtopic_id": "IT_04_07",
+            "subtopic": "Heaps and AVL",
+            "difficulty": "easy",
+            "type": "single_correct",
+            "question": "What are the valid balance-factor values for every node in an AVL tree?",
+            "options": {
+                "A": "Only 0",
+                "B": "-1, 0, or +1",
+                "C": "-2 through +2",
+                "D": "Any integer"
+            },
+            "answer": "B",
+            "explanation": "AVL trees maintain a left-right subtree height difference of at most one."
+        },
+        {
+            "id": "IT04_Q048",
+            "subtopic_id": "IT_04_07",
+            "subtopic": "Heaps and AVL",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "Which rotation corrects an LL imbalance in an AVL tree?",
+            "options": {
+                "A": "Left rotation",
+                "B": "Right rotation",
+                "C": "Left-right rotation",
+                "D": "Right-left rotation"
+            },
+            "answer": "B",
+            "explanation": "An LL imbalance is corrected using a single right rotation."
+        },
+        {
+            "id": "IT04_Q049",
+            "subtopic_id": "IT_04_07",
+            "subtopic": "Heaps and AVL",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "Which sequence of rotations corrects an LR imbalance?",
+            "options": {
+                "A": "Right rotation on child, then left rotation",
+                "B": "Left rotation on child, then right rotation",
+                "C": "Two left rotations",
+                "D": "Two right rotations"
+            },
+            "answer": "B",
+            "explanation": "The left child is first rotated left, followed by a right rotation at the imbalanced node."
+        },
+        {
+            "id": "IT04_Q050",
+            "subtopic_id": "IT_04_08",
+            "subtopic": "Graphs, BFS and DFS",
+            "difficulty": "easy",
+            "type": "single_correct",
+            "question": "Which graph representation is generally more space-efficient for a sparse graph?",
+            "options": {
+                "A": "Adjacency matrix",
+                "B": "Adjacency list",
+                "C": "Two-dimensional full table",
+                "D": "Complete edge matrix"
+            },
+            "answer": "B",
+            "explanation": "An adjacency list uses space proportional to vertices plus actual edges."
+        },
+        {
+            "id": "IT04_Q051",
+            "subtopic_id": "IT_04_08",
+            "subtopic": "Graphs, BFS and DFS",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "What is the space complexity of an adjacency matrix for a graph with V vertices?",
+            "options": {
+                "A": "O(V)",
+                "B": "O(E)",
+                "C": "O(V + E)",
+                "D": "O(V squared)"
+            },
+            "answer": "D",
+            "explanation": "The matrix contains V x V entries."
+        },
+        {
+            "id": "IT04_Q052",
+            "subtopic_id": "IT_04_08",
+            "subtopic": "Graphs, BFS and DFS",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "A simple undirected complete graph has 6 vertices. How many edges does it have?",
+            "options": {
+                "A": "6",
+                "B": "12",
+                "C": "15",
+                "D": "30"
+            },
+            "answer": "C",
+            "explanation": "The edge count is n(n - 1)/2 = 6 x 5/2 = 15."
+        },
+        {
+            "id": "IT04_Q053",
+            "subtopic_id": "IT_04_08",
+            "subtopic": "Graphs, BFS and DFS",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "In an undirected graph containing 9 edges, what is the sum of degrees of all vertices?",
+            "options": {
+                "A": "9",
+                "B": "18",
+                "C": "27",
+                "D": "81"
+            },
+            "answer": "B",
+            "explanation": "By the handshaking lemma, the degree sum equals twice the number of edges."
+        },
+        {
+            "id": "IT04_Q054",
+            "subtopic_id": "IT_04_08",
+            "subtopic": "Graphs, BFS and DFS",
+            "difficulty": "easy",
+            "type": "single_correct",
+            "question": "Which traversal finds a shortest path measured by number of edges in an unweighted graph?",
+            "options": {
+                "A": "DFS",
+                "B": "BFS",
+                "C": "Postorder",
+                "D": "Heap sort"
+            },
+            "answer": "B",
+            "explanation": "BFS discovers vertices in increasing distance from the source."
+        },
+        {
+            "id": "IT04_Q055",
+            "subtopic_id": "IT_04_08",
+            "subtopic": "Graphs, BFS and DFS",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "With an adjacency-list representation, the time complexity of BFS is:",
+            "options": {
+                "A": "O(1)",
+                "B": "O(log V)",
+                "C": "O(V + E)",
+                "D": "O(V squared) in all graphs"
+            },
+            "answer": "C",
+            "explanation": "Each vertex and edge is processed a constant number of times."
+        },
+        {
+            "id": "IT04_Q056",
+            "subtopic_id": "IT_04_08",
+            "subtopic": "Graphs, BFS and DFS",
+            "difficulty": "easy",
+            "type": "single_correct",
+            "question": "DFS is most directly implemented using:",
+            "options": {
+                "A": "A queue only",
+                "B": "A stack or recursion",
+                "C": "A min-heap only",
+                "D": "An array sorted in descending order"
+            },
+            "answer": "B",
+            "explanation": "Recursive DFS uses the call stack; iterative DFS uses an explicit stack."
+        },
+        {
+            "id": "IT04_Q057",
+            "subtopic_id": "IT_04_08",
+            "subtopic": "Graphs, BFS and DFS",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "Which statement is false?",
+            "options": {
+                "A": "BFS uses a queue",
+                "B": "DFS can use recursion",
+                "C": "DFS always finds the shortest path in an unweighted graph",
+                "D": "Both BFS and DFS can identify reachable vertices"
+            },
+            "answer": "C",
+            "explanation": "DFS does not generally guarantee a shortest path. BFS provides the minimum-edge path in an unweighted graph."
+        },
+        {
+            "id": "IT04_Q058",
+            "subtopic_id": "IT_04_08",
+            "subtopic": "Graphs, BFS and DFS",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "A graph in which every vertex is reachable from every other vertex is called:",
+            "options": {
+                "A": "Complete graph",
+                "B": "Connected graph",
+                "C": "Weighted graph",
+                "D": "Multigraph"
+            },
+            "answer": "B",
+            "explanation": "An undirected graph is connected when a path exists between every pair of vertices."
+        },
+        {
+            "id": "IT04_Q059",
+            "subtopic_id": "IT_04_09",
+            "subtopic": "Hashing",
+            "difficulty": "easy",
+            "type": "single_correct",
+            "question": "What is a collision in hashing?",
+            "options": {
+                "A": "Two keys map to the same table index",
+                "B": "A key is deleted twice",
+                "C": "The hash table becomes sorted",
+                "D": "Two tables have equal sizes"
+            },
+            "answer": "A",
+            "explanation": "A collision occurs when the hash function generates the same table location for different keys."
+        },
+        {
+            "id": "IT04_Q060",
+            "subtopic_id": "IT_04_09",
+            "subtopic": "Hashing",
+            "difficulty": "easy",
+            "type": "single_correct",
+            "question": "What is the average-case search complexity of a well-designed hash table?",
+            "options": {
+                "A": "O(1)",
+                "B": "O(log n)",
+                "C": "O(n)",
+                "D": "O(n squared)"
+            },
+            "answer": "A",
+            "explanation": "With a suitable hash function and controlled load factor, expected search time is constant."
+        },
+        {
+            "id": "IT04_Q061",
+            "subtopic_id": "IT_04_09",
+            "subtopic": "Hashing",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "The load factor of a hash table with n stored keys and m slots is:",
+            "options": {
+                "A": "m divided by n",
+                "B": "n divided by m",
+                "C": "n multiplied by m",
+                "D": "n minus m"
+            },
+            "answer": "B",
+            "explanation": "Load factor is the ratio of stored elements to available table slots."
+        },
+        {
+            "id": "IT04_Q062",
+            "subtopic_id": "IT_04_09",
+            "subtopic": "Hashing",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "Which collision-resolution technique stores multiple keys in a bucket or linked collection at the same table index?",
+            "options": {
+                "A": "Linear probing",
+                "B": "Quadratic probing",
+                "C": "Separate chaining",
+                "D": "Binary search"
+            },
+            "answer": "C",
+            "explanation": "Separate chaining associates each table position with a collection of entries."
+        },
+        {
+            "id": "IT04_Q063",
+            "subtopic_id": "IT_04_09",
+            "subtopic": "Hashing",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "Which technique examines successive table positions after a collision?",
+            "options": {
+                "A": "Separate chaining",
+                "B": "Linear probing",
+                "C": "Merge sorting",
+                "D": "Tree balancing"
+            },
+            "answer": "B",
+            "explanation": "Linear probing checks the next sequential positions until a suitable slot is found."
+        },
+        {
+            "id": "IT04_Q064",
+            "subtopic_id": "IT_04_09",
+            "subtopic": "Hashing",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "What is the worst-case search complexity in a hash table containing n keys?",
+            "options": {
+                "A": "O(1)",
+                "B": "O(log n)",
+                "C": "O(n)",
+                "D": "O(n log n)"
+            },
+            "answer": "C",
+            "explanation": "Severe collisions may require examining every stored key."
+        },
+        {
+            "id": "IT04_Q065",
+            "subtopic_id": "IT_04_09",
+            "subtopic": "Hashing",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "In an open-addressed hash table, why is deletion often marked using a special tombstone?",
+            "options": {
+                "A": "To preserve the probing sequence for later searches",
+                "B": "To sort the remaining keys",
+                "C": "To reduce the table size immediately",
+                "D": "To remove the need for a hash function"
+            },
+            "answer": "A",
+            "explanation": "Marking a slot as simply empty could incorrectly stop a search for a key placed later in the same probing sequence."
+        },
+        {
+            "id": "IT04_Q066",
+            "subtopic_id": "IT_04_10",
+            "subtopic": "Searching",
+            "difficulty": "easy",
+            "type": "single_correct",
+            "question": "What is the worst-case time complexity of linear search?",
+            "options": {
+                "A": "O(1)",
+                "B": "O(log n)",
+                "C": "O(n)",
+                "D": "O(n log n)"
+            },
+            "answer": "C",
+            "explanation": "The target may be absent or located at the final position."
+        },
+        {
+            "id": "IT04_Q067",
+            "subtopic_id": "IT_04_10",
+            "subtopic": "Searching",
+            "difficulty": "easy",
+            "type": "single_correct",
+            "question": "What is the worst-case time complexity of binary search on a sorted array?",
+            "options": {
+                "A": "O(1)",
+                "B": "O(log n)",
+                "C": "O(n)",
+                "D": "O(n squared)"
+            },
+            "answer": "B",
+            "explanation": "Each comparison reduces the remaining search interval by approximately half."
+        },
+        {
+            "id": "IT04_Q068",
+            "subtopic_id": "IT_04_10",
+            "subtopic": "Searching",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "Why is binary search generally less suitable for a singly linked list than for an array?",
+            "options": {
+                "A": "Linked lists cannot contain sorted values",
+                "B": "A linked list does not provide constant-time access to its middle element",
+                "C": "Binary search requires hashing",
+                "D": "Linked lists cannot be traversed"
+            },
+            "answer": "B",
+            "explanation": "Finding the middle node requires sequential traversal, eliminating the main random-access advantage."
+        },
+        {
+            "id": "IT04_Q069",
+            "subtopic_id": "IT_04_10",
+            "subtopic": "Searching",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "A successful linear search finds its target at the first position. What is the time complexity for that case?",
+            "options": {
+                "A": "O(1)",
+                "B": "O(log n)",
+                "C": "O(n)",
+                "D": "O(n squared)"
+            },
+            "answer": "A",
+            "explanation": "Only one comparison is required when the target is first."
+        },
+        {
+            "id": "IT04_Q070",
+            "subtopic_id": "IT_04_10",
+            "subtopic": "Searching",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "The recurrence T(n) = T(n/2) + O(1) corresponds most closely to:",
+            "options": {
+                "A": "Linear search",
+                "B": "Binary search",
+                "C": "Bubble sort",
+                "D": "Selection sort"
+            },
+            "answer": "B",
+            "explanation": "Binary search solves one subproblem of half the original size and performs constant additional work."
+        },
+        {
+            "id": "IT04_Q071",
+            "subtopic_id": "IT_04_11",
+            "subtopic": "Sorting",
+            "difficulty": "easy",
+            "type": "single_correct",
+            "question": "Which sorting algorithm repeatedly compares and swaps adjacent out-of-order elements?",
+            "options": {
+                "A": "Selection sort",
+                "B": "Bubble sort",
+                "C": "Merge sort",
+                "D": "Counting sort"
+            },
+            "answer": "B",
+            "explanation": "Bubble sort operates through repeated adjacent comparisons and exchanges."
+        },
+        {
+            "id": "IT04_Q072",
+            "subtopic_id": "IT_04_11",
+            "subtopic": "Sorting",
+            "difficulty": "easy",
+            "type": "single_correct",
+            "question": "Which sorting algorithm repeatedly selects the smallest remaining element and places it in its correct position?",
+            "options": {
+                "A": "Selection sort",
+                "B": "Insertion sort",
+                "C": "Quick sort",
+                "D": "Heap construction"
+            },
+            "answer": "A",
+            "explanation": "Selection sort selects the minimum from the unsorted portion during each pass."
+        },
+        {
+            "id": "IT04_Q073",
+            "subtopic_id": "IT_04_11",
+            "subtopic": "Sorting",
+            "difficulty": "easy",
+            "type": "single_correct",
+            "question": "Which sorting algorithm is usually suitable for small or nearly sorted input?",
+            "options": {
+                "A": "Insertion sort",
+                "B": "Selection sort only",
+                "C": "Counting sort in every case",
+                "D": "Heap sort only"
+            },
+            "answer": "A",
+            "explanation": "Insertion sort performs efficiently when elements require only small movements."
+        },
+        {
+            "id": "IT04_Q074",
+            "subtopic_id": "IT_04_11",
+            "subtopic": "Sorting",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "Which sorting algorithm has O(n log n) time in the best, average, and worst cases?",
+            "options": {
+                "A": "Standard quick sort",
+                "B": "Merge sort",
+                "C": "Selection sort",
+                "D": "Bubble sort"
+            },
+            "answer": "B",
+            "explanation": "Merge sort consistently divides the input and performs linear merging at each logarithmic level."
+        },
+        {
+            "id": "IT04_Q075",
+            "subtopic_id": "IT_04_11",
+            "subtopic": "Sorting",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "What is the worst-case time complexity of standard quick sort?",
+            "options": {
+                "A": "O(log n)",
+                "B": "O(n)",
+                "C": "O(n log n)",
+                "D": "O(n squared)"
+            },
+            "answer": "D",
+            "explanation": "Highly unbalanced partitions can lead to quadratic work."
+        },
+        {
+            "id": "IT04_Q076",
+            "subtopic_id": "IT_04_11",
+            "subtopic": "Sorting",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "Which sorting algorithm is not stable in its usual implementation?",
+            "options": {
+                "A": "Bubble sort",
+                "B": "Insertion sort",
+                "C": "Merge sort",
+                "D": "Selection sort"
+            },
+            "answer": "D",
+            "explanation": "Selection sort can move equal elements past one another during a minimum-element swap."
+        },
+        {
+            "id": "IT04_Q077",
+            "subtopic_id": "IT_04_11",
+            "subtopic": "Sorting",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "Which sorting algorithm is generally not in-place for its standard array implementation?",
+            "options": {
+                "A": "Insertion sort",
+                "B": "Selection sort",
+                "C": "Heap sort",
+                "D": "Merge sort"
+            },
+            "answer": "D",
+            "explanation": "Standard array merge sort requires auxiliary arrays for merging."
+        },
+        {
+            "id": "IT04_Q078",
+            "subtopic_id": "IT_04_11",
+            "subtopic": "Sorting",
+            "difficulty": "easy",
+            "type": "single_correct",
+            "question": "Which of the following is a non-comparison sorting algorithm?",
+            "options": {
+                "A": "Quick sort",
+                "B": "Merge sort",
+                "C": "Counting sort",
+                "D": "Heap sort"
+            },
+            "answer": "C",
+            "explanation": "Counting sort uses key frequencies rather than pairwise comparisons."
+        },
+        {
+            "id": "IT04_Q079",
+            "subtopic_id": "IT_04_11",
+            "subtopic": "Sorting",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "The time complexity of counting sort for n elements with key range k is:",
+            "options": {
+                "A": "O(log n)",
+                "B": "O(n)",
+                "C": "O(n log n)",
+                "D": "O(n + k)"
+            },
+            "answer": "D",
+            "explanation": "Counting sort processes both the input elements and the frequency range."
+        },
+        {
+            "id": "IT04_Q080",
+            "subtopic_id": "IT_04_11",
+            "subtopic": "Sorting",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "Which algorithm is commonly preferred for external sorting?",
+            "options": {
+                "A": "Merge sort",
+                "B": "Insertion sort",
+                "C": "Selection sort",
+                "D": "Linear search"
+            },
+            "answer": "A",
+            "explanation": "Merge sort supports efficient sequential merging of data chunks stored externally."
+        },
+        {
+            "id": "IT04_Q081",
+            "subtopic_id": "IT_04_11",
+            "subtopic": "Sorting",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "What does stability in a sorting algorithm mean?",
+            "options": {
+                "A": "The algorithm never uses extra memory",
+                "B": "Equal-key elements retain their original relative order",
+                "C": "The algorithm always runs in O(n log n)",
+                "D": "The input must already be partially sorted"
+            },
+            "answer": "B",
+            "explanation": "A stable sort preserves the relative order of records having equal sort keys."
+        },
+        {
+            "id": "IT04_Q082",
+            "subtopic_id": "IT_04_11",
+            "subtopic": "Sorting",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "Which sorting algorithm makes O(n squared) comparisons even when the input is already sorted in its standard implementation?",
+            "options": {
+                "A": "Optimized bubble sort",
+                "B": "Insertion sort",
+                "C": "Selection sort",
+                "D": "Merge sort"
+            },
+            "answer": "C",
+            "explanation": "Selection sort still scans the complete remaining unsorted portion during every pass."
+        },
+        {
+            "id": "IT04_Q083",
+            "subtopic_id": "IT_04_12",
+            "subtopic": "Big-O and Algorithmic Paradigms",
+            "difficulty": "easy",
+            "type": "single_correct",
+            "question": "Which asymptotic notation represents an upper bound?",
+            "options": {
+                "A": "Big-O",
+                "B": "Big-Omega",
+                "C": "Big-Theta only",
+                "D": "Sigma"
+            },
+            "answer": "A",
+            "explanation": "Big-O denotes an asymptotic upper bound."
+        },
+        {
+            "id": "IT04_Q084",
+            "subtopic_id": "IT_04_12",
+            "subtopic": "Big-O and Algorithmic Paradigms",
+            "difficulty": "easy",
+            "type": "single_correct",
+            "question": "Which asymptotic notation represents a tight bound?",
+            "options": {
+                "A": "Big-O",
+                "B": "Big-Omega",
+                "C": "Big-Theta",
+                "D": "Little index"
+            },
+            "answer": "C",
+            "explanation": "Big-Theta gives both asymptotic upper and lower bounds."
+        },
+        {
+            "id": "IT04_Q085",
+            "subtopic_id": "IT_04_12",
+            "subtopic": "Big-O and Algorithmic Paradigms",
+            "difficulty": "easy",
+            "type": "single_correct",
+            "question": "Which order correctly lists growth rates from lower to higher?",
+            "options": {
+                "A": "O(n), O(1), O(log n), O(n squared)",
+                "B": "O(1), O(log n), O(n), O(n log n)",
+                "C": "O(log n), O(1), O(n squared), O(n)",
+                "D": "O(n squared), O(n), O(log n), O(1)"
+            },
+            "answer": "B",
+            "explanation": "Constant growth is followed by logarithmic, linear, and linearithmic growth."
+        },
+        {
+            "id": "IT04_Q086",
+            "subtopic_id": "IT_04_12",
+            "subtopic": "Big-O and Algorithmic Paradigms",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "What is the time complexity of two independent nested loops, each running n times?",
+            "options": {
+                "A": "O(1)",
+                "B": "O(n)",
+                "C": "O(n log n)",
+                "D": "O(n squared)"
+            },
+            "answer": "D",
+            "explanation": "The inner operation executes n multiplied by n times."
+        },
+        {
+            "id": "IT04_Q087",
+            "subtopic_id": "IT_04_12",
+            "subtopic": "Big-O and Algorithmic Paradigms",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "A loop starts with i = 1 and repeatedly doubles i until i is at least n. Its time complexity is:",
+            "options": {
+                "A": "O(1)",
+                "B": "O(log n)",
+                "C": "O(n)",
+                "D": "O(n squared)"
+            },
+            "answer": "B",
+            "explanation": "The number of doublings required to reach n is logarithmic."
+        },
+        {
+            "id": "IT04_Q088",
+            "subtopic_id": "IT_04_12",
+            "subtopic": "Big-O and Algorithmic Paradigms",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "What is the complexity of a loop where the outer variable i runs from 1 to n and the inner loop runs from 1 to i?",
+            "options": {
+                "A": "O(n)",
+                "B": "O(n log n)",
+                "C": "O(n squared)",
+                "D": "O(2 raised to n)"
+            },
+            "answer": "C",
+            "explanation": "The total iterations are 1 + 2 + ... + n = n(n + 1)/2, which is O(n squared)."
+        },
+        {
+            "id": "IT04_Q089",
+            "subtopic_id": "IT_04_12",
+            "subtopic": "Big-O and Algorithmic Paradigms",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "Which algorithmic paradigm divides a problem into smaller independent subproblems, solves them, and combines their results?",
+            "options": {
+                "A": "Greedy method",
+                "B": "Divide and conquer",
+                "C": "Backtracking",
+                "D": "Linear probing"
+            },
+            "answer": "B",
+            "explanation": "Divide and conquer follows the divide, solve, and combine strategy. Merge sort is a standard example."
+        },
+        {
+            "id": "IT04_Q090",
+            "subtopic_id": "IT_04_12",
+            "subtopic": "Big-O and Algorithmic Paradigms",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "Which two properties are commonly required for applying dynamic programming?",
+            "options": {
+                "A": "Randomization and hashing",
+                "B": "Overlapping subproblems and optimal substructure",
+                "C": "Sorted input and contiguous storage",
+                "D": "Recursion and a queue"
+            },
+            "answer": "B",
+            "explanation": "Dynamic programming is useful when subproblems repeat and an optimal solution can be constructed from optimal subproblem solutions."
+        },
+        {
+            "id": "IT04_Q091",
+            "subtopic_id": "IT_04_12",
+            "subtopic": "Big-O and Algorithmic Paradigms",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "Memoization is best described as:",
+            "options": {
+                "A": "A bottom-up approach that never uses stored results",
+                "B": "A top-down approach that caches previously computed results",
+                "C": "A sorting method based on comparisons",
+                "D": "A collision-resolution technique"
+            },
+            "answer": "B",
+            "explanation": "Memoization combines top-down recursive evaluation with caching to avoid repeated computation."
+        },
+        {
+            "id": "IT04_Q092",
+            "subtopic_id": "IT_04_12",
+            "subtopic": "Big-O and Algorithmic Paradigms",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "Tabulation in dynamic programming normally follows which approach?",
+            "options": {
+                "A": "Top-down recursive evaluation only",
+                "B": "Bottom-up table construction",
+                "C": "Randomized partitioning",
+                "D": "Depth-first traversal without storage"
+            },
+            "answer": "B",
+            "explanation": "Tabulation starts from base cases and iteratively fills a table until the required result is reached."
+        },
+        {
+            "id": "IT04_Q093",
+            "subtopic_id": "IT_04_12",
+            "subtopic": "Big-O and Algorithmic Paradigms",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "Which statement best describes a greedy algorithm?",
+            "options": {
+                "A": "It always examines every possible solution",
+                "B": "It chooses a locally optimal option at each step",
+                "C": "It must store every overlapping subproblem",
+                "D": "It always revisits and reverses every previous decision"
+            },
+            "answer": "B",
+            "explanation": "A greedy algorithm makes the best immediate choice according to its selection rule, without generally reconsidering earlier choices."
+        },
+        {
+            "id": "IT04_Q094",
+            "subtopic_id": "IT_04_12",
+            "subtopic": "Big-O and Algorithmic Paradigms",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "Which problem-solving paradigm tries a choice and reverses it when that choice cannot produce a valid solution?",
+            "options": {
+                "A": "Backtracking",
+                "B": "Hashing",
+                "C": "Binary searching",
+                "D": "Heap construction"
+            },
+            "answer": "A",
+            "explanation": "Backtracking explores a candidate choice and undoes it when the partial solution becomes invalid or non-promising."
+        },
+        {
+            "id": "IT04_Q095",
+            "subtopic_id": "IT_04_12",
+            "subtopic": "Big-O and Algorithmic Paradigms",
+            "difficulty": "medium",
+            "type": "single_correct",
+            "question": "Which of the following is a standard backtracking problem?",
+            "options": {
+                "A": "N-Queens",
+                "B": "Binary search",
+                "C": "Linear probing",
+                "D": "Bottom-up heap construction"
+            },
+            "answer": "A",
+            "explanation": "N-Queens explores placements and backtracks whenever queens attack one another."
+        },
+        {
+            "id": "IT04_Q096",
+            "subtopic_id": "IT_04_12",
+            "subtopic": "Big-O and Algorithmic Paradigms",
+            "difficulty": "hard",
+            "type": "single_correct",
+            "question": "What is the auxiliary-space complexity of recursive binary search on an array?",
+            "options": {
+                "A": "O(1)",
+                "B": "O(log n)",
+                "C": "O(n)",
+                "D": "O(n log n)"
+            },
+            "answer": "B",
+            "explanation": "The recursion depth is logarithmic because the active search interval is halved at every call."
+        },
+        {
+            "id": "IT04_Q097",
+            "subtopic_id": "IT_04_12",
+            "subtopic": "Big-O and Algorithmic Paradigms",
+            "difficulty": "hard",
+            "type": "single_correct",
+            "question": "An algorithm executes one O(n) block followed by one O(n squared) block. What is its overall time complexity?",
+            "options": {
+                "A": "O(n)",
+                "B": "O(2n)",
+                "C": "O(n squared)",
+                "D": "O(n cubed)"
+            },
+            "answer": "C",
+            "explanation": "Sequential complexities are added, giving O(n + n squared), and the dominant term is O(n squared)."
+        },
+        {
+            "id": "IT04_Q098",
+            "subtopic_id": "IT_04_12",
+            "subtopic": "Big-O and Algorithmic Paradigms",
+            "difficulty": "hard",
+            "type": "single_correct",
+            "question": "Which statement about asymptotic analysis is correct?",
+            "options": {
+                "A": "Constant factors always determine the Big-O class",
+                "B": "Lower-order terms dominate for sufficiently large input",
+                "C": "Constants and lower-order terms are ignored when identifying the dominant growth rate",
+                "D": "O(n) and O(n squared) have identical growth"
+            },
+            "answer": "C",
+            "explanation": "Asymptotic analysis focuses on growth as input size becomes large, so constants and lower-order terms do not change the complexity class."
+        },
+        {
+            "id": "IT04_Q099",
+            "subtopic_id": "IT_04_12",
+            "subtopic": "Big-O and Algorithmic Paradigms",
+            "difficulty": "hard",
+            "type": "single_correct",
+            "question": "Which combination correctly matches an algorithm with its primary paradigm?",
+            "options": {
+                "A": "Merge sort - Divide and conquer",
+                "B": "Binary search - Dynamic programming",
+                "C": "N-Queens - Greedy",
+                "D": "Linear search - Branch and bound"
+            },
+            "answer": "A",
+            "explanation": "Merge sort divides the input into halves, recursively sorts them, and combines the sorted results."
+        },
+        {
+            "id": "IT04_Q100",
+            "subtopic_id": "IT_04_12",
+            "subtopic": "Big-O and Algorithmic Paradigms",
+            "difficulty": "hard",
+            "type": "single_correct",
+            "question": "An algorithm has time complexity O(2 raised to n). Which description is most accurate?",
+            "options": {
+                "A": "Its running time grows logarithmically",
+                "B": "Its running time grows linearly",
+                "C": "Its running time grows exponentially",
+                "D": "Its running time remains constant"
+            },
+            "answer": "C",
+            "explanation": "Doubling the input size can cause an enormous increase in work for an exponential-time algorithm."
+        }
+    ],
+    "result_tracking_template": {
+        "test_id": "W1_D5_DSA_MIXED",
+        "attempted_question_ids": [],
+        "responses": [
+            {
+                "question_id": null,
+                "selected_option": null,
+                "result": null,
+                "marked_for_review": false,
+                "guessed_correct": false,
+                "confidence": null,
+                "time_seconds": null,
+                "error_type": null,
+                "repair_note": null
+            }
+        ],
+        "summary": {
+            "questions_selected": 75,
+            "attempted": 0,
+            "correct": 0,
+            "wrong": 0,
+            "unattempted": 75,
+            "marked_for_review": 0,
+            "guessed_correct": 0,
+            "raw_score": 0,
+            "negative_marks": 0,
+            "final_score": 0,
+            "accuracy_percent": 0,
+            "average_time_seconds": 0,
+            "completion_gate_met": false
+        }
+    },
+    "scoring": {
+        "marks_per_correct_answer": 1,
+        "penalty_per_wrong_answer": 0.25,
+        "marks_per_unattempted_answer": 0,
+        "raw_score_formula": "correct - (wrong * 0.25)",
+        "accuracy_formula": "(correct / attempted) * 100",
+        "completion_gate": {
+            "minimum_attempted_if_internship_is_heavy": 50,
+            "normal_target_attempted": 75,
+            "minimum_accuracy_percent": 80,
+            "wrong_answers_reviewed": true,
+            "guessed_correct_answers_reviewed": true
+        }
+    },
+    "revision_schedule": [
+        {
+            "revision": "D+1",
+            "focus": "Complexity table and all wrong or guessed-correct questions"
+        },
+        {
+            "revision": "D+3",
+            "focus": "Tree traversals, BFS versus DFS, and sorting properties"
+        },
+        {
+            "revision": "D+7",
+            "focus": "Mixed DSA retest from wrong, slow, and low-confidence questions"
+        }
+    ]
+}
