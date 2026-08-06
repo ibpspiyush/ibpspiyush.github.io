@@ -975,29 +975,29 @@
             "options": [
                 {
                     "id": "A",
-                    "text": "4/3 time units",
-                    "explanation": "The execution order is P3, P2, P1, with waiting times 0, 1 and 4."
+                    "text": "5/3 time units",
+                    "explanation": "The execution order is P3, P2, P1, with waiting times 0, 1 and 4. Therefore, the average waiting time is (0 + 1 + 4) / 3 = 5/3 time units."
                 },
                 {
                     "id": "B",
                     "text": "2 time units",
-                    "explanation": "This does not match the average of waiting times 0, 1 and 4."
+                    "explanation": "This does not match the average of the waiting times 0, 1 and 4."
                 },
                 {
                     "id": "C",
                     "text": "3 time units",
-                    "explanation": "This is not the average waiting time under the SJF order."
+                    "explanation": "This is not the average waiting time under the SJF execution order."
                 },
                 {
                     "id": "D",
                     "text": "5 time units",
-                    "explanation": "Five is the sum of waiting times, not their average."
+                    "explanation": "Five is the sum of the waiting times, not their average."
                 }
             ],
             "correct_option": "A",
-            "explanation": "SJF executes P3, P2 and P1. Their waiting times are 0, 1 and 4, so the average is (0 + 1 + 4) / 3 = 5/3 time units.",
-            "concept_rule": "Under non-preemptive SJF, execute the shortest available burst first and average the individual waiting times.",
-            "common_trap": "The listed option 4/3 does not equal the correctly calculated 5/3.",
+            "explanation": "SJF executes P3, P2 and P1 in that order. Their waiting times are 0, 1 and 4, respectively, so the average waiting time is (0 + 1 + 4) / 3 = 5/3 time units.",
+            "concept_rule": "Under non-preemptive SJF, execute the shortest available CPU burst first and calculate the average of the individual waiting times.",
+            "common_trap": "Do not confuse the sum of the waiting times, which is 5, with the average waiting time, which is 5/3.",
             "estimated_time_seconds": 60,
             "marks": 2,
             "negative_marks": 0.5,
@@ -1014,8 +1014,8 @@
             ],
             "convention_dependent": false,
             "convention_note": null,
-            "validation_status": "needs_correction",
-            "validator_notes": "Correct numerical answer is 5/3 time units, but no option currently contains 5/3. Replace option A with 5/3 before publishing."
+            "validation_status": "validated",
+            "validator_notes": "Option A has been corrected to 5/3 time units, which matches the calculated average waiting time."
         },
         {
             "question_id": "ITM50_Q018",
