@@ -4,15 +4,20 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>DBMS Foundations Diagnostic — Mock Test</title>
+    <title>IBPS SO IT Officer - Mock Test Platform</title>
     <link rel="stylesheet" href="css/exam.css">
 </head>
 
 <body>
 
-    <div id="boot" class="boot">Loading question bank…</div>
+    <div id="boot" class="boot">Loading test catalog...</div>
 
-    <!-- ============ POST-EXAM NAV ============ -->
+    <nav id="top-nav" class="post-nav no-print" hidden>
+        <button data-top="plan">Study Plan</button>
+        <button data-top="library">All Tests</button>
+        <button data-top="notebook">Error Notebook</button>
+    </nav>
+
     <nav id="post-nav" class="post-nav no-print" hidden>
         <button data-go="result">Result</button>
         <button data-go="review">Detailed Review</button>
@@ -20,13 +25,54 @@
         <button data-go="notebook">Error Notebook</button>
         <button data-go="history">Attempt History</button>
         <button data-go="retest">Retest</button>
-        <button data-go="home" class="ghost">Home</button>
+        <button data-go="home" class="ghost">Test Home</button>
     </nav>
 
-    <!-- ============ HOME ============ -->
+    <!-- ============ PLAN ============ -->
+    <section id="view-plan" class="view wrap" hidden>
+        <header class="hero">
+            <h1>Study Plan</h1>
+            <p class="muted">Day-wise tests. Har test apne bank se
+                deterministic questions leta hai.</p>
+        </header>
+        <div id="plan-body"></div>
+    </section>
+
+    <!-- ============ LIBRARY ============ -->
+    <section id="view-library" class="view wrap" hidden>
+        <header class="hero">
+            <h1>All Tests</h1>
+            <p class="muted">Plan tests aur full-bank practice tests.</p>
+        </header>
+
+        <div class="card library-filters">
+            <label>Search
+                <input type="search" id="bank-search" placeholder="DBMS, Networks, sectional...">
+            </label>
+            <label>Test type
+                <select id="bank-type">
+                    <option value="all">All types</option>
+                    <option value="diagnostic">Diagnostic</option>
+                    <option value="practice">Practice</option>
+                    <option value="mastery">Mastery</option>
+                    <option value="mixed_mastery">Mixed mastery</option>
+                    <option value="topic_mixed">Topic mixed</option>
+                    <option value="combined_topic_mixed">Combined mixed</option>
+                    <option value="numerical">Numerical</option>
+                    <option value="sectional">Sectional</option>
+                    <option value="weekly_mixed">Weekly mixed</option>
+                    <option value="bank_practice">Full bank</option>
+                </select>
+            </label>
+        </div>
+
+        <div id="library-body"></div>
+    </section>
+
+    <!-- ============ TEST HOME ============ -->
     <section id="view-home" class="view wrap" hidden>
         <header class="hero">
-            <h1 id="home-title">DBMS Foundations Diagnostic</h1>
+            <h1 id="home-title"></h1>
             <p id="home-desc" class="muted"></p>
         </header>
 
@@ -35,7 +81,7 @@
                 <strong>Incomplete attempt mila.</strong>
                 <div class="muted" id="resume-info"></div>
             </div>
-            <div class="row">
+            <div class="row gap">
                 <button id="btn-resume" class="primary">Resume Test</button>
                 <button id="btn-discard" class="ghost">Discard</button>
             </div>
@@ -46,8 +92,12 @@
             <table class="kv">
                 <tbody>
                     <tr>
-                        <td>Test title</td>
+                        <td>Test id</td>
                         <td id="i-title"></td>
+                    </tr>
+                    <tr>
+                        <td>Source banks</td>
+                        <td id="i-banks"></td>
                     </tr>
                     <tr>
                         <td>Questions</td>
@@ -75,10 +125,15 @@
                     </tr>
                     <tr>
                         <td>Question type</td>
-                        <td>Single-correct MCQ (ek hi option select hoga)</td>
+                        <td>Single-correct MCQ</td>
                     </tr>
                 </tbody>
             </table>
+
+            <p id="shortfall-note" class="warn-note" hidden></p>
+
+            <h3>Completion gate</h3>
+            <ul id="i-gate"></ul>
 
             <h3>Palette status rules</h3>
             <ul class="legend big">
@@ -86,24 +141,31 @@
                 <li><span class="dot st-not_answered"></span> Not Answered</li>
                 <li><span class="dot st-answered"></span> Answered</li>
                 <li><span class="dot st-marked"></span> Marked for Review</li>
-                <li><span class="dot st-answered_marked"></span> Answered &amp; Marked</li>
+                <li><span class="dot st-answered_marked"></span>
+                    Answered &amp; Marked</li>
                 <li><span class="dot cur-demo"></span> Current Question</li>
             </ul>
 
             <h3>Keyboard shortcuts</h3>
-            <p class="muted"><kbd>1-4</kbd>/<kbd>A-D</kbd> option · <kbd>N</kbd> Save &amp; Next · <kbd>P</kbd> Previous
-                · <kbd>M</kbd> Mark for Review · <kbd>C</kbd> Clear Response</p>
+            <p class="muted"><kbd>1-4</kbd>/<kbd>A-D</kbd> option ·
+                <kbd>N</kbd> Save &amp; Next · <kbd>P</kbd> Previous ·
+                <kbd>M</kbd> Mark for Review · <kbd>C</kbd> Clear Response
+            </p>
 
-            <label class="check"><input type="checkbox" id="opt-fullscreen"> Fullscreen mode me start karein</label>
-            <label class="check"><input type="checkbox" id="opt-shuffle" checked> Questions shuffle karein</label>
+            <label class="check"><input type="checkbox" id="opt-fullscreen">
+                Fullscreen mode me start karein</label>
+            <label class="check"><input type="checkbox" id="opt-shuffle" checked>
+                Questions shuffle karein</label>
 
             <div class="row gap">
                 <button id="btn-start" class="primary big">Start Test</button>
                 <button id="btn-goto-history" class="ghost">Attempt History</button>
                 <button id="btn-goto-retest" class="ghost">Retest Modes</button>
+                <button id="btn-back-plan" class="ghost">Back to Plan</button>
             </div>
-            <p class="warn-note">Note: ye practice environment hai. Static site me correct answers technically JS source
-                me visible rahenge — proctored exam platform nahi hai.</p>
+
+            <p class="warn-note">Practice environment hai. Static site me
+                answers JS source me visible rahenge.</p>
         </div>
     </section>
 
@@ -112,17 +174,17 @@
         <header class="exam-header">
             <div class="eh-l">
                 <span class="test-name" id="e-title"></span>
-                <span class="q-counter" id="e-counter">Question 1 of 30</span>
+                <span class="q-counter" id="e-counter">Question 1</span>
             </div>
             <div class="eh-c">
-                <span class="timer" id="e-timer" aria-live="off">24:00</span>
-                <span class="attempted" id="e-attempted">Attempted 0/30</span>
+                <span class="timer" id="e-timer" aria-live="off">--:--</span>
+                <span class="attempted" id="e-attempted">Attempted 0</span>
             </div>
             <div class="eh-r">
-                <button id="btn-theme" class="icon" title="Dark mode">◐</button>
+                <button id="btn-theme" class="icon" title="Dark mode">&#9686;</button>
                 <button id="btn-font" class="icon" title="Font size">A</button>
-                <button id="btn-fs" class="icon" title="Fullscreen">⛶</button>
-                <button id="btn-palette" class="icon only-mobile" title="Palette">☰</button>
+                <button id="btn-fs" class="icon" title="Fullscreen">&#9974;</button>
+                <button id="btn-palette" class="icon only-mobile" title="Palette">&#9776;</button>
                 <button id="btn-submit-test" class="danger">Submit Test</button>
             </div>
         </header>
@@ -157,7 +219,8 @@
                     <li><span class="dot st-not_answered"></span> Not Answered</li>
                     <li><span class="dot st-not_visited"></span> Not Visited</li>
                     <li><span class="dot st-marked"></span> Marked</li>
-                    <li><span class="dot st-answered_marked"></span> Answered &amp; Marked</li>
+                    <li><span class="dot st-answered_marked"></span>
+                        Answered &amp; Marked</li>
                 </ul>
             </aside>
         </div>
@@ -180,44 +243,41 @@
         <div class="row gap no-print">
             <button id="btn-print" class="ghost">Print / Save PDF</button>
             <button id="btn-export" class="ghost">Export JSON</button>
+            <button id="btn-export-csv" class="ghost">Export CSV</button>
         </div>
     </section>
 
-    <!-- ============ REVIEW ============ -->
     <section id="view-review" class="view wrap" hidden>
         <h1>Detailed Answer Review</h1>
         <div class="filters" id="review-filters"></div>
         <div id="review-list"></div>
     </section>
 
-    <!-- ============ ANALYTICS ============ -->
     <section id="view-analytics" class="view wrap" hidden>
         <h1>Analytics</h1>
         <div id="analytics-body"></div>
     </section>
 
-    <!-- ============ NOTEBOOK ============ -->
     <section id="view-notebook" class="view wrap" hidden>
         <h1>Error Notebook</h1>
-        <p class="muted">Error type aur personal notes yahan preserve rehte hain aur next retest me dikhte hain.</p>
+        <p class="muted">Sabhi tests ke wrong aur guessed-correct answers
+            yahan aggregate hote hain.</p>
         <div id="notebook-body"></div>
     </section>
 
-    <!-- ============ HISTORY ============ -->
     <section id="view-history" class="view wrap" hidden>
         <h1>Attempt History</h1>
         <div id="history-body"></div>
-        <button id="btn-clear-history" class="danger ghost no-print">Clear all saved data</button>
+        <button id="btn-clear-history" class="danger ghost no-print">
+            Clear this test data</button>
     </section>
 
-    <!-- ============ RETEST ============ -->
     <section id="view-retest" class="view wrap" hidden>
         <h1>Retest Selection</h1>
-        <p class="muted">Retest me responses fresh honge, lekin purani attempt history aur notes preserve rahenge.</p>
+        <p class="muted">Responses fresh honge, purani history preserve rahegi.</p>
         <div id="retest-body" class="cards"></div>
     </section>
 
-    <!-- ============ MODAL ============ -->
     <div id="modal" class="modal" hidden>
         <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
             <h2 id="modal-title"></h2>
@@ -228,6 +288,7 @@
 
     <div id="toast" class="toast" hidden></div>
 
+    <script src="js/catalog.js"></script>
     <script src="js/storage.js"></script>
     <script src="js/timer.js"></script>
     <script src="js/scoring.js"></script>

@@ -139,7 +139,7 @@ const Review = (() => {
     /* ---------------- error notebook: saare attempts ---------------- */
     function notebook() {
         const box = document.getElementById('notebook-body');
-        const hist = Storage.getHistory();
+const hist = Storage.allHistories();
 
         const rows = [];
         hist.forEach((h, hi) => (h.per_question || []).forEach(p => {

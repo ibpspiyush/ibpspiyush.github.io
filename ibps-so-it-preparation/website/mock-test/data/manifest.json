@@ -1,0 +1,167 @@
+{
+    "schema_version": "2.0.0",
+    "updated_on": "2026-08-06",
+    "bank_base_path": "banks/",
+    "topics": {
+        "IT_01": "DBMS, SQL and Relational Algebra",
+        "IT_02": "Computer Networks and Data Communication",
+        "IT_03": "Operating Systems and Linux Basics",
+        "IT_04": "Data Structures and Algorithms",
+        "IT_05": "Programming Concepts and OOP",
+        "IT_06": "Cybersecurity and Cryptography",
+        "IT_07": "Software Engineering",
+        "IT_08": "Computer Organization and Digital Logic",
+        "IT_09": "Web Technologies",
+        "IT_10": "Cloud, Virtualization, Storage and Disaster Recovery",
+        "IT_11": "Banking and Payment Technology",
+        "IT_12": "AI, ML, Data Warehousing and Data Mining",
+        "IT_13": "Computer Fundamentals and IT Systems"
+    },
+    "plans": [
+        {
+            "plan_id": "IBPS_SO_IT_WEEK_1_2026",
+            "file": "plan.week-1.json",
+            "bindings_file": "bindings.week-1.json"
+        }
+    ],
+    "banks": [
+        {
+            "bank_id": "IT_01_DBMS_DIAGNOSTIC_30",
+            "file": "IT_01_DBMS_diagnostic_30.json",
+            "title": "DBMS Foundations Diagnostic Bank",
+            "topic_ids": [
+                "IT_01"
+            ],
+            "question_count": 30,
+            "status": "published"
+        },
+        {
+            "bank_id": "IT_01_DBMS_PRACTICE_90",
+            "file": "IT_01_DBMS_practice_90.json",
+            "title": "DBMS Foundations Practice Bank",
+            "topic_ids": [
+                "IT_01"
+            ],
+            "question_count": 90,
+            "status": "published"
+        },
+        {
+            "bank_id": "IT_01_SQL_DIAGNOSTIC_25",
+            "file": "IT_01_SQL_diagnostic_25.json",
+            "title": "SQL and Transactions Diagnostic Bank",
+            "topic_ids": [
+                "IT_01"
+            ],
+            "question_count": 25,
+            "status": "published"
+        },
+        {
+            "bank_id": "IT_01_SQL_PRACTICE_100",
+            "file": "IT_01_SQL_practice_100.json",
+            "title": "SQL, Transactions and Indexing Practice Bank",
+            "topic_ids": [
+                "IT_01"
+            ],
+            "question_count": 100,
+            "status": "published"
+        },
+        {
+            "bank_id": "IT_02_NETWORKS_CORE_100",
+            "file": "IT_02_NETWORKS_core_100.json",
+            "title": "Computer Networks Core Bank",
+            "topic_ids": [
+                "IT_02"
+            ],
+            "question_count": 100,
+            "status": "published"
+        },
+        {
+            "bank_id": "IT_02_SUBNETTING_40",
+            "file": "IT_02_SUBNETTING_40.json",
+            "title": "IP Addressing and Subnetting Bank",
+            "topic_ids": [
+                "IT_02"
+            ],
+            "question_count": 40,
+            "status": "published"
+        },
+        {
+            "bank_id": "IT_03_OS_80",
+            "file": "IT_03_OS_80.json",
+            "title": "Operating Systems and Linux Bank",
+            "topic_ids": [
+                "IT_03"
+            ],
+            "question_count": 80,
+            "status": "published"
+        },
+        {
+            "bank_id": "IT_04_DSA_100",
+            "file": "IT_04_DSA_100.json",
+            "title": "Data Structures and Algorithms Bank",
+            "topic_ids": [
+                "IT_04"
+            ],
+            "question_count": 100,
+            "status": "published"
+        },
+        {
+            "bank_id": "IT_05_PROGRAMMING_OOP_60",
+            "file": "IT_05_PROGRAMMING_OOP_60.json",
+            "title": "Programming and OOP Bank",
+            "topic_ids": [
+                "IT_05"
+            ],
+            "question_count": 60,
+            "status": "published"
+        },
+        {
+            "bank_id": "IT_06_CYBERSECURITY_60",
+            "file": "IT_06_CYBERSECURITY_60.json",
+            "title": "Cybersecurity and Cryptography Bank",
+            "topic_ids": [
+                "IT_06"
+            ],
+            "question_count": 60,
+            "status": "published"
+        },
+        {
+            "bank_id": "IT_WEEK1_BREADTH_150",
+            "file": "IT_WEEK1_BREADTH_150.json",
+            "title": "Week 1 Breadth Bank",
+            "topic_ids": [
+                "IT_07",
+                "IT_08",
+                "IT_09",
+                "IT_10",
+                "IT_11",
+                "IT_12",
+                "IT_13"
+            ],
+            "question_count": 150,
+            "status": "published"
+        },
+        {
+            "bank_id": "IT_WEEK1_MIXED_100",
+            "file": "IT_WEEK1_MIXED_100.json",
+            "title": "Week 1 Mixed Recall Bank",
+            "topic_ids": [
+                "IT_01",
+                "IT_02",
+                "IT_03",
+                "IT_04",
+                "IT_05",
+                "IT_06",
+                "IT_07",
+                "IT_08",
+                "IT_09",
+                "IT_10",
+                "IT_11",
+                "IT_12",
+                "IT_13"
+            ],
+            "question_count": 100,
+            "status": "published"
+        }
+    ]
+}

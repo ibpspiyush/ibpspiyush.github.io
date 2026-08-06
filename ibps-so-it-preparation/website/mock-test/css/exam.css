@@ -886,3 +886,65 @@ textarea {
         break-inside: avoid
     }
 }
+
+.library-filters {
+    display: grid;
+    grid-template-columns: minmax(220px, 2fr) minmax(180px, 1fr);
+    gap: 0.8rem;
+}
+
+.library-filters label {
+    display: grid;
+    gap: 0.35rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.library-filters input,
+.library-filters select {
+    width: 100%;
+}
+
+.day-card .day-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.day-card .day-head h3 {
+    margin: 0;
+}
+
+.bank-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.bank-card h4 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.bank-card .primary {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+.bank-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+@media (max-width: 700px) {
+    .library-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .bank-card .primary {
+        width: 100%;
+    }
+}

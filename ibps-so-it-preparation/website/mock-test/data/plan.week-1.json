@@ -1,0 +1,772 @@
+{
+    "plan_id": "IBPS_SO_IT_WEEK_1_2026",
+    "version": "1.0.0",
+    "status": "locked",
+    "stage": "Prelims",
+    "timezone": "Asia/Kolkata",
+    "setup_date": "2026-08-05",
+    "start_date": "2026-08-06",
+    "end_date": "2026-08-12",
+    "exam_date": "2026-08-29",
+    "master_syllabus_file": "ibps_so_it_master_syllabus_v1.0.0.json",
+    "goal": "Complete the first exam-focused pass of all 13 mandatory IT topics while maintaining daily Reasoning, Quantitative Aptitude and English practice.",
+    "execution_modes": {
+        "high_intensity": {
+            "dates": [
+                "2026-08-06",
+                "2026-08-07",
+                "2026-08-08",
+                "2026-08-09"
+            ],
+            "target_focused_hours": {
+                "minimum": 10,
+                "maximum": 12
+            }
+        },
+        "internship_compatible": {
+            "dates": [
+                "2026-08-10",
+                "2026-08-11",
+                "2026-08-12"
+            ],
+            "internship_start_time": "09:00",
+            "internship_end_time": null,
+            "target_focused_hours": {
+                "mandatory_floor": 5,
+                "stretch_ceiling": 8
+            },
+            "rule": "Task completion is fixed, but study blocks may move according to internship and commute requirements."
+        }
+    },
+    "global_rules": {
+        "minimum_sleep_hours": 7,
+        "feature_freeze_after_setup": true,
+        "website_development_limit_minutes_per_day": 15,
+        "blind_guessing_allowed": false,
+        "review_wrong_answers": true,
+        "review_guessed_correct_answers": true,
+        "accuracy_gate_percent": 85,
+        "direct_fact_accuracy_target_percent": 90,
+        "videos_policy": "Use videos only for concepts that remain unresolved after notes, active recall and MCQ analysis.",
+        "notes_policy": "Use concise exam-focused Markdown notes instead of long general-purpose articles.",
+        "daily_completion_rule": "A day is complete only after its tests, error review and mandatory maintenance tasks are finished.",
+        "spillover_rule": "Unfinished mandatory work moves to the next available repair block, not to an undefined future date."
+    },
+    "study_workflow": [
+        "Diagnostic test",
+        "Concise notes",
+        "Closed-book active recall",
+        "Topic-wise MCQ practice",
+        "Wrong and guessed-correct analysis",
+        "Timed mastery test",
+        "Error-log update",
+        "Spaced-revision scheduling"
+    ],
+    "days": [
+        {
+            "day_number": 1,
+            "date": "2026-08-06",
+            "day_name": "Thursday",
+            "mode": "high_intensity",
+            "primary_topic_ids": [
+                "IT_01"
+            ],
+            "primary_focus": "DBMS foundations, functional dependencies and normalization",
+            "subtopic_ids": [
+                "IT_01_01",
+                "IT_01_02",
+                "IT_01_03",
+                "IT_01_04",
+                "IT_01_05",
+                "IT_01_06",
+                "IT_01_07"
+            ],
+            "subtopics": [
+                "DBMS architecture and data independence",
+                "ER model, entities, relationships and cardinality",
+                "Relational model terminology",
+                "Super, candidate, primary, alternate, composite and foreign keys",
+                "Integrity constraints and cascading actions",
+                "Functional dependencies",
+                "Normalization: 1NF, 2NF, 3NF and BCNF"
+            ],
+            "notes_file": "../notes/IT_01_DBMS_Foundations_Normalization.md",
+            "question_banks": {
+                "diagnostic": "../question-banks/IT/IT_01_DBMS_diagnostic_30.json",
+                "practice": "../question-banks/IT/IT_01_DBMS_practice_90.json"
+            },
+            "tests": [
+                {
+                    "test_id": "W1_D1_DBMS_DIAGNOSTIC",
+                    "type": "diagnostic",
+                    "questions": 30,
+                    "time_minutes": 24,
+                    "timing": "before_notes",
+                    "answers_review_policy": "Record weak subtopics first; perform detailed explanation review after completing the relevant notes."
+                },
+                {
+                    "test_id": "W1_D1_DBMS_PRACTICE",
+                    "type": "practice",
+                    "questions": 60,
+                    "time_minutes": 50,
+                    "timing": "after_notes_and_recall"
+                },
+                {
+                    "test_id": "W1_D1_DBMS_MASTERY",
+                    "type": "mastery",
+                    "questions": 30,
+                    "time_minutes": 25,
+                    "timing": "after_error_review"
+                }
+            ],
+            "maintenance": {
+                "reasoning": {
+                    "topics": [
+                        "Inequality",
+                        "Syllogism"
+                    ],
+                    "target_questions": 40,
+                    "time_minutes": 50
+                },
+                "quantitative_aptitude": {
+                    "topics": [
+                        "Calculation recall",
+                        "Simplification"
+                    ],
+                    "target_questions": 40,
+                    "time_minutes": 60
+                },
+                "english": {
+                    "topics": [
+                        "Subject-verb agreement",
+                        "One short reading-comprehension passage"
+                    ],
+                    "target_questions": 25,
+                    "time_minutes": 45
+                }
+            },
+            "completion_gate": [
+                "Explain all major key types without notes.",
+                "Identify 1NF, 2NF, 3NF and BCNF in standard questions.",
+                "Differentiate partial, transitive and trivial dependencies.",
+                "Achieve at least 85 percent accuracy in the final mastery test.",
+                "Add every wrong and guessed-correct concept to the error log."
+            ]
+        },
+        {
+            "day_number": 2,
+            "date": "2026-08-07",
+            "day_name": "Friday",
+            "mode": "high_intensity",
+            "primary_topic_ids": [
+                "IT_01"
+            ],
+            "primary_focus": "SQL, transactions, concurrency, indexing and relational algebra",
+            "subtopic_ids": [
+                "IT_01_08",
+                "IT_01_09",
+                "IT_01_10",
+                "IT_01_11",
+                "IT_01_12",
+                "IT_01_13"
+            ],
+            "subtopics": [
+                "DDL, DML, DCL and TCL",
+                "SELECT, WHERE, GROUP BY, HAVING and aggregate functions",
+                "Joins and output or row-count questions",
+                "Subqueries, correlated subqueries, IN, EXISTS, ANY and ALL",
+                "Transactions, ACID, concurrency anomalies and locking",
+                "Indexes, views, triggers, procedures and relational-algebra basics"
+            ],
+            "notes_file": "../notes/IT_01_SQL_Transactions_Indexing.md",
+            "question_banks": {
+                "diagnostic": "../question-banks/IT/IT_01_SQL_diagnostic_25.json",
+                "practice": "../question-banks/IT/IT_01_SQL_practice_100.json"
+            },
+            "tests": [
+                {
+                    "test_id": "W1_D2_SQL_DIAGNOSTIC",
+                    "type": "diagnostic",
+                    "questions": 25,
+                    "time_minutes": 20,
+                    "timing": "before_notes"
+                },
+                {
+                    "test_id": "W1_D2_SQL_PRACTICE",
+                    "type": "practice",
+                    "questions": 75,
+                    "time_minutes": 60,
+                    "timing": "after_notes_and_recall"
+                },
+                {
+                    "test_id": "W1_D2_DBMS_SQL_MASTERY",
+                    "type": "mixed_mastery",
+                    "questions": 50,
+                    "time_minutes": 40,
+                    "timing": "after_error_review"
+                }
+            ],
+            "maintenance": {
+                "reasoning": {
+                    "topics": [
+                        "Coding-Decoding",
+                        "Alphanumeric Series"
+                    ],
+                    "target_questions": 40,
+                    "time_minutes": 50
+                },
+                "quantitative_aptitude": {
+                    "topics": [
+                        "Number Series",
+                        "Quadratic-equation basics"
+                    ],
+                    "target_questions": 40,
+                    "time_minutes": 60
+                },
+                "english": {
+                    "topics": [
+                        "Articles",
+                        "Prepositions",
+                        "One short reading-comprehension passage"
+                    ],
+                    "target_questions": 25,
+                    "time_minutes": 45
+                }
+            },
+            "completion_gate": [
+                "Differentiate WHERE and HAVING.",
+                "Trace standard joins, aggregates and subqueries.",
+                "Explain ACID properties and common concurrency anomalies.",
+                "Achieve at least 80 percent accuracy in SQL output questions.",
+                "Complete a mixed DBMS and SQL retest."
+            ]
+        },
+        {
+            "day_number": 3,
+            "date": "2026-08-08",
+            "day_name": "Saturday",
+            "mode": "high_intensity",
+            "primary_topic_ids": [
+                "IT_02"
+            ],
+            "primary_focus": "Computer Networks fundamentals, protocols, ports and communication concepts",
+            "subtopic_ids": [
+                "IT_02_01",
+                "IT_02_02",
+                "IT_02_03",
+                "IT_02_04",
+                "IT_02_05",
+                "IT_02_06",
+                "IT_02_07",
+                "IT_02_11",
+                "IT_02_12",
+                "IT_02_13",
+                "IT_02_14"
+            ],
+            "subtopics": [
+                "OSI model and layer functions",
+                "TCP/IP model and OSI mapping",
+                "Network devices and their layers",
+                "TCP versus UDP",
+                "Application protocols",
+                "DNS, DHCP, ARP, ICMP, SNMP and SSH",
+                "Common port numbers",
+                "LAN, MAN, WAN and VPN",
+                "Topologies and transmission media",
+                "Switching, multiplexing and communication modes",
+                "Error detection, flow control and wireless basics"
+            ],
+            "notes_file": "../notes/IT_02_Networks_Core.md",
+            "question_banks": {
+                "practice": "../question-banks/IT/IT_02_NETWORKS_core_100.json"
+            },
+            "tests": [
+                {
+                    "test_id": "W1_D3_NETWORKS_CORE",
+                    "type": "topic_mixed",
+                    "questions": 90,
+                    "time_minutes": 72,
+                    "timing": "after_notes_in_blocks"
+                }
+            ],
+            "maintenance": {
+                "reasoning": {
+                    "topics": [
+                        "Blood Relations",
+                        "Direction Sense"
+                    ],
+                    "target_questions": 40,
+                    "time_minutes": 50
+                },
+                "quantitative_aptitude": {
+                    "topics": [
+                        "Simplification",
+                        "Percentage and fraction conversion"
+                    ],
+                    "target_questions": 40,
+                    "time_minutes": 60
+                },
+                "english": {
+                    "topics": [
+                        "Pronouns",
+                        "Modifiers",
+                        "One short reading-comprehension passage"
+                    ],
+                    "target_questions": 25,
+                    "time_minutes": 45
+                }
+            },
+            "completion_gate": [
+                "Map protocols and network devices to the correct layers.",
+                "Recall at least 15 common port numbers.",
+                "Differentiate TCP and UDP with use cases.",
+                "Achieve at least 85 percent accuracy on direct network facts."
+            ]
+        },
+        {
+            "day_number": 4,
+            "date": "2026-08-09",
+            "day_name": "Sunday",
+            "mode": "high_intensity",
+            "primary_topic_ids": [
+                "IT_02",
+                "IT_03"
+            ],
+            "primary_focus": "IP addressing, subnetting and Operating Systems foundation",
+            "subtopic_ids": [
+                "IT_02_08",
+                "IT_02_09",
+                "IT_02_10",
+                "IT_03_01",
+                "IT_03_02",
+                "IT_03_03",
+                "IT_03_04",
+                "IT_03_05",
+                "IT_03_06",
+                "IT_03_07",
+                "IT_03_08",
+                "IT_03_09",
+                "IT_03_10"
+            ],
+            "subtopics": [
+                "IPv4 classes, private ranges and subnet masks",
+                "CIDR and basic subnetting",
+                "IPv6, NAT and routing fundamentals",
+                "OS types and functions",
+                "Processes, threads, PCB and process states",
+                "CPU scheduling",
+                "Deadlocks",
+                "Synchronization",
+                "Paging and segmentation",
+                "Virtual memory and page replacement",
+                "File systems",
+                "Disk scheduling",
+                "Linux commands and permissions"
+            ],
+            "notes_files": [
+                "../notes/IT_02_IP_Subnetting.md",
+                "../notes/IT_03_Operating_Systems_Linux.md"
+            ],
+            "question_banks": {
+                "subnetting": "../question-banks/IT/IT_02_SUBNETTING_40.json",
+                "operating_systems": "../question-banks/IT/IT_03_OS_80.json"
+            },
+            "tests": [
+                {
+                    "test_id": "W1_D4_SUBNETTING",
+                    "type": "numerical",
+                    "questions": 30,
+                    "time_minutes": 30,
+                    "timing": "after_subnetting_revision"
+                },
+                {
+                    "test_id": "W1_D4_OS_CORE",
+                    "type": "topic_mixed",
+                    "questions": 60,
+                    "time_minutes": 50,
+                    "timing": "after_os_revision"
+                }
+            ],
+            "maintenance": {
+                "reasoning": {
+                    "topics": [
+                        "Ranking",
+                        "One easy linear-seating set"
+                    ],
+                    "target_questions": 30,
+                    "time_minutes": 50
+                },
+                "quantitative_aptitude": {
+                    "topics": [
+                        "Quadratic equations",
+                        "Percentage",
+                        "Ratio"
+                    ],
+                    "target_questions": 40,
+                    "time_minutes": 60
+                },
+                "english": {
+                    "topics": [
+                        "Tense consistency",
+                        "One short reading-comprehension passage"
+                    ],
+                    "target_questions": 25,
+                    "time_minutes": 45
+                }
+            },
+            "completion_gate": [
+                "Solve basic CIDR questions within 60 seconds.",
+                "Differentiate scheduling algorithms and metrics.",
+                "Recall all four necessary deadlock conditions.",
+                "Solve standard page-replacement questions.",
+                "Recognize common Linux commands and permissions."
+            ]
+        },
+        {
+            "day_number": 5,
+            "date": "2026-08-10",
+            "day_name": "Monday",
+            "mode": "internship_compatible",
+            "internship": {
+                "reporting_time": "09:00",
+                "end_time": null,
+                "commute_minutes": null
+            },
+            "primary_topic_ids": [
+                "IT_04"
+            ],
+            "primary_focus": "Data Structures and Algorithms",
+            "subtopic_ids": [
+                "IT_04_01",
+                "IT_04_02",
+                "IT_04_03",
+                "IT_04_04",
+                "IT_04_05",
+                "IT_04_06",
+                "IT_04_07",
+                "IT_04_08",
+                "IT_04_09",
+                "IT_04_10",
+                "IT_04_11",
+                "IT_04_12"
+            ],
+            "subtopics": [
+                "Arrays",
+                "Linked lists",
+                "Stacks",
+                "Queues",
+                "Trees",
+                "BST and traversals",
+                "Heaps and AVL fundamentals",
+                "Graphs, BFS and DFS",
+                "Hashing",
+                "Searching",
+                "Sorting",
+                "Big-O and algorithmic paradigms"
+            ],
+            "notes_file": "../notes/IT_04_DSA.md",
+            "question_banks": {
+                "practice": "../question-banks/IT/IT_04_DSA_100.json"
+            },
+            "mandatory_floor": [
+                "Complete concise notes for all DSA subtopics.",
+                "Complete at least 50 DSA MCQs.",
+                "Review all wrong and guessed-correct answers.",
+                "Complete the minimum Reasoning, QA and English drills."
+            ],
+            "stretch_tasks": [
+                "Complete 25 additional DSA MCQs.",
+                "Create and revise the standard complexity table.",
+                "Retest wrong questions."
+            ],
+            "tests": [
+                {
+                    "test_id": "W1_D5_DSA_MIXED",
+                    "type": "topic_mixed",
+                    "questions": 75,
+                    "time_minutes": 60,
+                    "timing": "after_notes",
+                    "minimum_questions_if_internship_is_heavy": 50
+                }
+            ],
+            "maintenance": {
+                "reasoning": {
+                    "topics": [
+                        "Quick-topic mixed drill"
+                    ],
+                    "target_questions": 20,
+                    "time_minutes": 25
+                },
+                "quantitative_aptitude": {
+                    "topics": [
+                        "Simplification",
+                        "Number Series"
+                    ],
+                    "target_questions": 20,
+                    "time_minutes": 30
+                },
+                "english": {
+                    "topics": [
+                        "Error Detection",
+                        "One short reading-comprehension passage"
+                    ],
+                    "target_questions": 15,
+                    "time_minutes": 25
+                }
+            },
+            "completion_gate": [
+                "Recall standard operation and sorting complexities.",
+                "Trace basic tree traversals.",
+                "Differentiate BFS and DFS.",
+                "Achieve at least 80 percent accuracy on direct DSA questions."
+            ]
+        },
+        {
+            "day_number": 6,
+            "date": "2026-08-11",
+            "day_name": "Tuesday",
+            "mode": "internship_compatible",
+            "primary_topic_ids": [
+                "IT_05",
+                "IT_06"
+            ],
+            "primary_focus": "Programming, OOP, Cybersecurity and Cryptography",
+            "subtopic_ids": [
+                "IT_05_01",
+                "IT_05_02",
+                "IT_05_03",
+                "IT_05_04",
+                "IT_05_05",
+                "IT_05_06",
+                "IT_05_07",
+                "IT_05_08",
+                "IT_06_01",
+                "IT_06_02",
+                "IT_06_03",
+                "IT_06_04",
+                "IT_06_05",
+                "IT_06_06",
+                "IT_06_07",
+                "IT_06_08",
+                "IT_06_09"
+            ],
+            "notes_files": [
+                "../notes/IT_05_Programming_OOP.md",
+                "../notes/IT_06_Cybersecurity_Cryptography.md"
+            ],
+            "question_banks": {
+                "programming_oop": "../question-banks/IT/IT_05_PROGRAMMING_OOP_60.json",
+                "cybersecurity": "../question-banks/IT/IT_06_CYBERSECURITY_60.json"
+            },
+            "mandatory_floor": [
+                "Complete OOP pillars, overloading, overriding and exception concepts.",
+                "Complete security fundamentals, cryptography distinctions and attack classification.",
+                "Attempt at least 60 combined questions.",
+                "Review all wrong and guessed-correct answers."
+            ],
+            "stretch_tasks": [
+                "Complete 20 additional questions.",
+                "Retest weak programming-output and security-scenario questions."
+            ],
+            "tests": [
+                {
+                    "test_id": "W1_D6_OOP_SECURITY",
+                    "type": "combined_topic_mixed",
+                    "questions": 80,
+                    "time_minutes": 64,
+                    "timing": "after_notes",
+                    "minimum_questions_if_internship_is_heavy": 60
+                }
+            ],
+            "maintenance": {
+                "reasoning": {
+                    "topics": [
+                        "One easy circular-seating or floor-based set"
+                    ],
+                    "target_questions": 15,
+                    "time_minutes": 30
+                },
+                "quantitative_aptitude": {
+                    "topics": [
+                        "Percentage",
+                        "Ratio",
+                        "Average"
+                    ],
+                    "target_questions": 20,
+                    "time_minutes": 30
+                },
+                "english": {
+                    "topics": [
+                        "Cloze Test",
+                        "One short reading-comprehension passage"
+                    ],
+                    "target_questions": 15,
+                    "time_minutes": 25
+                }
+            },
+            "completion_gate": [
+                "Explain all four OOP pillars with examples.",
+                "Differentiate overloading and overriding.",
+                "Differentiate encryption, hashing and digital signatures.",
+                "Classify common malware, attacks and security controls.",
+                "Achieve at least 85 percent accuracy on direct security questions."
+            ]
+        },
+        {
+            "day_number": 7,
+            "date": "2026-08-12",
+            "day_name": "Wednesday",
+            "mode": "internship_compatible",
+            "primary_topic_ids": [
+                "IT_07",
+                "IT_08",
+                "IT_09",
+                "IT_10",
+                "IT_11",
+                "IT_12",
+                "IT_13"
+            ],
+            "primary_focus": "Mandatory IT breadth pass and Week 1 consolidation",
+            "subtopics": [
+                "Software Engineering and testing",
+                "Computer Organization and Digital Logic",
+                "Web Technologies",
+                "Cloud and Virtualization",
+                "Storage, backup and disaster recovery",
+                "Banking and Payment Technology",
+                "AI, ML, Data Warehousing and Data Mining",
+                "Computer Fundamentals and IT Systems"
+            ],
+            "notes_files": [
+                "../notes/IT_07_Software_Engineering.md",
+                "../notes/IT_08_COA_Digital_Logic.md",
+                "../notes/IT_09_Web_Technologies.md",
+                "../notes/IT_10_Cloud_Storage_DR.md",
+                "../notes/IT_11_Banking_Payment_Technology.md",
+                "../notes/IT_12_AI_ML_Data.md",
+                "../notes/IT_13_Computer_Fundamentals.md"
+            ],
+            "question_banks": {
+                "breadth": "../question-banks/IT/IT_WEEK1_BREADTH_150.json",
+                "weekly_mixed": "../question-banks/IT/IT_WEEK1_MIXED_100.json"
+            },
+            "mandatory_floor": [
+                "Complete a concise first pass of every remaining mandatory IT topic.",
+                "Attempt two timed IT sectionals.",
+                "Generate a topic-wise Week 2 repair list.",
+                "Complete one short sectional each for Reasoning, QA and English."
+            ],
+            "stretch_tasks": [
+                "Complete the 75-question weekly recall test.",
+                "Retest all Week 1 high-confidence wrong answers.",
+                "Prepare rapid-recall sheets for ports, complexities, commands and definitions."
+            ],
+            "tests": [
+                {
+                    "test_id": "W1_D7_IT_SECTIONAL_1",
+                    "type": "sectional",
+                    "questions": 25,
+                    "time_minutes": 20,
+                    "timing": "exam_mode"
+                },
+                {
+                    "test_id": "W1_D7_IT_SECTIONAL_2",
+                    "type": "sectional",
+                    "questions": 25,
+                    "time_minutes": 20,
+                    "timing": "exam_mode"
+                },
+                {
+                    "test_id": "W1_D7_WEEKLY_RECALL",
+                    "type": "weekly_mixed",
+                    "questions": 75,
+                    "time_minutes": 60,
+                    "timing": "after_sectional_analysis",
+                    "mandatory": false
+                }
+            ],
+            "maintenance": {
+                "reasoning": {
+                    "type": "sectional",
+                    "time_minutes": 20
+                },
+                "quantitative_aptitude": {
+                    "type": "sectional",
+                    "time_minutes": 20
+                },
+                "english": {
+                    "type": "sectional",
+                    "time_minutes": 20
+                }
+            },
+            "completion_gate": [
+                "Every mandatory IT topic has received at least one first pass.",
+                "Core IT mixed accuracy is at least 82 percent.",
+                "Every wrong and guessed-correct response is classified.",
+                "A ranked Week 2 repair list is generated from actual results."
+            ]
+        }
+    ],
+    "week_1_targets": {
+        "mandatory_it_topics_activated": 13,
+        "mandatory_subtopics_activated": 103,
+        "it_questions_reviewed": {
+            "minimum": 600,
+            "stretch": 750
+        },
+        "it_sectionals": {
+            "minimum": 2,
+            "stretch": 3
+        },
+        "reading_comprehension_passages": 7,
+        "reasoning_questions": {
+            "minimum": 150,
+            "stretch": 220
+        },
+        "quantitative_aptitude_questions": {
+            "minimum": 180,
+            "stretch": 250
+        },
+        "english_questions": {
+            "minimum": 120,
+            "stretch": 180
+        }
+    },
+    "result_requirements": {
+        "track_attempted": true,
+        "track_correct": true,
+        "track_wrong": true,
+        "track_unattempted": true,
+        "track_marked_for_review": true,
+        "track_guessed_correct": true,
+        "track_confidence": true,
+        "track_time_per_question": true,
+        "track_topic_accuracy": true,
+        "track_subtopic_accuracy": true,
+        "track_error_type": true,
+        "export_formats": [
+            "json",
+            "csv"
+        ]
+    },
+    "week_2_handoff": {
+        "output_file": "../results/analyzed/week_1_review_and_week_2_repairs.json",
+        "required_outputs": [
+            "Topic-wise accuracy",
+            "Subtopic-wise accuracy",
+            "Average time per question",
+            "Repeated error types",
+            "High-confidence wrong answers",
+            "Guessed-correct answers",
+            "Weak topics ranked by urgency",
+            "Week 2 repair tasks"
+        ]
+    },
+    "definition_of_done": [
+        "All 13 mandatory IT topics have received a first pass.",
+        "Core topics have been tested under timed conditions.",
+        "All wrong and guessed-correct answers have been reviewed.",
+        "Reasoning, Quantitative Aptitude and English maintenance has been completed daily.",
+        "Week 2 priorities are based on exported test evidence rather than intuition."
+    ]
+}

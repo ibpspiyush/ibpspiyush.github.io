@@ -1,0 +1,154 @@
+{
+  "plan_id": "IBPS_SO_IT_WEEK_1_2026",
+  "bindings_version": "1.0.0",
+  "default_selection": "seeded",
+  "bindings": [
+    {
+      "test_id": "W1_D1_DBMS_DIAGNOSTIC",
+      "sources": [
+        {
+          "bank_id": "IT_01_DBMS_DIAGNOSTIC_30",
+          "question_count": 30
+        }
+      ]
+    },
+    {
+      "test_id": "W1_D1_DBMS_PRACTICE",
+      "sources": [
+        {
+          "bank_id": "IT_01_DBMS_PRACTICE_90",
+          "question_count": 60
+        }
+      ]
+    },
+    {
+      "test_id": "W1_D1_DBMS_MASTERY",
+      "selection_seed": "mastery-v1",
+      "sources": [
+        {
+          "bank_id": "IT_01_DBMS_PRACTICE_90",
+          "question_count": 20
+        },
+        {
+          "bank_id": "IT_01_DBMS_DIAGNOSTIC_30",
+          "question_count": 10
+        }
+      ]
+    },
+    {
+      "test_id": "W1_D2_SQL_DIAGNOSTIC",
+      "sources": [
+        {
+          "bank_id": "IT_01_SQL_DIAGNOSTIC_25",
+          "question_count": 25
+        }
+      ]
+    },
+    {
+      "test_id": "W1_D2_SQL_PRACTICE",
+      "sources": [
+        {
+          "bank_id": "IT_01_SQL_PRACTICE_100",
+          "question_count": 75
+        }
+      ]
+    },
+    {
+      "test_id": "W1_D2_DBMS_SQL_MASTERY",
+      "selection_seed": "mixed-mastery-v1",
+      "sources": [
+        {
+          "bank_id": "IT_01_DBMS_PRACTICE_90",
+          "question_count": 25
+        },
+        {
+          "bank_id": "IT_01_SQL_PRACTICE_100",
+          "question_count": 25
+        }
+      ]
+    },
+    {
+      "test_id": "W1_D3_NETWORKS_CORE",
+      "sources": [
+        {
+          "bank_id": "IT_02_NETWORKS_CORE_100",
+          "question_count": 90
+        }
+      ]
+    },
+    {
+      "test_id": "W1_D4_SUBNETTING",
+      "sources": [
+        {
+          "bank_id": "IT_02_SUBNETTING_40",
+          "question_count": 30
+        }
+      ]
+    },
+    {
+      "test_id": "W1_D4_OS_CORE",
+      "sources": [
+        {
+          "bank_id": "IT_03_OS_80",
+          "question_count": 60
+        }
+      ]
+    },
+    {
+      "test_id": "W1_D5_DSA_MIXED",
+      "light_question_count": 50,
+      "sources": [
+        {
+          "bank_id": "IT_04_DSA_100",
+          "question_count": 75
+        }
+      ]
+    },
+    {
+      "test_id": "W1_D6_OOP_SECURITY",
+      "light_question_count": 60,
+      "sources": [
+        {
+          "bank_id": "IT_05_PROGRAMMING_OOP_60",
+          "question_count": 40
+        },
+        {
+          "bank_id": "IT_06_CYBERSECURITY_60",
+          "question_count": 40
+        }
+      ]
+    },
+    {
+      "test_id": "W1_D7_IT_SECTIONAL_1",
+      "selection_seed": "sectional-1",
+      "sources": [
+        {
+          "bank_id": "IT_WEEK1_BREADTH_150",
+          "question_count": 25
+        }
+      ]
+    },
+    {
+      "test_id": "W1_D7_IT_SECTIONAL_2",
+      "selection_seed": "sectional-2",
+      "exclude_test_ids": [
+        "W1_D7_IT_SECTIONAL_1"
+      ],
+      "sources": [
+        {
+          "bank_id": "IT_WEEK1_BREADTH_150",
+          "question_count": 25
+        }
+      ]
+    },
+    {
+      "test_id": "W1_D7_WEEKLY_RECALL",
+      "sources": [
+        {
+          "bank_id": "IT_WEEK1_MIXED_100",
+          "question_count": 75
+        }
+      ]
+    }
+  ]
+}
