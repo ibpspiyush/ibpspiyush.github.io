@@ -1,0 +1,1633 @@
+{
+    "bank_id": "IT_01_DBMS_DIAGNOSTIC_30",
+    "schema_version": "1.0.0",
+    "bank_version": "1.0.0",
+    "status": "draft",
+    "exam": {
+        "organization": "IBPS",
+        "post": "IT Officer Scale-I"
+    },
+    "stage": "Prelims",
+    "title": "DBMS Foundations, Functional Dependencies and Normalization - Prelims Diagnostic",
+    "description": "A 30-question diagnostic covering DBMS architecture, ER modeling, relational terminology, keys, integrity constraints, functional dependencies, and normalization.",
+    "language": "English",
+    "test_type": "diagnostic",
+    "topic_ids": [
+        "IT_01"
+    ],
+    "subtopic_ids": [
+        "IT_01_01",
+        "IT_01_02",
+        "IT_01_03",
+        "IT_01_04",
+        "IT_01_05",
+        "IT_01_06",
+        "IT_01_07"
+    ],
+    "created_on": "2026-08-06",
+    "updated_on": null,
+    "source_policy": "original_exam_focused",
+    "settings": {
+        "total_questions": 30,
+        "time_limit_minutes": 24,
+        "default_marks": 2,
+        "negative_marking": {
+            "enabled": true,
+            "mode": "fixed",
+            "value": 0.5,
+            "verification_status": "configurable_unverified"
+        },
+        "shuffle_questions": true,
+        "shuffle_options": false,
+        "allow_clear_response": true,
+        "allow_mark_for_review": true,
+        "allow_previous_navigation": true,
+        "autosave": true,
+        "show_explanations": "after_submission"
+    },
+    "questions": [
+        {
+            "question_id": "DBMS_D30_Q001",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_01",
+            "subtopic_name": "DBMS architecture and data independence",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question_text": "Which level of the three-schema architecture describes file organization, storage blocks and access paths?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "External level",
+                    "explanation": "The external level defines user-specific views."
+                },
+                {
+                    "id": "B",
+                    "text": "Conceptual level",
+                    "explanation": "The conceptual level describes the overall logical database structure."
+                },
+                {
+                    "id": "C",
+                    "text": "Internal level",
+                    "explanation": "The internal level describes physical storage structures and access paths."
+                },
+                {
+                    "id": "D",
+                    "text": "Application level",
+                    "explanation": "Application level is not one of the standard three schema levels."
+                }
+            ],
+            "correct_option": "C",
+            "explanation": "The internal schema describes how data is physically stored, including file organization, blocks, indexes and access paths.",
+            "concept_rule": "Internal means physical storage; conceptual means logical structure; external means user-specific view.",
+            "common_trap": "Tables and relationships belong to the conceptual level, not the internal level.",
+            "estimated_time_seconds": 30,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "architecture",
+                "data-abstraction",
+                "prelims",
+                "diagnostic"
+            ],
+            "stage_relevance": [
+                "Prelims"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "unreviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "DBMS_D30_Q002",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_01",
+            "subtopic_name": "DBMS architecture and data independence",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question_text": "A database administrator changes the file organization and creates an index without modifying the conceptual schema. Which property is demonstrated?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Logical data independence",
+                    "explanation": "Logical data independence concerns conceptual-schema changes being hidden from external schemas."
+                },
+                {
+                    "id": "B",
+                    "text": "Physical data independence",
+                    "explanation": "It permits storage-level changes without changing the conceptual schema."
+                },
+                {
+                    "id": "C",
+                    "text": "Entity integrity",
+                    "explanation": "Entity integrity requires primary-key components to be non-NULL."
+                },
+                {
+                    "id": "D",
+                    "text": "Referential integrity",
+                    "explanation": "Referential integrity governs foreign-key references."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "Changing indexes or file organization affects the internal schema. Hiding such changes from the conceptual schema demonstrates physical data independence.",
+            "concept_rule": "Internal-schema change hidden from the conceptual level is physical data independence.",
+            "common_trap": "Adding an index is a physical change, not a logical-schema change.",
+            "estimated_time_seconds": 35,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "physical-data-independence",
+                "architecture",
+                "prelims",
+                "diagnostic"
+            ],
+            "stage_relevance": [
+                "Prelims"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "unreviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "DBMS_D30_Q003",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_01",
+            "subtopic_name": "DBMS architecture and data independence",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "Which change most directly demonstrates logical data independence?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Moving a data file to another disk",
+                    "explanation": "This is an internal-storage change."
+                },
+                {
+                    "id": "B",
+                    "text": "Changing the database block size",
+                    "explanation": "Block size belongs to the internal level."
+                },
+                {
+                    "id": "C",
+                    "text": "Adding an attribute to the conceptual schema while preserving existing user views",
+                    "explanation": "The conceptual schema changes while external schemas remain unaffected."
+                },
+                {
+                    "id": "D",
+                    "text": "Replacing one indexing technique with another",
+                    "explanation": "An indexing change concerns physical storage."
+                }
+            ],
+            "correct_option": "C",
+            "explanation": "Logical data independence permits changes to the conceptual schema without requiring changes to external schemas or dependent application interfaces.",
+            "concept_rule": "Conceptual-schema change hidden from external views is logical data independence.",
+            "common_trap": "Disk, block and index changes demonstrate physical data independence.",
+            "estimated_time_seconds": 40,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "logical-data-independence",
+                "architecture",
+                "prelims",
+                "diagnostic"
+            ],
+            "stage_relevance": [
+                "Prelims"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "unreviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "DBMS_D30_Q004",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_02",
+            "subtopic_name": "ER model, entities, relationships and cardinality",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "Which statement about a weak entity is correct?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "It cannot have attributes of its own",
+                    "explanation": "A weak entity can have attributes, including a partial key."
+                },
+                {
+                    "id": "B",
+                    "text": "Its partial key alone always identifies it globally",
+                    "explanation": "The partial key usually distinguishes weak entities only within the same owner."
+                },
+                {
+                    "id": "C",
+                    "text": "Its identifier normally combines its partial key with the key of its owner entity",
+                    "explanation": "The owner key and partial key jointly identify a weak entity."
+                },
+                {
+                    "id": "D",
+                    "text": "It has partial participation in its identifying relationship",
+                    "explanation": "A weak entity normally has total participation in its identifying relationship."
+                }
+            ],
+            "correct_option": "C",
+            "explanation": "A weak entity lacks a sufficient independent key. Its identifier normally combines the owner's key with its partial key.",
+            "concept_rule": "Weak-entity identifier equals owner key plus partial key.",
+            "common_trap": "A partial key need not identify the weak entity independently.",
+            "estimated_time_seconds": 40,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "er-model",
+                "weak-entity",
+                "prelims",
+                "diagnostic"
+            ],
+            "stage_relevance": [
+                "Prelims"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "unreviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "DBMS_D30_Q005",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_02",
+            "subtopic_name": "ER model, entities, relationships and cardinality",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question_text": "Every employee must belong to exactly one department, while a department may have many employees. From the employee side, which description is correct?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Partial participation and one-to-many cardinality",
+                    "explanation": "Participation is total because every employee must participate."
+                },
+                {
+                    "id": "B",
+                    "text": "Total participation and many-to-one cardinality",
+                    "explanation": "Many employees can belong to one department, and every employee must participate."
+                },
+                {
+                    "id": "C",
+                    "text": "Total participation and many-to-many cardinality",
+                    "explanation": "Each employee belongs to exactly one department, not multiple departments."
+                },
+                {
+                    "id": "D",
+                    "text": "Partial participation and one-to-one cardinality",
+                    "explanation": "Neither part matches the stated rule."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "Participation is total because every employee must belong to a department. From Employee to Department, the relationship is many-to-one.",
+            "concept_rule": "Participation specifies the minimum; cardinality specifies the maximum.",
+            "common_trap": "Total participation is not another name for one-to-one cardinality.",
+            "estimated_time_seconds": 40,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "er-model",
+                "cardinality",
+                "participation",
+                "prelims",
+                "diagnostic"
+            ],
+            "stage_relevance": [
+                "Prelims"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "unreviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "DBMS_D30_Q006",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_03",
+            "subtopic_name": "Relational model terminology",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question_text": "A relation has 6 attributes and currently contains 250 tuples. What are its degree and cardinality, respectively?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "6 and 250",
+                    "explanation": "Degree is the number of attributes; cardinality is the number of tuples."
+                },
+                {
+                    "id": "B",
+                    "text": "250 and 6",
+                    "explanation": "This reverses degree and cardinality."
+                },
+                {
+                    "id": "C",
+                    "text": "6 and 6",
+                    "explanation": "Cardinality is not the number of attributes."
+                },
+                {
+                    "id": "D",
+                    "text": "250 and 250",
+                    "explanation": "Degree is not the number of tuples."
+                }
+            ],
+            "correct_option": "A",
+            "explanation": "In the relational model, degree is the number of attributes and cardinality is the number of tuples.",
+            "concept_rule": "Relation degree equals columns; relation cardinality equals rows.",
+            "common_trap": "ER-model cardinality has a different meaning.",
+            "estimated_time_seconds": 25,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "relational-model",
+                "degree",
+                "cardinality",
+                "prelims",
+                "diagnostic"
+            ],
+            "stage_relevance": [
+                "Prelims"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "unreviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "DBMS_D30_Q007",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_03",
+            "subtopic_name": "Relational model terminology",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "Which statement is true under the formal relational model?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "The order of tuples is logically significant",
+                    "explanation": "A relation is a set of tuples, so tuple order has no logical significance."
+                },
+                {
+                    "id": "B",
+                    "text": "Duplicate tuples are permitted because a relation is a multiset",
+                    "explanation": "A formal relation is a set, so duplicate tuples are not permitted."
+                },
+                {
+                    "id": "C",
+                    "text": "Each attribute draws its values from a defined domain",
+                    "explanation": "Each attribute is associated with a domain of permitted values."
+                },
+                {
+                    "id": "D",
+                    "text": "Attributes with identical domains must have identical names",
+                    "explanation": "Attributes within a relation have distinct names even when their domains are the same."
+                }
+            ],
+            "correct_option": "C",
+            "explanation": "Under the formal relational model, attribute values come from defined domains, duplicate tuples are absent, and tuple or attribute order has no logical significance.",
+            "concept_rule": "A formal relation is an unordered set of distinct tuples over defined domains.",
+            "common_trap": "SQL tables may permit duplicate rows, but formal relations do not.",
+            "estimated_time_seconds": 40,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "relational-model",
+                "relation-properties",
+                "prelims",
+                "diagnostic"
+            ],
+            "stage_relevance": [
+                "Prelims"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "unreviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "DBMS_D30_Q008",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_04",
+            "subtopic_name": "Keys: super, candidate, primary, alternate, composite and foreign",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question_text": "Which property distinguishes a candidate key from a general super key?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "It contains exactly one attribute",
+                    "explanation": "A candidate key may contain multiple attributes."
+                },
+                {
+                    "id": "B",
+                    "text": "It must be selected as the primary key",
+                    "explanation": "Unselected candidate keys are alternate keys."
+                },
+                {
+                    "id": "C",
+                    "text": "It is minimal with respect to uniqueness",
+                    "explanation": "No attribute can be removed from a candidate key while retaining uniqueness."
+                },
+                {
+                    "id": "D",
+                    "text": "It cannot contain natural attributes",
+                    "explanation": "A candidate key may be natural or surrogate."
+                }
+            ],
+            "correct_option": "C",
+            "explanation": "A candidate key is a minimal super key. It uniquely identifies every tuple, and none of its proper subsets does so.",
+            "concept_rule": "Candidate key equals uniqueness plus minimality.",
+            "common_trap": "Minimal means no proper subset remains a super key, not the shortest displayed value.",
+            "estimated_time_seconds": 30,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "keys",
+                "candidate-key",
+                "super-key",
+                "prelims",
+                "diagnostic"
+            ],
+            "stage_relevance": [
+                "Prelims"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "unreviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "DBMS_D30_Q009",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_04",
+            "subtopic_name": "Keys: super, candidate, primary, alternate, composite and foreign",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "A relation has candidate keys {A, B} and {C}. The designer selects {C} as the primary key. Which statement is correct?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Only C is a prime attribute",
+                    "explanation": "Prime status is based on membership in any candidate key."
+                },
+                {
+                    "id": "B",
+                    "text": "A, B and C are all prime attributes",
+                    "explanation": "Each attribute belongs to at least one candidate key."
+                },
+                {
+                    "id": "C",
+                    "text": "A and B become non-prime because their key was not selected",
+                    "explanation": "Primary-key selection does not alter candidate-key membership."
+                },
+                {
+                    "id": "D",
+                    "text": "The relation has no alternate key",
+                    "explanation": "The unselected candidate key {A, B} is an alternate key."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "An attribute is prime if it belongs to any candidate key. Therefore, A, B and C are all prime attributes.",
+            "concept_rule": "Prime means membership in any candidate key, not only the primary key.",
+            "common_trap": "Do not classify prime attributes using only the selected primary key.",
+            "estimated_time_seconds": 40,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "keys",
+                "prime-attribute",
+                "alternate-key",
+                "prelims",
+                "diagnostic"
+            ],
+            "stage_relevance": [
+                "Prelims"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "unreviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "DBMS_D30_Q010",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_04",
+            "subtopic_name": "Keys: super, candidate, primary, alternate, composite and foreign",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "Which statement about a foreign key is generally correct?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Its values must always be unique",
+                    "explanation": "Multiple rows may reference the same parent row, so foreign-key values may repeat."
+                },
+                {
+                    "id": "B",
+                    "text": "It can reference only a primary key and never another candidate key",
+                    "explanation": "A foreign key may reference an eligible candidate or unique key, subject to DBMS rules."
+                },
+                {
+                    "id": "C",
+                    "text": "It may be composite and its values may repeat",
+                    "explanation": "A foreign key can contain multiple attributes and need not be unique."
+                },
+                {
+                    "id": "D",
+                    "text": "It can never reference the same relation",
+                    "explanation": "Self-referencing foreign keys are valid."
+                }
+            ],
+            "correct_option": "C",
+            "explanation": "A foreign key may contain multiple attributes, may have repeated values and may reference another relation or the same relation.",
+            "concept_rule": "A foreign key enforces reference validity, not uniqueness.",
+            "common_trap": "A foreign key is not necessarily unique, single-attribute or non-NULL.",
+            "estimated_time_seconds": 40,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "keys",
+                "foreign-key",
+                "prelims",
+                "diagnostic"
+            ],
+            "stage_relevance": [
+                "Prelims"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "unreviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "DBMS_D30_Q011",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_05",
+            "subtopic_name": "Integrity constraints and cascading actions",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question_text": "Which integrity rule requires every component of a primary key to be non-NULL?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Domain integrity",
+                    "explanation": "Domain integrity restricts values to their permitted domains."
+                },
+                {
+                    "id": "B",
+                    "text": "Entity integrity",
+                    "explanation": "Entity integrity requires every primary-key component to be non-NULL."
+                },
+                {
+                    "id": "C",
+                    "text": "Referential integrity",
+                    "explanation": "Referential integrity governs valid foreign-key references."
+                },
+                {
+                    "id": "D",
+                    "text": "Transaction isolation",
+                    "explanation": "Transaction isolation concerns concurrent execution."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "Entity integrity ensures that every tuple has a valid identity by prohibiting NULL in primary-key components.",
+            "concept_rule": "Primary-key non-NULL requirement is entity integrity.",
+            "common_trap": "Referential integrity concerns foreign keys, not primary-key nullability.",
+            "estimated_time_seconds": 25,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "integrity",
+                "entity-integrity",
+                "prelims",
+                "diagnostic"
+            ],
+            "stage_relevance": [
+                "Prelims"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "unreviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "DBMS_D30_Q012",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_05",
+            "subtopic_name": "Integrity constraints and cascading actions",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "EMPLOYEE.DeptID references DEPARTMENT.DeptID. What does ON DELETE SET NULL do when a referenced department row is deleted?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Deletes every referencing employee row",
+                    "explanation": "That is the behavior of ON DELETE CASCADE."
+                },
+                {
+                    "id": "B",
+                    "text": "Sets EMPLOYEE.DeptID to NULL in referencing rows, provided NULL is allowed",
+                    "explanation": "SET NULL clears the foreign-key reference while retaining the child rows."
+                },
+                {
+                    "id": "C",
+                    "text": "Copies the deleted DeptID into a backup column",
+                    "explanation": "Referential actions do not automatically create backup copies."
+                },
+                {
+                    "id": "D",
+                    "text": "Always rejects the department deletion",
+                    "explanation": "Rejecting the deletion corresponds to restrictive behavior."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "ON DELETE SET NULL replaces the foreign-key values in referencing rows with NULL, provided the foreign-key columns permit NULL.",
+            "concept_rule": "CASCADE deletes child rows; SET NULL retains them but clears their reference.",
+            "common_trap": "SET NULL cannot be applied successfully when the foreign-key column is NOT NULL.",
+            "estimated_time_seconds": 40,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "integrity",
+                "referential-actions",
+                "foreign-key",
+                "prelims",
+                "diagnostic"
+            ],
+            "stage_relevance": [
+                "Prelims"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "unreviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "DBMS_D30_Q013",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_06",
+            "subtopic_name": "Functional dependencies",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question_text": "Which functional dependency is trivial?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "{A, B} -> A",
+                    "explanation": "It is trivial because the right-hand side is a subset of the left-hand side."
+                },
+                {
+                    "id": "B",
+                    "text": "A -> B",
+                    "explanation": "It is non-trivial when B is not contained in A."
+                },
+                {
+                    "id": "C",
+                    "text": "{A, B} -> C",
+                    "explanation": "C is not a subset of the determinant."
+                },
+                {
+                    "id": "D",
+                    "text": "C -> {A, B}",
+                    "explanation": "The right-hand side is not a subset of C."
+                }
+            ],
+            "correct_option": "A",
+            "explanation": "A functional dependency X -> Y is trivial when Y is a subset of X.",
+            "concept_rule": "RHS subset of LHS means trivial FD.",
+            "common_trap": "A dependency is not trivial merely because it appears obvious in sample data.",
+            "estimated_time_seconds": 25,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "functional-dependency",
+                "trivial-fd",
+                "prelims",
+                "diagnostic"
+            ],
+            "stage_relevance": [
+                "Prelims"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "unreviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "DBMS_D30_Q014",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_06",
+            "subtopic_name": "Functional dependencies",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "For R(A, B, C, D), let F = {A -> B, B -> C, C -> D}. What is A+ under F?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "{A, B}",
+                    "explanation": "This stops before applying B -> C and C -> D."
+                },
+                {
+                    "id": "B",
+                    "text": "{A, B, C}",
+                    "explanation": "This stops before applying C -> D."
+                },
+                {
+                    "id": "C",
+                    "text": "{A, B, C, D}",
+                    "explanation": "A determines B, B determines C, and C determines D."
+                },
+                {
+                    "id": "D",
+                    "text": "{A, D}",
+                    "explanation": "The closure must include the intermediate attributes B and C."
+                }
+            ],
+            "correct_option": "C",
+            "explanation": "Starting with A, apply A -> B, then B -> C, and finally C -> D. Thus, A+ contains every attribute of R.",
+            "concept_rule": "Continue applying dependencies until the closure stops growing.",
+            "common_trap": "Do not stop after only one round of FD application.",
+            "estimated_time_seconds": 45,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "functional-dependency",
+                "attribute-closure",
+                "prelims",
+                "diagnostic"
+            ],
+            "stage_relevance": [
+                "Prelims"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "unreviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "DBMS_D30_Q015",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_06",
+            "subtopic_name": "Functional dependencies",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "For R(A, B, C, D), let F = {A -> B, B -> A, C -> D}. Which list gives all candidate keys?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "{A} and {B}",
+                    "explanation": "Neither A nor B determines C, so neither alone is a super key."
+                },
+                {
+                    "id": "B",
+                    "text": "{A, C} and {B, C}",
+                    "explanation": "Either A or B can be combined with C to determine every attribute."
+                },
+                {
+                    "id": "C",
+                    "text": "{A, B, C}",
+                    "explanation": "This is a super key but is not minimal."
+                },
+                {
+                    "id": "D",
+                    "text": "{C} and {D}",
+                    "explanation": "C determines only D, while D determines no additional attributes."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "C must be included because it cannot be derived. A and B determine each other, so combining C with either A or B gives a minimal super key.",
+            "concept_rule": "A candidate key must determine every attribute and be minimal.",
+            "common_trap": "A set may be a super key but fail candidate-key minimality.",
+            "estimated_time_seconds": 55,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "functional-dependency",
+                "candidate-key",
+                "closure",
+                "prelims",
+                "diagnostic"
+            ],
+            "stage_relevance": [
+                "Prelims"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "unreviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "DBMS_D30_Q016",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_06",
+            "subtopic_name": "Functional dependencies",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "In R(StudentID, CourseID, StudentName, Grade), the candidate key is {StudentID, CourseID}. Given StudentID -> StudentName, which type of dependency does StudentName have on the candidate key?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Full functional dependency",
+                    "explanation": "The entire composite key is not required to determine StudentName."
+                },
+                {
+                    "id": "B",
+                    "text": "Partial dependency",
+                    "explanation": "StudentName depends on StudentID, a proper subset of the candidate key."
+                },
+                {
+                    "id": "C",
+                    "text": "Trivial dependency",
+                    "explanation": "StudentName is not a subset of StudentID."
+                },
+                {
+                    "id": "D",
+                    "text": "Multivalued dependency",
+                    "explanation": "The stated rule is a functional dependency."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "StudentName is a non-prime attribute determined by StudentID, which is a proper subset of the composite candidate key.",
+            "concept_rule": "A non-prime attribute depending on part of a composite candidate key creates a partial dependency.",
+            "common_trap": "Do not call it full dependency when only part of the composite key is required.",
+            "estimated_time_seconds": 40,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "functional-dependency",
+                "partial-dependency",
+                "prelims",
+                "diagnostic"
+            ],
+            "stage_relevance": [
+                "Prelims"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "unreviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "DBMS_D30_Q017",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_06",
+            "subtopic_name": "Functional dependencies",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "Given X -> Y and Y -> Z, which Armstrong inference rule directly derives X -> Z?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Reflexivity",
+                    "explanation": "Reflexivity applies when the right-hand side is a subset of the left-hand side."
+                },
+                {
+                    "id": "B",
+                    "text": "Augmentation",
+                    "explanation": "Augmentation adds the same attribute set to both sides."
+                },
+                {
+                    "id": "C",
+                    "text": "Transitivity",
+                    "explanation": "Transitivity chains X -> Y and Y -> Z to derive X -> Z."
+                },
+                {
+                    "id": "D",
+                    "text": "Decomposition",
+                    "explanation": "Decomposition separates attributes on the right-hand side."
+                }
+            ],
+            "correct_option": "C",
+            "explanation": "Armstrong's transitivity rule states that X -> Y and Y -> Z imply X -> Z.",
+            "concept_rule": "X -> Y and Y -> Z imply X -> Z by transitivity.",
+            "common_trap": "Augmentation expands a dependency; it does not chain two dependencies.",
+            "estimated_time_seconds": 30,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "functional-dependency",
+                "armstrong-axioms",
+                "prelims",
+                "diagnostic"
+            ],
+            "stage_relevance": [
+                "Prelims"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "unreviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "DBMS_D30_Q018",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_06",
+            "subtopic_name": "Functional dependencies",
+            "difficulty": "hard",
+            "question_type": "single_correct",
+            "question_text": "For R(A, B, C, D, E), let F = {AB -> C, C -> D, D -> E}. Which statement is correct?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "A is a candidate key",
+                    "explanation": "A alone cannot derive B or the remaining attributes."
+                },
+                {
+                    "id": "B",
+                    "text": "B is a candidate key",
+                    "explanation": "B alone cannot derive A or the remaining attributes."
+                },
+                {
+                    "id": "C",
+                    "text": "AB is a candidate key",
+                    "explanation": "AB determines C, D and E, and neither A nor B alone determines all attributes."
+                },
+                {
+                    "id": "D",
+                    "text": "C is a candidate key",
+                    "explanation": "C determines D and E but cannot determine A or B."
+                }
+            ],
+            "correct_option": "C",
+            "explanation": "AB+ contains A, B, C, D and E. Neither A nor B alone is a super key, so AB is minimal and therefore a candidate key.",
+            "concept_rule": "After proving that a set is a super key, remove each attribute to test minimality.",
+            "common_trap": "Determining downstream attributes does not make C a key when it cannot determine A and B.",
+            "estimated_time_seconds": 55,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "functional-dependency",
+                "candidate-key",
+                "closure",
+                "prelims",
+                "diagnostic"
+            ],
+            "stage_relevance": [
+                "Prelims"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "unreviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "DBMS_D30_Q019",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_07",
+            "subtopic_name": "Normalization: 1NF, 2NF, 3NF and BCNF",
+            "difficulty": "easy",
+            "question_type": "single_correct",
+            "question_text": "Which condition is the primary requirement of First Normal Form?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Every determinant must be a super key",
+                    "explanation": "This is the BCNF requirement."
+                },
+                {
+                    "id": "B",
+                    "text": "Every non-prime attribute must depend directly on the primary key",
+                    "explanation": "This is not the primary requirement of 1NF."
+                },
+                {
+                    "id": "C",
+                    "text": "Attribute values must be atomic and repeating groups must be absent",
+                    "explanation": "This is the standard exam-level requirement of 1NF."
+                },
+                {
+                    "id": "D",
+                    "text": "Every dependency must be preserved after decomposition",
+                    "explanation": "Dependency preservation is a decomposition property."
+                }
+            ],
+            "correct_option": "C",
+            "explanation": "A relation is in 1NF when its attributes contain atomic values according to their intended domains and repeating groups are absent.",
+            "concept_rule": "1NF targets non-atomic values and repeating groups.",
+            "common_trap": "1NF does not eliminate partial or transitive dependencies.",
+            "estimated_time_seconds": 30,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "normalization",
+                "1nf",
+                "prelims",
+                "diagnostic"
+            ],
+            "stage_relevance": [
+                "Prelims"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "unreviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "DBMS_D30_Q020",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_07",
+            "subtopic_name": "Normalization: 1NF, 2NF, 3NF and BCNF",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "A relation is in 1NF, and every candidate key consists of exactly one attribute. Which statement must be true?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "The relation is automatically in 2NF",
+                    "explanation": "Single-attribute candidate keys have no proper non-empty subsets, so partial dependency cannot occur."
+                },
+                {
+                    "id": "B",
+                    "text": "The relation is automatically in 3NF",
+                    "explanation": "A prohibited transitive dependency may still exist."
+                },
+                {
+                    "id": "C",
+                    "text": "The relation is automatically in BCNF",
+                    "explanation": "A non-super-key determinant may still violate BCNF."
+                },
+                {
+                    "id": "D",
+                    "text": "The relation has no functional dependencies",
+                    "explanation": "Single-attribute candidate keys do not imply the absence of dependencies."
+                }
+            ],
+            "correct_option": "A",
+            "explanation": "Partial dependency requires dependence on a proper subset of a composite candidate key. Therefore, the relation is automatically in 2NF.",
+            "concept_rule": "Partial dependency requires a composite candidate key.",
+            "common_trap": "Automatic 2NF does not imply automatic 3NF or BCNF.",
+            "estimated_time_seconds": 40,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "normalization",
+                "2nf",
+                "candidate-key",
+                "prelims",
+                "diagnostic"
+            ],
+            "stage_relevance": [
+                "Prelims"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "unreviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "DBMS_D30_Q021",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_07",
+            "subtopic_name": "Normalization: 1NF, 2NF, 3NF and BCNF",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "Consider ENROLLMENT(StudentID, CourseID, StudentName, CourseName, Grade) with candidate key {StudentID, CourseID} and dependencies StudentID -> StudentName, CourseID -> CourseName, and {StudentID, CourseID} -> Grade. What is its highest normal form if it is in 1NF?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "1NF",
+                    "explanation": "Partial dependencies prevent the relation from satisfying 2NF."
+                },
+                {
+                    "id": "B",
+                    "text": "2NF",
+                    "explanation": "StudentName and CourseName depend on proper subsets of the composite key."
+                },
+                {
+                    "id": "C",
+                    "text": "3NF",
+                    "explanation": "A relation that violates 2NF cannot be in 3NF."
+                },
+                {
+                    "id": "D",
+                    "text": "BCNF",
+                    "explanation": "The non-super-key determinants also violate BCNF."
+                }
+            ],
+            "correct_option": "A",
+            "explanation": "StudentName depends only on StudentID, while CourseName depends only on CourseID. These are partial dependencies on the composite candidate key, so the relation violates 2NF.",
+            "concept_rule": "A 1NF relation with a partial dependency remains only in 1NF.",
+            "common_trap": "Grade's full dependency on the complete key does not cancel the partial dependencies.",
+            "estimated_time_seconds": 50,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "normalization",
+                "2nf",
+                "partial-dependency",
+                "prelims",
+                "diagnostic"
+            ],
+            "stage_relevance": [
+                "Prelims"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "unreviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "DBMS_D30_Q022",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_07",
+            "subtopic_name": "Normalization: 1NF, 2NF, 3NF and BCNF",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "For a non-trivial functional dependency X -> A, which condition satisfies the formal Third Normal Form test?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "X must be a candidate key and A must be non-prime",
+                    "explanation": "X need only be a super key, not necessarily a minimal candidate key."
+                },
+                {
+                    "id": "B",
+                    "text": "X is a super key or A is a prime attribute",
+                    "explanation": "This is the formal 3NF condition."
+                },
+                {
+                    "id": "C",
+                    "text": "X and A must both be non-prime",
+                    "explanation": "A non-super-key determinant with a non-prime dependent attribute violates 3NF."
+                },
+                {
+                    "id": "D",
+                    "text": "A must belong to the selected primary key",
+                    "explanation": "The test uses membership in any candidate key."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "For every non-trivial dependency X -> A, 3NF requires X to be a super key or A to be a prime attribute.",
+            "concept_rule": "3NF allows a prime-attribute exception when the determinant is not a super key.",
+            "common_trap": "BCNF does not allow the prime-attribute exception.",
+            "estimated_time_seconds": 40,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "normalization",
+                "3nf",
+                "prime-attribute",
+                "prelims",
+                "diagnostic"
+            ],
+            "stage_relevance": [
+                "Prelims"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "unreviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "DBMS_D30_Q023",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_07",
+            "subtopic_name": "Normalization: 1NF, 2NF, 3NF and BCNF",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "Which statement correctly distinguishes BCNF from 3NF?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "BCNF permits partial dependencies, while 3NF does not",
+                    "explanation": "BCNF is stricter than 3NF."
+                },
+                {
+                    "id": "B",
+                    "text": "3NF requires every determinant to be a super key, while BCNF permits a prime-attribute exception",
+                    "explanation": "This reverses the definitions."
+                },
+                {
+                    "id": "C",
+                    "text": "BCNF requires every determinant of a non-trivial FD to be a super key, while 3NF permits a prime-attribute exception",
+                    "explanation": "This correctly states why BCNF is stricter than 3NF."
+                },
+                {
+                    "id": "D",
+                    "text": "No relation can be in 3NF without also being in BCNF",
+                    "explanation": "A relation may satisfy 3NF but violate BCNF when a non-super-key determinant determines a prime attribute."
+                }
+            ],
+            "correct_option": "C",
+            "explanation": "BCNF requires the determinant of every non-trivial functional dependency to be a super key. In 3NF, a non-super-key determinant is permitted when the dependent attribute is prime.",
+            "concept_rule": "Every BCNF relation is in 3NF, but every 3NF relation need not be in BCNF.",
+            "common_trap": "Do not reverse the prime-attribute exception: it belongs to 3NF, not BCNF.",
+            "estimated_time_seconds": 40,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "normalization",
+                "3nf",
+                "bcnf",
+                "prelims",
+                "diagnostic"
+            ],
+            "stage_relevance": [
+                "Prelims"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "unreviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "DBMS_D30_Q024",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_07",
+            "subtopic_name": "Normalization: 1NF, 2NF, 3NF and BCNF",
+            "difficulty": "hard",
+            "question_type": "single_correct",
+            "question_text": "For R(Student, Course, Instructor), let F = {{Student, Course} -> Instructor, Instructor -> Course}. Assume the candidate keys are {Student, Course} and {Student, Instructor}. What is the highest normal form of R?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "2NF but not 3NF",
+                    "explanation": "Instructor -> Course satisfies 3NF because Course is a prime attribute."
+                },
+                {
+                    "id": "B",
+                    "text": "3NF but not BCNF",
+                    "explanation": "Instructor is not a super key, so Instructor -> Course violates BCNF. Course is prime, so the dependency satisfies 3NF."
+                },
+                {
+                    "id": "C",
+                    "text": "BCNF",
+                    "explanation": "Instructor is not a super key, so Instructor -> Course violates BCNF."
+                },
+                {
+                    "id": "D",
+                    "text": "Only 1NF",
+                    "explanation": "The stated dependencies do not produce a 2NF violation, and the formal 3NF condition is satisfied."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "All three attributes are prime because each belongs to at least one candidate key. Instructor -> Course violates BCNF because Instructor is not a super key, but it satisfies 3NF because Course is prime.",
+            "concept_rule": "A non-super-key determinant determining a prime attribute may satisfy 3NF but violates BCNF.",
+            "common_trap": "Prime status is based on all candidate keys, not only the selected primary key.",
+            "estimated_time_seconds": 65,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "normalization",
+                "3nf",
+                "bcnf",
+                "candidate-key",
+                "prelims",
+                "diagnostic"
+            ],
+            "stage_relevance": [
+                "Prelims"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "unreviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "DBMS_D30_Q025",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_07",
+            "subtopic_name": "Normalization: 1NF, 2NF, 3NF and BCNF",
+            "difficulty": "moderate",
+            "question_type": "single_correct",
+            "question_text": "R(A, B, C) is decomposed into R1(A, B) and R2(A, C). Given A -> B, which statement is correct?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "The decomposition is lossless because the common attribute A determines R1",
+                    "explanation": "The intersection is {A}, and A -> AB holds, satisfying the binary lossless-join condition."
+                },
+                {
+                    "id": "B",
+                    "text": "The decomposition is necessarily lossy because both relations contain A",
+                    "explanation": "A shared attribute can produce a lossless decomposition when it determines one component."
+                },
+                {
+                    "id": "C",
+                    "text": "The decomposition is lossless only if B -> C also holds",
+                    "explanation": "B -> C is unnecessary because A already determines every attribute of R1."
+                },
+                {
+                    "id": "D",
+                    "text": "Losslessness cannot be tested for a binary decomposition",
+                    "explanation": "A binary decomposition can be tested using its common attributes."
+                }
+            ],
+            "correct_option": "A",
+            "explanation": "The intersection of R1 and R2 is {A}. Since A -> B, A determines all attributes of R1(A, B), making the decomposition lossless.",
+            "concept_rule": "A binary decomposition into R1 and R2 is lossless if their intersection determines R1 or R2.",
+            "common_trap": "A common attribute alone does not guarantee losslessness; it must determine one component.",
+            "estimated_time_seconds": 50,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "normalization",
+                "decomposition",
+                "lossless-join",
+                "prelims",
+                "diagnostic"
+            ],
+            "stage_relevance": [
+                "Prelims"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "unreviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "DBMS_D30_Q026",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_07",
+            "subtopic_name": "Normalization: 1NF, 2NF, 3NF and BCNF",
+            "difficulty": "hard",
+            "question_type": "single_correct",
+            "question_text": "Which statement correctly describes dependency preservation?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "Joining the decomposed relations always produces exactly the original relation",
+                    "explanation": "This describes lossless-join decomposition, not dependency preservation."
+                },
+                {
+                    "id": "B",
+                    "text": "All original functional dependencies can be enforced using constraints on individual decomposed relations without computing their join",
+                    "explanation": "This is the purpose of dependency preservation."
+                },
+                {
+                    "id": "C",
+                    "text": "Every decomposed relation must contain every candidate key of the original relation",
+                    "explanation": "Dependency preservation does not impose this requirement."
+                },
+                {
+                    "id": "D",
+                    "text": "Every BCNF decomposition is necessarily dependency preserving",
+                    "explanation": "A BCNF decomposition can be lossless while failing to preserve some dependencies."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "A decomposition is dependency preserving when the dependencies projected onto the individual component relations collectively imply all original dependencies, allowing local enforcement without a join.",
+            "concept_rule": "Dependency preservation enables local FD enforcement; losslessness enables correct reconstruction.",
+            "common_trap": "Lossless join and dependency preservation are separate decomposition properties.",
+            "estimated_time_seconds": 50,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "normalization",
+                "dependency-preservation",
+                "decomposition",
+                "prelims",
+                "diagnostic"
+            ],
+            "stage_relevance": [
+                "Prelims"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "unreviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "DBMS_D30_Q027",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_07",
+            "subtopic_name": "Normalization: 1NF, 2NF, 3NF and BCNF",
+            "difficulty": "hard",
+            "question_type": "single_correct",
+            "question_text": "For R(A, B, C, D), let F = {A -> B, B -> C, A -> D}. If A is the only candidate key and R is in 1NF, what is the highest normal form of R?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "1NF",
+                    "explanation": "Because the only candidate key has one attribute, partial dependency cannot occur, so the relation is at least in 2NF."
+                },
+                {
+                    "id": "B",
+                    "text": "2NF but not 3NF",
+                    "explanation": "B -> C violates 3NF because B is not a super key and C is non-prime."
+                },
+                {
+                    "id": "C",
+                    "text": "3NF but not BCNF",
+                    "explanation": "The dependency B -> C already violates 3NF."
+                },
+                {
+                    "id": "D",
+                    "text": "BCNF",
+                    "explanation": "B is not a super key, so B -> C violates BCNF."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "The single-attribute candidate key prevents partial dependency, so the relation is in 2NF. However, B -> C violates 3NF because B is not a super key and C is non-prime.",
+            "concept_rule": "A single-attribute candidate key prevents partial dependency but not transitive dependency.",
+            "common_trap": "Automatic 2NF must not be extended to automatic 3NF.",
+            "estimated_time_seconds": 60,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "normalization",
+                "2nf",
+                "3nf",
+                "transitive-dependency",
+                "prelims",
+                "diagnostic"
+            ],
+            "stage_relevance": [
+                "Prelims"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "unreviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "DBMS_D30_Q028",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_07",
+            "subtopic_name": "Normalization: 1NF, 2NF, 3NF and BCNF",
+            "difficulty": "hard",
+            "question_type": "single_correct",
+            "question_text": "For R(A, B, C), let F = {AB -> C, C -> B}. Which statement is correct?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "The only candidate key is {A, B}, and R is in BCNF",
+                    "explanation": "{A, C} is also a candidate key, and C -> B violates BCNF because C is not a super key."
+                },
+                {
+                    "id": "B",
+                    "text": "The candidate keys are {A, B} and {A, C}, and R is in 3NF but not BCNF",
+                    "explanation": "AB and AC determine all attributes. C -> B satisfies 3NF because B is prime but violates BCNF because C is not a super key."
+                },
+                {
+                    "id": "C",
+                    "text": "The candidate key is {C}, and R is in BCNF",
+                    "explanation": "C determines B but cannot determine A."
+                },
+                {
+                    "id": "D",
+                    "text": "R is only in 1NF because AB is a composite candidate key",
+                    "explanation": "A composite candidate key alone does not establish a partial dependency."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "AB determines C and is a candidate key. AC determines B through C -> B, so AC is another candidate key. The dependency C -> B satisfies 3NF because B is prime but violates BCNF because C is not a super key.",
+            "concept_rule": "Find all candidate keys before classifying prime attributes or testing 3NF.",
+            "common_trap": "Missing an alternate candidate key can produce the wrong normal-form classification.",
+            "estimated_time_seconds": 70,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "normalization",
+                "candidate-key",
+                "3nf",
+                "bcnf",
+                "prelims",
+                "diagnostic"
+            ],
+            "stage_relevance": [
+                "Prelims"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "unreviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "DBMS_D30_Q029",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_07",
+            "subtopic_name": "Normalization: 1NF, 2NF, 3NF and BCNF",
+            "difficulty": "hard",
+            "question_type": "single_correct",
+            "question_text": "Which statement about a correctly performed BCNF decomposition is most accurate?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "It always preserves every original functional dependency",
+                    "explanation": "BCNF decomposition does not guarantee dependency preservation."
+                },
+                {
+                    "id": "B",
+                    "text": "It can be made lossless, but some original dependencies may no longer be enforceable within individual component relations",
+                    "explanation": "A standard BCNF decomposition is lossless, but dependency preservation is not guaranteed."
+                },
+                {
+                    "id": "C",
+                    "text": "It is valid even when joining the components produces spurious tuples",
+                    "explanation": "A lossy decomposition is unsuitable because it can produce incorrect reconstructed data."
+                },
+                {
+                    "id": "D",
+                    "text": "It guarantees fewer relations than a 3NF decomposition",
+                    "explanation": "No such guarantee exists."
+                }
+            ],
+            "correct_option": "B",
+            "explanation": "A standard BCNF decomposition procedure preserves a lossless join. However, some original functional dependencies may not be enforceable using constraints on individual component relations.",
+            "concept_rule": "BCNF strengthens determinant requirements but may sacrifice dependency preservation.",
+            "common_trap": "A higher normal form does not automatically preserve every desirable decomposition property.",
+            "estimated_time_seconds": 55,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "normalization",
+                "bcnf",
+                "lossless-join",
+                "dependency-preservation",
+                "prelims",
+                "diagnostic"
+            ],
+            "stage_relevance": [
+                "Prelims"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "unreviewed",
+            "validator_notes": null
+        },
+        {
+            "question_id": "DBMS_D30_Q030",
+            "topic_id": "IT_01",
+            "subtopic_id": "IT_01_07",
+            "subtopic_name": "Normalization: 1NF, 2NF, 3NF and BCNF",
+            "difficulty": "hard",
+            "question_type": "single_correct",
+            "question_text": "For R(A, B, C, D), let F = {A -> B, B -> A, BC -> D}. Which list gives all candidate keys?",
+            "options": [
+                {
+                    "id": "A",
+                    "text": "{A, C} only",
+                    "explanation": "{A, C} is a candidate key, but {B, C} is also a candidate key because B determines A."
+                },
+                {
+                    "id": "B",
+                    "text": "{B, C} only",
+                    "explanation": "{B, C} is a candidate key, but {A, C} is also a candidate key because A determines B."
+                },
+                {
+                    "id": "C",
+                    "text": "{A, C} and {B, C}",
+                    "explanation": "C must be included, and combining it with either A or B determines every attribute."
+                },
+                {
+                    "id": "D",
+                    "text": "{A, B, C}",
+                    "explanation": "This is a super key but is not minimal because either A or B can be removed."
+                }
+            ],
+            "correct_option": "C",
+            "explanation": "C cannot be derived and must occur in every candidate key. AC determines B through A -> B and then D through BC -> D. Similarly, BC determines A through B -> A and determines D directly. Both sets are minimal.",
+            "concept_rule": "Include attributes that cannot be derived, then test alternative determinants and minimality.",
+            "common_trap": "Do not retain both mutually determining attributes A and B when either one is sufficient.",
+            "estimated_time_seconds": 70,
+            "marks": 2,
+            "negative_marks": 0.5,
+            "tags": [
+                "dbms",
+                "functional-dependency",
+                "candidate-key",
+                "closure",
+                "normalization",
+                "prelims",
+                "diagnostic"
+            ],
+            "stage_relevance": [
+                "Prelims"
+            ],
+            "convention_dependent": false,
+            "convention_note": null,
+            "validation_status": "unreviewed",
+            "validator_notes": null
+        }
+    ]
+}

@@ -1,79 +1,49 @@
 {
     "bank_id": "IT_01_DBMS_DIAGNOSTIC_30",
-    "version": "1.0.0",
-    "title": "DBMS Foundations, Functional Dependencies and Normalization - Prelims Diagnostic",
-    "topic_id": "IT_01",
-    "topic_name": "DBMS, SQL and Relational Algebra",
+    "schema_version": "1.0.0",
+    "bank_version": "1.0.0",
+    "status": "draft",
+    "exam": {
+        "organization": "IBPS",
+        "post": "IT Officer Scale-I"
+    },
     "stage": "Prelims",
-    "stage_depth": "deep",
-    "exam": "IBPS SO IT Officer Scale-I",
-    "bank_type": "diagnostic",
-    "status": "unreviewed",
-    "question_count": 30,
-    "default_time_minutes": 24,
-    "instructions": [
-        "Attempt this diagnostic before reading the corresponding notes.",
-        "Select exactly one option for each question.",
-        "Do not use blind guessing.",
-        "Record confidence for every response.",
-        "Mark uncertain responses for review.",
-        "Review wrong and guessed-correct responses after completing the notes."
+    "title": "DBMS Foundations, Functional Dependencies and Normalization - Prelims Diagnostic",
+    "description": "A 30-question diagnostic covering DBMS architecture, ER modeling, relational terminology, keys, integrity constraints, functional dependencies, and normalization.",
+    "language": "English",
+    "test_type": "diagnostic",
+    "topic_ids": [
+        "IT_01"
     ],
-    "marking_scheme": {
-        "marks_per_question": 2,
-        "negative_marks_per_wrong_answer": 0.5,
-        "marks_for_unattempted": 0,
-        "configurable": true,
-        "verification_status": "inferred_not_officially_confirmed",
-        "implementation_rule": "Keep the marking scheme configurable until verified from the applicable official notification."
-    },
-    "coverage": [
-        {
-            "subtopic_id": "IT_01_01",
-            "subtopic_name": "DBMS architecture and data independence",
-            "question_count": 3
-        },
-        {
-            "subtopic_id": "IT_01_02",
-            "subtopic_name": "ER model, entities, relationships and cardinality",
-            "question_count": 2
-        },
-        {
-            "subtopic_id": "IT_01_03",
-            "subtopic_name": "Relational model terminology",
-            "question_count": 2
-        },
-        {
-            "subtopic_id": "IT_01_04",
-            "subtopic_name": "Keys: super, candidate, primary, alternate, composite and foreign",
-            "question_count": 3
-        },
-        {
-            "subtopic_id": "IT_01_05",
-            "subtopic_name": "Integrity constraints and cascading actions",
-            "question_count": 2
-        },
-        {
-            "subtopic_id": "IT_01_06",
-            "subtopic_name": "Functional dependencies",
-            "question_count": 6
-        },
-        {
-            "subtopic_id": "IT_01_07",
-            "subtopic_name": "Normalization: 1NF, 2NF, 3NF and BCNF",
-            "question_count": 12
-        }
+    "subtopic_ids": [
+        "IT_01_01",
+        "IT_01_02",
+        "IT_01_03",
+        "IT_01_04",
+        "IT_01_05",
+        "IT_01_06",
+        "IT_01_07"
     ],
-    "difficulty_distribution": {
-        "easy": 9,
-        "moderate": 15,
-        "hard": 6
-    },
-    "selection_policy": {
-        "mode": "fixed_bank",
+    "created_on": "2026-08-06",
+    "updated_on": null,
+    "source_policy": "original_exam_focused",
+    "settings": {
+        "total_questions": 30,
+        "time_limit_minutes": 24,
+        "default_marks": 2,
+        "negative_marking": {
+            "enabled": true,
+            "mode": "fixed",
+            "value": 0.5,
+            "verification_status": "configurable_unverified"
+        },
         "shuffle_questions": true,
         "shuffle_options": false,
-        "seed_required": true
+        "allow_clear_response": true,
+        "allow_mark_for_review": true,
+        "allow_previous_navigation": true,
+        "autosave": true,
+        "show_explanations": "after_submission"
     },
     "questions": [
         {
