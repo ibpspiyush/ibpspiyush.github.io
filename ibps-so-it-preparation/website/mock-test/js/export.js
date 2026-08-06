@@ -41,7 +41,7 @@ const ResultExport = (() => {
                 wrong: 0, unattempted: 0, time: 0
             });
             const b = m.get(k);
-            b.items.push(p); b.total++; b.time += p.time_spent_seconds;
+            b.items.push(p); b.total++; b.time += (p.time_spent_seconds || 0);
             if (p.status === 'correct') { b.correct++; b.attempted++; }
             else if (p.status === 'wrong') { b.wrong++; b.attempted++; }
             else b.unattempted++;
@@ -53,18 +53,20 @@ const ResultExport = (() => {
         }));
     }
 
+    /* ---------- classification ---------- */
     const masteryOf = (acc, attempted, stageReady) => {
         if (attempted < 3) return 'not_enough_data';
         if (acc >= 85) return stageReady ? 'stage_ready' : 'strong';
-        if (acc >= 70) return 'developing';
+        if (acc >= 60) return 'developing';
         return 'weak';
     };
+
     const priorityOf = (acc, attempted, unattempted) => {
         if (attempted === 0) return unattempted ? 'high' : 'none';
         if (acc < 50) return 'critical';
         if (acc < 70) return 'high';
         if (acc < 85) return 'medium';
-        return attempted < 3 ? 'medium' : 'none';
+        return attempted < 3 ? 'low' : 'none';   // chhota sample = low, warna clear
     };
 
     /* ---------- main builder ---------- */
@@ -72,6 +74,7 @@ const ResultExport = (() => {
         opts = opts || {};
         const history = opts.history || [];
         const pq = result.per_question || [];
+        const nm = (bank && bank.settings && bank.settings.negative_marking) || {};
 
         /* stage readiness: do most recent full timed attempts me 85%+ */
         const fullRuns = history.filter(h => h.mode === 'full').slice(-2);
@@ -79,6 +82,7 @@ const ResultExport = (() => {
             && result.accuracy >= 85;
 
         const rawMarks = pq.filter(p => p.status === 'correct').reduce((a, p) => a + p.marks, 0);
+        const totalTime = pq.reduce((a, p) => a + (p.time_spent_seconds || 0), 0);
         const hcWrongIds = pq.filter(p => p.status === 'wrong' && p.confidence === 'sure').map(p => p.question_id);
         const guessedIds = pq.filter(p => p.status === 'correct' && p.confidence === 'guess').map(p => p.question_id);
         const slowIds = pq.filter(p => p.flags && (p.flags.slow || p.flags.very_slow)).map(p => p.question_id);
@@ -117,9 +121,9 @@ const ResultExport = (() => {
             final_score: num(result.score),
             maximum_marks: num(result.max_score),
             score_percent: pct(result.max_score ? result.score / result.max_score * 100 : 0),
-            accuracy_percent: pct(result.accuracy),
+            accuracy_percent: pct(result.attempted ? result.correct / result.attempted * 100 : 0),
             attempt_rate_percent: pct(result.attempt_rate),
-            average_time_seconds: num(result.avg_time_per_attempt),
+            average_time_seconds: num(result.attempted ? totalTime / result.attempted : 0),
             stage_ready: stageReady
         };
 
@@ -155,8 +159,9 @@ const ResultExport = (() => {
         const tally = {};
         responses.forEach(r => { if (r.error_type) tally[r.error_type] = (tally[r.error_type] || 0) + 1; });
 
-        const repeated = (typeof Analytics !== 'undefined' ? Analytics.repeatedWrong(history) : [])
-            .map(x => `${x.id}: ${x.count} attempts me galat — ${String(x.text).slice(0, 80)}`);
+        const repeated = (typeof Analytics !== 'undefined' && typeof Analytics.repeatedWrong === 'function'
+            ? Analytics.repeatedWrong(history) : [])
+            .map(x => `${x.id}: ${x.count} attempts me galat — ${String(x.text || '').slice(0, 80)}`);
 
         const error_analysis = {
             total_errors: int(result.wrong),
@@ -168,15 +173,19 @@ const ResultExport = (() => {
         };
 
         /* ---------- revision plan ---------- */
+        const RANK = ['critical', 'high', 'medium', 'low'];
         const priority_subtopics = subtopic_analysis
             .filter(s => s.priority !== 'none')
-            .sort((a, b) => ['critical', 'high', 'medium', 'low'].indexOf(a.priority)
-                - ['critical', 'high', 'medium', 'low'].indexOf(b.priority))
+            .sort((a, b) => RANK.indexOf(a.priority) - RANK.indexOf(b.priority))
             .map(s => ({
-                topic_id: s.topic_id, subtopic_id: s.subtopic_id, priority: s.priority,
+                topic_id: s.topic_id,
+                subtopic_id: s.subtopic_id,
+                priority: s.priority,
                 reason: s.attempted === 0
                     ? `Saare ${s.total} questions unattempted — coverage gap.`
-                    : `Accuracy ${s.accuracy_percent}% (${s.correct}/${s.attempted}), ${s.wrong} wrong.`,
+                    : s.accuracy_percent >= 85
+                        ? `Accuracy ${s.accuracy_percent}% lekin sirf ${s.attempted} question attempt hue — sample chhota, confirm karna baaki.`
+                        : `Accuracy ${s.accuracy_percent}% (${s.correct}/${s.attempted}), ${s.wrong} wrong.`,
                 recommended_question_count: Math.max(5, s.wrong * 3)
             }));
 
@@ -225,11 +234,10 @@ const ResultExport = (() => {
                 timezone: TIMEZONE
             },
             scoring: {
-                negative_marking_enabled: !!bank.settings.negative_marking.enabled,
-                negative_marking_mode: bank.settings.negative_marking.enabled
-                    ? (bank.settings.negative_marking.mode || 'fixed') : 'none',
-                negative_marking_value: num(bank.settings.negative_marking.value),
-                verification_status: bank.settings.negative_marking.verification_status || 'configurable_unverified'
+                negative_marking_enabled: !!nm.enabled,
+                negative_marking_mode: nm.enabled ? (nm.mode || 'fixed') : 'none',
+                negative_marking_value: num(nm.value),
+                verification_status: nm.verification_status || 'configurable_unverified'
             },
             responses,
             summary,
@@ -277,11 +285,14 @@ const ResultExport = (() => {
 
     function download(doc) {
         const blob = new Blob([JSON.stringify(doc, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = doc.result_id + '.json';
+        a.href = url;
+        a.download = (doc.result_id || 'result') + '.json';
+        a.style.display = 'none';
+        document.body.appendChild(a);
         a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1500);
     }
 
     return { build, validate, download };

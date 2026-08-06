@@ -1,0 +1,37 @@
+[
+  {
+    "question_id": "DBMS_D30_Q012",
+    "concept": "ON DELETE SET NULL",
+    "error_source": "concept_gap",
+    "correct_rule": "Referencing child rows remain; their foreign-key values become NULL if permitted.",
+    "repair_priority": "high"
+  },
+  {
+    "question_id": "DBMS_D30_Q024",
+    "concept": "3NF prime-attribute exception",
+    "error_source": "candidate_key_or_prime_attribute_analysis",
+    "correct_rule": "A non-super-key determinant may satisfy 3NF when the dependent attribute is prime, but it still violates BCNF.",
+    "repair_priority": "high"
+  },
+  {
+    "question_id": "DBMS_D30_Q025",
+    "concept": "binary lossless-join condition",
+    "error_source": "concept_gap",
+    "correct_rule": "The intersection must functionally determine at least one decomposed relation.",
+    "repair_priority": "critical"
+  },
+  {
+    "question_id": "DBMS_D30_Q020",
+    "concept": "automatic 2NF",
+    "error_source": "unstable_recall",
+    "correct_rule": "A 1NF relation whose candidate keys are all single-attribute cannot have partial dependency.",
+    "repair_priority": "medium"
+  },
+  {
+    "question_id": "DBMS_D30_Q029",
+    "concept": "BCNF decomposition trade-off",
+    "error_source": "unstable_recall",
+    "correct_rule": "Standard BCNF decomposition can be lossless while failing dependency preservation.",
+    "repair_priority": "medium"
+  }
+]

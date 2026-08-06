@@ -1,0 +1,2961 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-theme-pref="system" data-size="md">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>DBMS Study Hub — Foundations, Functional Dependencies &amp; Normalization | IBPS SO IT Officer</title>
+    <meta name="description"
+        content="First-pass DBMS study notes for IBPS SO IT Officer Scale-I: abstraction levels, three-schema architecture, ER model, keys, integrity constraints, functional dependencies, normalization and decomposition, with active recall and practice tools.">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#17161a" media="(prefers-color-scheme: dark)">
+    <meta name="author" content="DBMS Study Hub">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="DBMS Study Hub — Foundations, FDs and Normalization">
+    <meta property="og:description"
+        content="Exam-focused DBMS notes for IBPS SO IT Officer Scale-I (Topic IT_01, coverage IT_01_01 to IT_01_07) with search, active recall and normalization tools.">
+    <meta property="og:locale" content="en">
+    <meta property="og:site_name" content="DBMS Study Hub">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23b4621a'/><text x='32' y='45' font-family='Georgia,serif' font-size='36' font-weight='bold' text-anchor='middle' fill='%23fff7ec'>D</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Early theme/size initialization: prevents theme flash. Only inline script in the document. -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            try {
+                var pref = localStorage.getItem('dbmsHub:theme') || 'system';
+                if (pref !== 'light' && pref !== 'dark' && pref !== 'system') { pref = 'system'; }
+                var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                root.setAttribute('data-theme-pref', pref);
+                root.setAttribute('data-theme', pref === 'system' ? (dark ? 'dark' : 'light') : pref);
+                var size = localStorage.getItem('dbmsHub:size');
+                root.setAttribute('data-size', (size === 'sm' || size === 'lg') ? size : 'md');
+                if (localStorage.getItem('dbmsHub:focus') === '1') { root.setAttribute('data-focus', 'on'); }
+            } catch (e) {
+                root.setAttribute('data-theme', 'light');
+                root.setAttribute('data-size', 'md');
+            }
+        })();
+    </script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ============================ HEADER ============================ -->
+    <header class="app-header" id="app-header">
+        <div class="app-header__inner">
+            <button type="button" class="icon-btn" id="sidebar-toggle" aria-label="Toggle chapter navigation"
+                aria-expanded="false" aria-controls="sidebar">
+                <span class="icon-bars" aria-hidden="true"></span>
+            </button>
+
+            <a class="brand" href="#main">
+                <span class="brand__mark" aria-hidden="true">D</span>
+                <span class="brand__text">
+                    <span class="brand__name">DBMS Study Hub</span>
+                    <span class="brand__doc">Foundations, Functional Dependencies &amp; Normalization</span>
+                </span>
+            </a>
+
+            <div class="app-header__tools">
+                <p class="progress-chip" title="Reading progress">
+                    <span data-progress-text>0%</span><span class="progress-chip__label"> read</span>
+                </p>
+
+                <button type="button" class="icon-btn" id="search-open" aria-label="Search the notes (Ctrl or Cmd + K)"
+                    title="Search (Ctrl/Cmd + K)">
+                    <span class="icon-search" aria-hidden="true"></span>
+                </button>
+
+                <div class="field field--inline field--size">
+                    <label for="size-select" class="sr-only">Reading size</label>
+                    <select id="size-select" class="select">
+                        <option value="sm">Small text</option>
+                        <option value="md">Default text</option>
+                        <option value="lg">Large text</option>
+                    </select>
+                </div>
+
+                <div class="field field--inline">
+                    <label for="theme-select" class="sr-only">Theme</label>
+                    <select id="theme-select" class="select">
+                        <option value="light">Light</option>
+                        <option value="dark">Dark</option>
+                        <option value="system">System</option>
+                    </select>
+                </div>
+
+                <button type="button" class="icon-btn icon-btn--focus" id="focus-toggle" aria-pressed="false"
+                    aria-label="Toggle focus mode (F)" title="Focus mode (F)">
+                    <span class="icon-focus" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+        <div class="readbar" role="presentation"><span class="readbar__fill" data-progress-bar></span></div>
+    </header>
+
+    <div class="backdrop" data-drawer-close hidden></div>
+
+    <!-- ============================ LAYOUT ============================ -->
+    <div class="layout">
+
+        <!-- ------------------- LEFT NAVIGATION ------------------- -->
+        <nav class="sidebar" id="sidebar" aria-label="Chapter navigation">
+            <div class="sidebar__inner">
+
+                <section class="panel" aria-labelledby="panel-progress-title">
+                    <h2 class="panel__title" id="panel-progress-title">Study progress</h2>
+                    <div class="meter"><span class="meter__fill" data-completion-bar></span></div>
+                    <p class="panel__meta"><strong data-completion-text>0% complete</strong><span data-completion-count>
+                            — 0 of 14 chapters</span></p>
+                    <button type="button" class="btn btn--quiet btn--block" id="reset-progress">Reset saved study
+                        data</button>
+                </section>
+
+                <section class="panel" aria-labelledby="panel-bookmarks-title">
+                    <h2 class="panel__title" id="panel-bookmarks-title">Bookmarks <span class="badge"
+                            data-bookmark-count>0</span></h2>
+                    <ul class="bookmark-list" data-bookmark-list></ul>
+                    <p class="panel__empty" data-bookmark-empty>No bookmarks yet. Use the bookmark button on any
+                        chapter, or press <kbd>B</kbd>.</p>
+                </section>
+
+                <div class="nav-group" data-nav-group="foundations">
+                    <button type="button" class="nav-group__btn" data-group-toggle="foundations" aria-expanded="true"
+                        aria-controls="group-foundations">
+                        <span class="nav-group__chevron" aria-hidden="true"></span> Foundations
+                    </button>
+                    <ul class="nav-list" id="group-foundations">
+                        <li><a class="nav-link" href="#dbms-fundamentals"><span class="nav-link__label">DBMS
+                                    Fundamentals</span><span class="nav-link__flag"
+                                    data-nav-flag="dbms-fundamentals"></span></a></li>
+                        <li><a class="nav-link" href="#data-abstraction"><span class="nav-link__label">Data
+                                    Abstraction</span><span class="nav-link__flag"
+                                    data-nav-flag="data-abstraction"></span></a></li>
+                        <li><a class="nav-link" href="#three-schema-architecture"><span
+                                    class="nav-link__label">Three-Schema Architecture</span><span class="nav-link__flag"
+                                    data-nav-flag="three-schema-architecture"></span></a></li>
+                        <li><a class="nav-link" href="#data-independence"><span class="nav-link__label">Data
+                                    Independence</span><span class="nav-link__flag"
+                                    data-nav-flag="data-independence"></span></a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-group" data-nav-group="modelling">
+                    <button type="button" class="nav-group__btn" data-group-toggle="modelling" aria-expanded="true"
+                        aria-controls="group-modelling">
+                        <span class="nav-group__chevron" aria-hidden="true"></span> Data modelling
+                    </button>
+                    <ul class="nav-list" id="group-modelling">
+                        <li><a class="nav-link" href="#er-model"><span class="nav-link__label">ER Model</span><span
+                                    class="nav-link__flag" data-nav-flag="er-model"></span></a></li>
+                        <li><a class="nav-link" href="#relational-model"><span class="nav-link__label">Relational
+                                    Model</span><span class="nav-link__flag"
+                                    data-nav-flag="relational-model"></span></a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-group" data-nav-group="rules">
+                    <button type="button" class="nav-group__btn" data-group-toggle="rules" aria-expanded="true"
+                        aria-controls="group-rules">
+                        <span class="nav-group__chevron" aria-hidden="true"></span> Keys, constraints &amp; FDs
+                    </button>
+                    <ul class="nav-list" id="group-rules">
+                        <li><a class="nav-link" href="#keys"><span class="nav-link__label">Keys</span><span
+                                    class="nav-link__flag" data-nav-flag="keys"></span></a></li>
+                        <li><a class="nav-link" href="#integrity-constraints"><span class="nav-link__label">Integrity
+                                    Constraints</span><span class="nav-link__flag"
+                                    data-nav-flag="integrity-constraints"></span></a></li>
+                        <li><a class="nav-link" href="#functional-dependencies"><span class="nav-link__label">Functional
+                                    Dependencies</span><span class="nav-link__flag"
+                                    data-nav-flag="functional-dependencies"></span></a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-group" data-nav-group="normalization">
+                    <button type="button" class="nav-group__btn" data-group-toggle="normalization" aria-expanded="true"
+                        aria-controls="group-normalization">
+                        <span class="nav-group__chevron" aria-hidden="true"></span> Normalization
+                    </button>
+                    <ul class="nav-list" id="group-normalization">
+                        <li><a class="nav-link" href="#normalization"><span
+                                    class="nav-link__label">Normalization</span><span class="nav-link__flag"
+                                    data-nav-flag="normalization"></span></a></li>
+                        <li><a class="nav-link" href="#decomposition"><span
+                                    class="nav-link__label">Decomposition</span><span class="nav-link__flag"
+                                    data-nav-flag="decomposition"></span></a></li>
+                    </ul>
+                </div>
+
+                <div class="nav-group" data-nav-group="practice">
+                    <button type="button" class="nav-group__btn" data-group-toggle="practice" aria-expanded="true"
+                        aria-controls="group-practice">
+                        <span class="nav-group__chevron" aria-hidden="true"></span> Revision &amp; practice
+                    </button>
+                    <ul class="nav-list" id="group-practice">
+                        <li><a class="nav-link" href="#rapid-revision"><span class="nav-link__label">Rapid
+                                    Revision</span><span class="nav-link__flag"
+                                    data-nav-flag="rapid-revision"></span></a></li>
+                        <li><a class="nav-link" href="#active-recall"><span class="nav-link__label">Active
+                                    Recall</span><span class="nav-link__flag" data-nav-flag="active-recall"></span></a>
+                        </li>
+                        <li><a class="nav-link" href="#completion-gate"><span class="nav-link__label">Completion
+                                    Gate</span><span class="nav-link__flag" data-nav-flag="completion-gate"></span></a>
+                        </li>
+                    </ul>
+                </div>
+
+                <p class="sidebar__hint">Shortcuts: <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd> search · <kbd>T</kbd>
+                    theme · <kbd>F</kbd> focus · <kbd>B</kbd> bookmark · <kbd>N</kbd>/<kbd>P</kbd> next &amp; previous.
+                </p>
+            </div>
+        </nav>
+
+        <!-- ------------------- MAIN READING AREA ------------------- -->
+        <main id="main" class="main" tabindex="-1">
+            <article class="article">
+
+                <!-- Document header -->
+                <header class="doc-head">
+                    <p class="eyebrow">Topic IT_01 · First-pass study notes</p>
+                    <h1>DBMS Foundations, Functional Dependencies and Normalization</h1>
+                    <p class="lede">Concise first-pass notes for conceptual MCQs, dependency analysis and normalization
+                        problems in the IBPS SO IT Officer Scale-I examination.</p>
+                    <dl class="doc-meta">
+                        <div>
+                            <dt>Topic ID</dt>
+                            <dd><code>IT_01</code></dd>
+                        </div>
+                        <div>
+                            <dt>Exam</dt>
+                            <dd>IBPS SO IT Officer Scale-I</dd>
+                        </div>
+                        <div>
+                            <dt>Coverage</dt>
+                            <dd><code>IT_01_01</code> to <code>IT_01_07</code></dd>
+                        </div>
+                        <div>
+                            <dt>Document type</dt>
+                            <dd>First-pass study notes</dd>
+                        </div>
+                    </dl>
+                    <noscript>
+                        <p class="callout callout--important">JavaScript is disabled. All notes, tables and diagrams
+                            below remain fully readable; search, bookmarks, progress tracking and the practice tools are
+                            unavailable.</p>
+                    </noscript>
+                </header>
+
+                <!-- ============ CHAPTER 1: DBMS FUNDAMENTALS ============ -->
+                <section class="chapter" id="dbms-fundamentals" data-chapter data-chapter-title="DBMS Fundamentals"
+                    aria-labelledby="dbms-fundamentals-title">
+                    <div class="chapter__head">
+                        <p class="chapter__eyebrow">Chapter 1 · <code>IT_01_01</code></p>
+                        <h2 id="dbms-fundamentals-title">DBMS Fundamentals</h2>
+                        <div class="chapter__tools">
+                            <button type="button" class="pill-btn" data-bookmark="dbms-fundamentals"
+                                aria-pressed="false">
+                                <span class="pill-btn__icon" aria-hidden="true">☆</span><span
+                                    class="pill-btn__text">Bookmark</span>
+                            </button>
+                            <label class="check"><input type="checkbox" data-complete="dbms-fundamentals"><span>Mark
+                                    chapter complete</span></label>
+                        </div>
+                    </div>
+
+                    <div class="card card--definition">
+                        <p class="card__tag">Definition</p>
+                        <p>A <strong>Database Management System (DBMS)</strong> is software used to define, create,
+                            store, retrieve, update and control access to data.</p>
+                        <p>A database stores related data systematically, while a DBMS provides the mechanisms needed to
+                            manage that data.</p>
+                    </div>
+
+                    <h3 id="dbms-responsibilities">1.1 DBMS responsibilities</h3>
+                    <ul>
+                        <li><strong>Data definition:</strong> Creating schemas, tables, constraints and relationships.
+                        </li>
+                        <li><strong>Data manipulation:</strong> Inserting, updating, deleting and retrieving records.
+                        </li>
+                        <li><strong>Security:</strong> Controlling access through authentication and authorization.</li>
+                        <li><strong>Integrity:</strong> Ensuring that stored data follows defined rules.</li>
+                        <li><strong>Concurrency control:</strong> Coordinating simultaneous database operations.</li>
+                        <li><strong>Recovery:</strong> Restoring consistent data after a failure.</li>
+                        <li><strong>Data independence:</strong> Allowing changes at one schema level without
+                            unnecessarily affecting higher levels.</li>
+                    </ul>
+
+                    <h3 id="dbms-vs-file-system">1.2 DBMS versus file system</h3>
+                    <div class="table-wrap" tabindex="0" role="region" aria-label="DBMS versus file system comparison">
+                        <table>
+                            <caption class="sr-only">Comparison of a traditional file system and a DBMS</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Basis</th>
+                                    <th scope="col">File system</th>
+                                    <th scope="col">DBMS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Redundancy</th>
+                                    <td>Usually higher</td>
+                                    <td>Controlled</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Consistency</th>
+                                    <td>Difficult to maintain</td>
+                                    <td>Enforced using centralized rules</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Concurrency</th>
+                                    <td>Limited control</td>
+                                    <td>Transaction and locking support</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Security</th>
+                                    <td>Primarily file-level</td>
+                                    <td>Fine-grained access control</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Integrity</th>
+                                    <td>Application-dependent</td>
+                                    <td>Constraints supported</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Recovery</th>
+                                    <td>Usually manual or limited</td>
+                                    <td>Backup, logging and recovery mechanisms</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Data independence</th>
+                                    <td>Weak</td>
+                                    <td>Supported through schema levels</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Query capability</th>
+                                    <td>Custom programs required</td>
+                                    <td>Declarative query languages available</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <aside class="callout callout--trap" role="note">
+                        <p class="callout__tag"><span aria-hidden="true">⚠</span> Exam trap</p>
+                        <p>A DBMS reduces redundancy, but it does not necessarily eliminate every duplicate value. Some
+                            redundancy may be intentional for performance or availability.</p>
+                    </aside>
+
+                    <div class="notepad" data-notepad>
+                        <label class="notepad__label" for="note-dbms-fundamentals">Personal notes — DBMS
+                            Fundamentals</label>
+                        <textarea id="note-dbms-fundamentals" class="notepad__area" data-note="dbms-fundamentals"
+                            rows="3" placeholder="Write your own recall lines, doubts or mnemonics here."></textarea>
+                        <p class="notepad__status" data-note-status="dbms-fundamentals" aria-live="polite"></p>
+                    </div>
+
+                    <nav class="pager" aria-label="Chapter navigation">
+                        <span class="pager__spacer"></span>
+                        <a class="btn btn--quiet" href="#data-abstraction">Next: Data Abstraction <span
+                                aria-hidden="true">→</span></a>
+                    </nav>
+                </section>
+
+                <!-- ============ CHAPTER 2: DATA ABSTRACTION ============ -->
+                <section class="chapter" id="data-abstraction" data-chapter data-chapter-title="Data Abstraction"
+                    aria-labelledby="data-abstraction-title">
+                    <div class="chapter__head">
+                        <p class="chapter__eyebrow">Chapter 2 · <code>IT_01_01</code></p>
+                        <h2 id="data-abstraction-title">Data Abstraction</h2>
+                        <div class="chapter__tools">
+                            <button type="button" class="pill-btn" data-bookmark="data-abstraction"
+                                aria-pressed="false">
+                                <span class="pill-btn__icon" aria-hidden="true">☆</span><span
+                                    class="pill-btn__text">Bookmark</span>
+                            </button>
+                            <label class="check"><input type="checkbox" data-complete="data-abstraction"><span>Mark
+                                    chapter complete</span></label>
+                        </div>
+                    </div>
+
+                    <div class="card card--definition">
+                        <p class="card__tag">Definition</p>
+                        <p>Data abstraction hides unnecessary implementation details from users. The three principal
+                            abstraction levels are the <strong>physical level</strong>, the <strong>logical
+                                level</strong> and the <strong>view level</strong>.</p>
+                    </div>
+
+                    <h3 id="physical-level">2.1 Physical or internal level</h3>
+                    <p>The physical level describes <strong>how data is actually stored</strong>. It may include:</p>
+                    <ul>
+                        <li>File organization</li>
+                        <li>Record placement</li>
+                        <li>Indexes</li>
+                        <li>Storage blocks</li>
+                        <li>Access paths</li>
+                        <li>Compression and partitioning details</li>
+                    </ul>
+
+                    <h3 id="logical-level">2.2 Logical or conceptual level</h3>
+                    <p>The logical level describes <strong>what data is stored and how different data items are
+                            related</strong>. It includes:</p>
+                    <ul>
+                        <li>Entities</li>
+                        <li>Attributes</li>
+                        <li>Relationships</li>
+                        <li>Tables</li>
+                        <li>Constraints</li>
+                        <li>Overall database structure</li>
+                    </ul>
+
+                    <h3 id="view-level">2.3 View or external level</h3>
+                    <p>The view level describes the <strong>portion of the database visible to a particular user or
+                            application</strong>. Different users may have different views of the same conceptual
+                        database.</p>
+
+                    <h3 id="abstraction-comparison">2.4 Quick comparison</h3>
+                    <div class="table-wrap" tabindex="0" role="region" aria-label="Abstraction levels comparison">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Level</th>
+                                    <th scope="col">Main question</th>
+                                    <th scope="col">Example</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Physical</th>
+                                    <td>How is data stored?</td>
+                                    <td>Index, data page, file organization</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Logical</th>
+                                    <td>What is stored?</td>
+                                    <td>Employee relation and its attributes</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">View</th>
+                                    <td>What can a user see?</td>
+                                    <td>Payroll view visible only to HR</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <aside class="callout callout--memory copyable" role="note">
+                        <p class="callout__tag"><span aria-hidden="true">◈</span> Memory rule</p>
+                        <p data-copy-text>Physical means how, logical means what, and view means which portion.</p>
+                    </aside>
+
+                    <div class="notepad" data-notepad>
+                        <label class="notepad__label" for="note-data-abstraction">Personal notes — Data
+                            Abstraction</label>
+                        <textarea id="note-data-abstraction" class="notepad__area" data-note="data-abstraction" rows="3"
+                            placeholder="Write your own recall lines, doubts or mnemonics here."></textarea>
+                        <p class="notepad__status" data-note-status="data-abstraction" aria-live="polite"></p>
+                    </div>
+
+                    <nav class="pager" aria-label="Chapter navigation">
+                        <a class="btn btn--quiet" href="#dbms-fundamentals"><span aria-hidden="true">←</span> Previous:
+                            DBMS Fundamentals</a>
+                        <a class="btn btn--quiet" href="#three-schema-architecture">Next: Three-Schema Architecture
+                            <span aria-hidden="true">→</span></a>
+                    </nav>
+                </section>
+
+                <!-- ============ CHAPTER 3: THREE-SCHEMA ARCHITECTURE ============ -->
+                <section class="chapter" id="three-schema-architecture" data-chapter
+                    data-chapter-title="Three-Schema Architecture" aria-labelledby="three-schema-architecture-title">
+                    <div class="chapter__head">
+                        <p class="chapter__eyebrow">Chapter 3 · <code>IT_01_02</code></p>
+                        <h2 id="three-schema-architecture-title">Three-Schema Architecture</h2>
+                        <div class="chapter__tools">
+                            <button type="button" class="pill-btn" data-bookmark="three-schema-architecture"
+                                aria-pressed="false">
+                                <span class="pill-btn__icon" aria-hidden="true">☆</span><span
+                                    class="pill-btn__text">Bookmark</span>
+                            </button>
+                            <label class="check"><input type="checkbox"
+                                    data-complete="three-schema-architecture"><span>Mark chapter complete</span></label>
+                        </div>
+                    </div>
+
+                    <p>The ANSI/SPARC architecture separates a database into three schemas.</p>
+
+                    <figure class="figure">
+                        <div class="diagram diagram--stack">
+                            <div class="dbox dbox--accent">External schemas <span class="dbox__note">user views</span>
+                            </div>
+                            <div class="darrow" aria-hidden="true">▼</div>
+                            <div class="dbox">Conceptual schema <span class="dbox__note">global logical structure</span>
+                            </div>
+                            <div class="darrow" aria-hidden="true">▼</div>
+                            <div class="dbox">Internal schema <span class="dbox__note">storage structures and access
+                                    paths</span></div>
+                            <div class="darrow" aria-hidden="true">▼</div>
+                            <div class="dbox dbox--muted">Physical storage <span class="dbox__note">files, pages,
+                                    devices</span></div>
+                        </div>
+                        <figcaption>Three-schema architecture: external schemas sit above the conceptual schema, which
+                            sits above the internal schema and the physical storage.</figcaption>
+                    </figure>
+
+                    <h3 id="external-schema">3.1 External schema</h3>
+                    <p>An external schema defines a user-specific database view. A database may have multiple external
+                        schemas.</p>
+
+                    <h3 id="conceptual-schema">3.2 Conceptual schema</h3>
+                    <p>The conceptual schema defines the complete logical structure of the database. There is normally
+                        one global conceptual schema for the database.</p>
+
+                    <h3 id="internal-schema">3.3 Internal schema</h3>
+                    <p>The internal schema defines storage structures, file organizations and access paths.</p>
+
+                    <h3 id="schema-mappings">3.4 Mappings</h3>
+                    <p>Two important mappings connect these schemas:</p>
+                    <ul>
+                        <li><strong>External-conceptual mapping:</strong> Connects user views with the conceptual
+                            schema.</li>
+                        <li><strong>Conceptual-internal mapping:</strong> Connects the logical structure with physical
+                            storage.</li>
+                    </ul>
+                    <p>These mappings help provide data independence.</p>
+
+                    <div class="notepad" data-notepad>
+                        <label class="notepad__label" for="note-three-schema-architecture">Personal notes — Three-Schema
+                            Architecture</label>
+                        <textarea id="note-three-schema-architecture" class="notepad__area"
+                            data-note="three-schema-architecture" rows="3"
+                            placeholder="Write your own recall lines, doubts or mnemonics here."></textarea>
+                        <p class="notepad__status" data-note-status="three-schema-architecture" aria-live="polite"></p>
+                    </div>
+
+                    <nav class="pager" aria-label="Chapter navigation">
+                        <a class="btn btn--quiet" href="#data-abstraction"><span aria-hidden="true">←</span> Previous:
+                            Data Abstraction</a>
+                        <a class="btn btn--quiet" href="#data-independence">Next: Data Independence <span
+                                aria-hidden="true">→</span></a>
+                    </nav>
+                </section>
+
+                <!-- ============ CHAPTER 4: DATA INDEPENDENCE ============ -->
+                <section class="chapter" id="data-independence" data-chapter data-chapter-title="Data Independence"
+                    aria-labelledby="data-independence-title">
+                    <div class="chapter__head">
+                        <p class="chapter__eyebrow">Chapter 4 · <code>IT_01_02</code></p>
+                        <h2 id="data-independence-title">Data Independence</h2>
+                        <div class="chapter__tools">
+                            <button type="button" class="pill-btn" data-bookmark="data-independence"
+                                aria-pressed="false">
+                                <span class="pill-btn__icon" aria-hidden="true">☆</span><span
+                                    class="pill-btn__text">Bookmark</span>
+                            </button>
+                            <label class="check"><input type="checkbox" data-complete="data-independence"><span>Mark
+                                    chapter complete</span></label>
+                        </div>
+                    </div>
+
+                    <div class="card card--definition">
+                        <p class="card__tag">Definition</p>
+                        <p><strong>Data independence</strong> is the ability to modify one schema level without
+                            requiring unnecessary changes at the next higher level.</p>
+                    </div>
+
+                    <h3 id="physical-data-independence">4.1 Physical data independence</h3>
+                    <p>Physical data independence allows the <strong>internal schema</strong> to change without changing
+                        the conceptual schema or application programs.</p>
+                    <p>Examples:</p>
+                    <ul>
+                        <li>Creating or removing an index</li>
+                        <li>Changing file organization</li>
+                        <li>Moving data to different storage</li>
+                        <li>Changing block size</li>
+                        <li>Introducing partitioning without changing the logical model</li>
+                    </ul>
+
+                    <h3 id="logical-data-independence">4.2 Logical data independence</h3>
+                    <p>Logical data independence allows the <strong>conceptual schema</strong> to change without
+                        changing external schemas or application programs.</p>
+                    <p>Examples:</p>
+                    <ul>
+                        <li>Adding a new attribute</li>
+                        <li>Adding a new relation</li>
+                        <li>Splitting an existing relation while preserving compatible views</li>
+                        <li>Modifying a relationship at the logical level</li>
+                    </ul>
+
+                    <h3 id="data-independence-comparison">4.3 Comparison</h3>
+                    <div class="table-wrap" tabindex="0" role="region"
+                        aria-label="Physical versus logical data independence">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Property</th>
+                                    <th scope="col">Physical data independence</th>
+                                    <th scope="col">Logical data independence</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Changed level</th>
+                                    <td>Internal schema</td>
+                                    <td>Conceptual schema</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Protected level</th>
+                                    <td>Conceptual and external levels</td>
+                                    <td>External schemas and applications</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Typical change</th>
+                                    <td>Index or file organization</td>
+                                    <td>Table, attribute or relationship</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Relative difficulty</th>
+                                    <td>Easier to achieve</td>
+                                    <td>Harder to achieve</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <aside class="callout callout--trap" role="note">
+                        <p class="callout__tag"><span aria-hidden="true">⚠</span> Exam trap</p>
+                        <p>Logical data independence is generally harder to achieve because applications and views often
+                            depend directly on the logical structure.</p>
+                    </aside>
+
+                    <div class="notepad" data-notepad>
+                        <label class="notepad__label" for="note-data-independence">Personal notes — Data
+                            Independence</label>
+                        <textarea id="note-data-independence" class="notepad__area" data-note="data-independence"
+                            rows="3" placeholder="Write your own recall lines, doubts or mnemonics here."></textarea>
+                        <p class="notepad__status" data-note-status="data-independence" aria-live="polite"></p>
+                    </div>
+
+                    <nav class="pager" aria-label="Chapter navigation">
+                        <a class="btn btn--quiet" href="#three-schema-architecture"><span aria-hidden="true">←</span>
+                            Previous: Three-Schema Architecture</a>
+                        <a class="btn btn--quiet" href="#er-model">Next: ER Model <span aria-hidden="true">→</span></a>
+                    </nav>
+                </section>
+
+                <!-- ============ CHAPTER 5: ER MODEL ============ -->
+                <section class="chapter" id="er-model" data-chapter data-chapter-title="ER Model"
+                    aria-labelledby="er-model-title">
+                    <div class="chapter__head">
+                        <p class="chapter__eyebrow">Chapter 5 · <code>IT_01_03</code></p>
+                        <h2 id="er-model-title">ER Model</h2>
+                        <div class="chapter__tools">
+                            <button type="button" class="pill-btn" data-bookmark="er-model" aria-pressed="false">
+                                <span class="pill-btn__icon" aria-hidden="true">☆</span><span
+                                    class="pill-btn__text">Bookmark</span>
+                            </button>
+                            <label class="check"><input type="checkbox" data-complete="er-model"><span>Mark chapter
+                                    complete</span></label>
+                        </div>
+                    </div>
+
+                    <h3 id="database-models">5.1 Database models</h3>
+                    <p>A <strong>data model</strong> defines the concepts used to describe data, relationships and
+                        constraints. Common models include:</p>
+                    <ul>
+                        <li><strong>Hierarchical model:</strong> Organizes records as a tree.</li>
+                        <li><strong>Network model:</strong> Supports graph-like records with multiple parent
+                            relationships.</li>
+                        <li><strong>Relational model:</strong> Organizes data into relations or tables.</li>
+                        <li><strong>Entity-relationship model:</strong> Represents a database conceptually using
+                            entities, attributes and relationships.</li>
+                        <li><strong>Object-oriented model:</strong> Stores data as objects with state and behavior.</li>
+                    </ul>
+                    <p>For most IBPS-level questions, the <strong>relational model and ER model</strong> are the most
+                        important.</p>
+
+                    <h3 id="entity-and-entity-set">5.2 Entity and entity set</h3>
+                    <p>An <strong>entity</strong> is a distinguishable real-world object about which data is stored.
+                        Examples:</p>
+                    <ul>
+                        <li>A particular customer</li>
+                        <li>A particular bank account</li>
+                        <li>A specific employee</li>
+                    </ul>
+                    <p>An <strong>entity set</strong> is a collection of similar entities. Examples:</p>
+                    <ul>
+                        <li>All customers</li>
+                        <li>All accounts</li>
+                        <li>All employees</li>
+                    </ul>
+
+                    <h4>Strong entity</h4>
+                    <p>A strong entity has its own primary key and can be uniquely identified independently.</p>
+
+                    <h4>Weak entity</h4>
+                    <p>A weak entity:</p>
+                    <ul>
+                        <li>Does not have a complete key of its own.</li>
+                        <li>Depends on an owner or strong entity for identification.</li>
+                        <li>Has a <strong>partial key</strong>, also called a discriminator.</li>
+                        <li>Participates totally in its identifying relationship.</li>
+                    </ul>
+                    <p>The key of a weak entity is usually formed by combining:</p>
+                    <div class="codeblock copyable">
+                        <pre data-copy-text><code>Owner entity's primary key + weak entity's partial key</code></pre>
+                    </div>
+
+                    <aside class="callout callout--trap" role="note">
+                        <p class="callout__tag"><span aria-hidden="true">⚠</span> Exam trap</p>
+                        <p>A weak entity may have attributes, including a partial key, but it lacks a sufficient
+                            independent primary key.</p>
+                    </aside>
+
+                    <h3 id="attributes">5.3 Attributes</h3>
+                    <p>An <strong>attribute</strong> represents a property of an entity or relationship.</p>
+
+                    <h4>Simple attribute</h4>
+                    <p>A simple or atomic attribute cannot be meaningfully divided. Example: <code>Salary</code></p>
+
+                    <h4>Composite attribute</h4>
+                    <p>A composite attribute can be divided into smaller components. Example:</p>
+                    <div class="codeblock copyable">
+                        <pre data-copy-text><code>Address -> House number, Street, City, PIN code</code></pre>
+                    </div>
+
+                    <h4>Single-valued attribute</h4>
+                    <p>A single-valued attribute has one value for an entity. Example: <code>DateOfBirth</code></p>
+
+                    <h4>Multivalued attribute</h4>
+                    <p>A multivalued attribute may have multiple values for one entity. Example:
+                        <code>PhoneNumber</code>. In ER notation, a multivalued attribute is represented by a
+                        <strong>double ellipse</strong>.</p>
+
+                    <h4>Derived attribute</h4>
+                    <p>A derived attribute is computed from other attributes. Example:</p>
+                    <div class="codeblock copyable">
+                        <pre data-copy-text><code>Age derived from DateOfBirth</code></pre>
+                    </div>
+                    <p>A derived attribute is generally shown using a <strong>dashed ellipse</strong>.</p>
+
+                    <h4>Key attribute</h4>
+                    <p>A key attribute uniquely identifies entities in an entity set. It is generally underlined in an
+                        ER diagram.</p>
+
+                    <h4>Stored versus derived attributes</h4>
+                    <p>A stored attribute is physically retained, while a derived attribute is calculated when required.
+                    </p>
+
+                    <aside class="callout callout--mistake" role="note">
+                        <p class="callout__tag"><span aria-hidden="true">✕</span> Common mistake</p>
+                        <p>Composite and multivalued describe different properties. An address can be composite but
+                            single-valued; phone numbers can be simple but multivalued.</p>
+                    </aside>
+
+                    <h3 id="relationships">5.4 Relationships</h3>
+                    <p>A <strong>relationship</strong> represents an association among entities. Examples:</p>
+                    <ul>
+                        <li>Customer owns Account.</li>
+                        <li>Employee works for Department.</li>
+                        <li>Student enrolls in Course.</li>
+                    </ul>
+                    <p>A <strong>relationship set</strong> is a collection of similar relationships.</p>
+
+                    <h4>Relationship degree</h4>
+                    <p>The degree of a relationship is the number of participating entity sets.</p>
+                    <div class="table-wrap" tabindex="0" role="region" aria-label="Relationship degree">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Degree</th>
+                                    <th scope="col">Name</th>
+                                    <th scope="col">Example</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">1</th>
+                                    <td>Unary or recursive</td>
+                                    <td>Employee supervises Employee</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">2</th>
+                                    <td>Binary</td>
+                                    <td>Customer owns Account</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">3</th>
+                                    <td>Ternary</td>
+                                    <td>Supplier supplies Part to Project</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <aside class="callout callout--trap" role="note">
+                        <p class="callout__tag"><span aria-hidden="true">⚠</span> Exam trap</p>
+                        <p>The degree of a relationship is not the same as the degree of a relation. In the relational
+                            model, degree means the number of attributes.</p>
+                    </aside>
+
+                    <h3 id="cardinality-ratios">5.5 Cardinality ratios</h3>
+                    <p>Cardinality describes the maximum number of entities that may participate in a relationship.</p>
+
+                    <figure class="figure">
+                        <div class="diagram diagram--card">
+                            <div class="crow"><span class="ebox">Person</span><span class="clink"><span
+                                        class="clink__mult">1</span><span class="clink__line"
+                                        aria-hidden="true"></span><span class="clink__mult">1</span></span><span
+                                    class="ebox">Passport</span><span class="ctag">One-to-one</span></div>
+                            <div class="crow"><span class="ebox">Department</span><span class="clink"><span
+                                        class="clink__mult">1</span><span class="clink__line"
+                                        aria-hidden="true"></span><span class="clink__mult">N</span></span><span
+                                    class="ebox">Employee</span><span class="ctag">One-to-many</span></div>
+                            <div class="crow"><span class="ebox">Employee</span><span class="clink"><span
+                                        class="clink__mult">N</span><span class="clink__line"
+                                        aria-hidden="true"></span><span class="clink__mult">1</span></span><span
+                                    class="ebox">Department</span><span class="ctag">Many-to-one</span></div>
+                            <div class="crow"><span class="ebox">Student</span><span class="clink"><span
+                                        class="clink__mult">M</span><span class="clink__line"
+                                        aria-hidden="true"></span><span class="clink__mult">N</span></span><span
+                                    class="ebox">Course</span><span class="ctag">Many-to-many</span></div>
+                        </div>
+                        <figcaption>ER cardinality ratios: Person 1–1 Passport, Department 1–N Employee, Employee N–1
+                            Department, Student M–N Course.</figcaption>
+                    </figure>
+
+                    <h4>One-to-one</h4>
+                    <p>Each entity in one set is related to at most one entity in the other set, and vice versa.</p>
+                    <h4>One-to-many</h4>
+                    <p>One entity from the first set may be associated with multiple entities from the second set.</p>
+                    <h4>Many-to-one</h4>
+                    <p>Multiple entities from the first set may be associated with one entity in the second set.</p>
+                    <h4>Many-to-many</h4>
+                    <p>Multiple entities on both sides may be associated. A many-to-many relationship is usually
+                        implemented using an <strong>associative or junction relation</strong> containing foreign keys
+                        from both participating relations.</p>
+
+                    <h3 id="participation-constraints">5.6 Participation constraints</h3>
+                    <p>Participation specifies the minimum participation of an entity set in a relationship.</p>
+                    <h4>Total participation</h4>
+                    <p>Every entity in the entity set must participate in the relationship. It is represented by a
+                        <strong>double line</strong> in traditional ER notation. Example: every dependent must be
+                        related to an employee.</p>
+                    <h4>Partial participation</h4>
+                    <p>Some entities may not participate in the relationship. It is represented by a <strong>single
+                            line</strong>.</p>
+
+                    <div class="table-wrap" tabindex="0" role="region" aria-label="Cardinality versus participation">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Constraint</th>
+                                    <th scope="col">Describes</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Cardinality</th>
+                                    <td>Maximum participation</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Participation</th>
+                                    <td>Minimum participation</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <aside class="callout callout--trap" role="note">
+                        <p class="callout__tag"><span aria-hidden="true">⚠</span> Exam trap</p>
+                        <p>One-to-many describes maximum participation, whereas total or partial describes minimum
+                            participation.</p>
+                    </aside>
+
+                    <h3 id="generalization-specialization-aggregation">5.7 Generalization, specialization and
+                        aggregation</h3>
+                    <h4>Specialization</h4>
+                    <p>Specialization is a <strong>top-down</strong> process in which a general entity is divided into
+                        more specific subentities.</p>
+                    <div class="codeblock copyable">
+                        <pre data-copy-text><code>Employee
+  -> Manager
+  -> Engineer</code></pre>
+                    </div>
+
+                    <h4>Generalization</h4>
+                    <p>Generalization is a <strong>bottom-up</strong> process in which similar lower-level entities are
+                        combined into a general supertype.</p>
+                    <div class="codeblock copyable">
+                        <pre data-copy-text><code>SavingsAccount + CurrentAccount -> Account</code></pre>
+                    </div>
+
+                    <h4>Inheritance</h4>
+                    <p>Subentities inherit attributes and relationships from their superentity.</p>
+
+                    <h4>Disjoint versus overlapping</h4>
+                    <ul>
+                        <li><strong>Disjoint:</strong> An entity may belong to only one subtype.</li>
+                        <li><strong>Overlapping:</strong> An entity may belong to more than one subtype.</li>
+                    </ul>
+
+                    <h4>Total versus partial specialization</h4>
+                    <ul>
+                        <li><strong>Total specialization:</strong> Every supertype entity must belong to at least one
+                            subtype.</li>
+                        <li><strong>Partial specialization:</strong> A supertype entity may belong to no subtype.</li>
+                    </ul>
+
+                    <h4>Aggregation</h4>
+                    <p>Aggregation treats a relationship set as a higher-level entity so that it can participate in
+                        another relationship.</p>
+
+                    <aside class="callout callout--memory copyable" role="note">
+                        <p class="callout__tag"><span aria-hidden="true">◈</span> Memory rule</p>
+                        <p data-copy-text>Specialization splits; generalization combines.</p>
+                    </aside>
+
+                    <div class="notepad" data-notepad>
+                        <label class="notepad__label" for="note-er-model">Personal notes — ER Model</label>
+                        <textarea id="note-er-model" class="notepad__area" data-note="er-model" rows="3"
+                            placeholder="Write your own recall lines, doubts or mnemonics here."></textarea>
+                        <p class="notepad__status" data-note-status="er-model" aria-live="polite"></p>
+                    </div>
+
+                    <nav class="pager" aria-label="Chapter navigation">
+                        <a class="btn btn--quiet" href="#data-independence"><span aria-hidden="true">←</span> Previous:
+                            Data Independence</a>
+                        <a class="btn btn--quiet" href="#relational-model">Next: Relational Model <span
+                                aria-hidden="true">→</span></a>
+                    </nav>
+                </section>
+
+                <!-- ============ CHAPTER 6: RELATIONAL MODEL ============ -->
+                <section class="chapter" id="relational-model" data-chapter data-chapter-title="Relational Model"
+                    aria-labelledby="relational-model-title">
+                    <div class="chapter__head">
+                        <p class="chapter__eyebrow">Chapter 6 · <code>IT_01_04</code></p>
+                        <h2 id="relational-model-title">Relational Model</h2>
+                        <div class="chapter__tools">
+                            <button type="button" class="pill-btn" data-bookmark="relational-model"
+                                aria-pressed="false">
+                                <span class="pill-btn__icon" aria-hidden="true">☆</span><span
+                                    class="pill-btn__text">Bookmark</span>
+                            </button>
+                            <label class="check"><input type="checkbox" data-complete="relational-model"><span>Mark
+                                    chapter complete</span></label>
+                        </div>
+                    </div>
+
+                    <h3 id="relational-terminology">6.1 Relational terminology</h3>
+                    <p>A <strong>relation</strong> is a table-like logical structure consisting of tuples and
+                        attributes.</p>
+                    <div class="table-wrap" tabindex="0" role="region" aria-label="Relational terminology">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Relational term</th>
+                                    <th scope="col">Common equivalent</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Relation</th>
+                                    <td>Table</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Tuple</th>
+                                    <td>Row or record</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Attribute</th>
+                                    <td>Column or field</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Domain</th>
+                                    <td>Set of permitted values</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Relation schema</th>
+                                    <td>Relation name plus attribute definitions</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Relation instance</th>
+                                    <td>Current set of tuples</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Degree or arity</th>
+                                    <td>Number of attributes</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Cardinality</th>
+                                    <td>Number of tuples</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="example">
+                        <p class="example__tag">Solved example</p>
+                        <p>Suppose:</p>
+                        <div class="codeblock copyable">
+                            <pre data-copy-text><code>EMPLOYEE(EmpID, Name, Department, Salary)</code></pre>
+                        </div>
+                        <p>If the relation contains 100 tuples:</p>
+                        <ul>
+                            <li>Degree = 4</li>
+                            <li>Cardinality = 100</li>
+                        </ul>
+                    </div>
+
+                    <aside class="callout callout--trap" role="note">
+                        <p class="callout__tag"><span aria-hidden="true">⚠</span> Exam trap</p>
+                        <p>In an ER relationship, cardinality means one-to-one, one-to-many and similar participation
+                            limits. In a relation, cardinality means the number of tuples.</p>
+                    </aside>
+
+                    <h3 id="properties-of-a-relation">6.2 Properties of a relation</h3>
+                    <p>Under the formal relational model:</p>
+                    <ul>
+                        <li>Each cell contains one atomic value.</li>
+                        <li>Values in a column come from the same domain.</li>
+                        <li>Attribute names within a relation are distinct.</li>
+                        <li>Duplicate tuples are not allowed.</li>
+                        <li>Tuple order has no logical significance.</li>
+                        <li>Attribute order has no logical significance.</li>
+                        <li>A relation represents a set of tuples.</li>
+                    </ul>
+                    <p>Practical SQL tables can behave differently because SQL may permit duplicate rows unless
+                        constraints or <code>DISTINCT</code> are used. Relational theory and SQL implementation should
+                        not be treated as perfectly identical.</p>
+
+                    <h3 id="schema-instance-state">6.3 Schema, instance and database state</h3>
+                    <h4>Relation schema</h4>
+                    <p>A relation schema describes the relation's structure. Example:</p>
+                    <div class="codeblock copyable">
+                        <pre data-copy-text><code>STUDENT(StudentID, Name, CourseID)</code></pre>
+                    </div>
+                    <h4>Relation instance</h4>
+                    <p>A relation instance is the actual set of tuples present at a particular time.</p>
+                    <h4>Database schema</h4>
+                    <p>The database schema is the overall logical design and changes relatively infrequently.</p>
+                    <h4>Database state</h4>
+                    <p>The database state is the current content of the database and changes as operations are
+                        performed.</p>
+
+                    <aside class="callout callout--memory copyable" role="note">
+                        <p class="callout__tag"><span aria-hidden="true">◈</span> Memory rule</p>
+                        <p data-copy-text>Schema is the design; instance or state is the current data.</p>
+                    </aside>
+
+                    <h3 id="null-values">6.4 NULL values</h3>
+                    <p>A <code>NULL</code> value may represent:</p>
+                    <ul>
+                        <li>Unknown information</li>
+                        <li>Unavailable information</li>
+                        <li>Not-yet-recorded information</li>
+                        <li>Inapplicable information</li>
+                    </ul>
+                    <p><code>NULL</code> is not automatically equivalent to:</p>
+                    <ul>
+                        <li>Zero</li>
+                        <li>An empty string</li>
+                        <li>False</li>
+                        <li>A blank character</li>
+                    </ul>
+                    <p>In SQL, comparisons involving <code>NULL</code> use three-valued logic and often produce
+                        <code>UNKNOWN</code>. SQL-related details are covered more fully in the Day 2 notes.</p>
+
+                    <div class="notepad" data-notepad>
+                        <label class="notepad__label" for="note-relational-model">Personal notes — Relational
+                            Model</label>
+                        <textarea id="note-relational-model" class="notepad__area" data-note="relational-model" rows="3"
+                            placeholder="Write your own recall lines, doubts or mnemonics here."></textarea>
+                        <p class="notepad__status" data-note-status="relational-model" aria-live="polite"></p>
+                    </div>
+
+                    <nav class="pager" aria-label="Chapter navigation">
+                        <a class="btn btn--quiet" href="#er-model"><span aria-hidden="true">←</span> Previous: ER
+                            Model</a>
+                        <a class="btn btn--quiet" href="#keys">Next: Keys <span aria-hidden="true">→</span></a>
+                    </nav>
+                </section>
+
+                <!-- ============ CHAPTER 7: KEYS ============ -->
+                <section class="chapter" id="keys" data-chapter data-chapter-title="Keys" aria-labelledby="keys-title">
+                    <div class="chapter__head">
+                        <p class="chapter__eyebrow">Chapter 7 · <code>IT_01_04</code></p>
+                        <h2 id="keys-title">Keys</h2>
+                        <div class="chapter__tools">
+                            <button type="button" class="pill-btn" data-bookmark="keys" aria-pressed="false">
+                                <span class="pill-btn__icon" aria-hidden="true">☆</span><span
+                                    class="pill-btn__text">Bookmark</span>
+                            </button>
+                            <label class="check"><input type="checkbox" data-complete="keys"><span>Mark chapter
+                                    complete</span></label>
+                        </div>
+                    </div>
+
+                    <h3 id="super-key">7.1 Super key</h3>
+                    <div class="card card--definition">
+                        <p class="card__tag">Definition</p>
+                        <p>A <strong>super key</strong> is any set of one or more attributes that uniquely identifies
+                            each tuple in a relation.</p>
+                    </div>
+                    <p>If <code>EmpID</code> uniquely identifies employees, then all of these may be super keys:</p>
+                    <div class="codeblock copyable">
+                        <pre data-copy-text><code>{EmpID}
+{EmpID, Name}
+{EmpID, Department}</code></pre>
+                    </div>
+                    <p>A super key may contain unnecessary attributes.</p>
+
+                    <h3 id="candidate-key">7.2 Candidate key</h3>
+                    <div class="card card--definition">
+                        <p class="card__tag">Definition</p>
+                        <p>A <strong>candidate key</strong> is a minimal super key. It must satisfy:</p>
+                        <ol>
+                            <li><strong>Uniqueness:</strong> It uniquely identifies every tuple.</li>
+                            <li><strong>Minimality:</strong> Removing any attribute destroys uniqueness.</li>
+                        </ol>
+                    </div>
+                    <p>A relation may have multiple candidate keys.</p>
+
+                    <aside class="callout callout--trap" role="note">
+                        <p class="callout__tag"><span aria-hidden="true">⚠</span> Exam trap</p>
+                        <p>Minimal does not mean the fewest characters or smallest numeric value. It means no proper
+                            subset remains a super key.</p>
+                    </aside>
+
+                    <h3 id="primary-and-alternate-keys">7.3 Primary and alternate keys</h3>
+                    <p>A <strong>primary key</strong> is the candidate key selected as the principal identifier.
+                        Properties normally expected from a primary key:</p>
+                    <ul>
+                        <li>Unique</li>
+                        <li>Not <code>NULL</code></li>
+                        <li>Stable</li>
+                        <li>Minimal</li>
+                    </ul>
+                    <p>Candidate keys not selected as the primary key are called <strong>alternate keys</strong>.</p>
+                    <div class="formula copyable">
+                        <p class="formula__label">Key relation</p>
+                        <p class="formula__body" data-copy-text>
+                            <code>Candidate keys = Primary key + Alternate keys</code></p>
+                    </div>
+
+                    <h3 id="composite-key">7.4 Composite key</h3>
+                    <p>A <strong>composite key</strong> contains more than one attribute. Example:</p>
+                    <div class="codeblock copyable">
+                        <pre data-copy-text><code>ENROLLMENT(StudentID, CourseID, Semester)</code></pre>
+                    </div>
+                    <p>If a student can enroll in a course once per semester, the key may be:</p>
+                    <div class="codeblock copyable">
+                        <pre data-copy-text><code>{StudentID, CourseID, Semester}</code></pre>
+                    </div>
+                    <p>A composite key can be a candidate key, primary key, alternate key or foreign key, depending on
+                        its role.</p>
+
+                    <h3 id="foreign-key">7.5 Foreign key</h3>
+                    <div class="card card--definition">
+                        <p class="card__tag">Definition</p>
+                        <p>A <strong>foreign key</strong> is an attribute or set of attributes in one relation that
+                            references a candidate key, usually the primary key, of another relation or sometimes the
+                            same relation.</p>
+                    </div>
+                    <p>Example:</p>
+                    <div class="codeblock copyable">
+                        <pre data-copy-text><code>DEPARTMENT(DeptID, DeptName)
+EMPLOYEE(EmpID, Name, DeptID)</code></pre>
+                    </div>
+                    <p><code>EMPLOYEE.DeptID</code> is a foreign key referencing <code>DEPARTMENT.DeptID</code>.</p>
+                    <p>Important facts:</p>
+                    <ul>
+                        <li>Foreign-key values may repeat.</li>
+                        <li>A foreign key is not required to be unique.</li>
+                        <li>A foreign key may be <code>NULL</code> unless prohibited by another constraint.</li>
+                        <li>A foreign key may be composite.</li>
+                        <li>A self-referencing foreign key is possible.</li>
+                    </ul>
+                    <p>Example of self-reference:</p>
+                    <div class="codeblock copyable">
+                        <pre data-copy-text><code>EMPLOYEE(EmpID, Name, ManagerID)</code></pre>
+                    </div>
+                    <p><code>ManagerID</code> may reference <code>EmpID</code> in the same relation.</p>
+
+                    <h3 id="surrogate-and-natural-keys">7.6 Surrogate and natural keys</h3>
+                    <h4>Natural key</h4>
+                    <p>A natural key uses attributes with real-world meaning. Examples:</p>
+                    <ul>
+                        <li>Account number</li>
+                        <li>Employee code</li>
+                        <li>Email address, if guaranteed unique and stable</li>
+                    </ul>
+                    <h4>Surrogate key</h4>
+                    <p>A surrogate key is an artificial identifier created specifically for the database. Examples:</p>
+                    <ul>
+                        <li>Auto-incremented ID</li>
+                        <li>Generated UUID</li>
+                    </ul>
+                    <p>A surrogate key can simplify references, but it does not automatically enforce the uniqueness of
+                        real-world business attributes. Such attributes may still need a <code>UNIQUE</code> constraint.
+                    </p>
+
+                    <h3 id="prime-and-non-prime-attributes">7.7 Prime and non-prime attributes</h3>
+                    <p>A <strong>prime attribute</strong> belongs to at least one candidate key. A <strong>non-prime
+                            attribute</strong> does not belong to any candidate key. This distinction is essential for
+                        2NF, 3NF and BCNF questions.</p>
+
+                    <aside class="callout callout--trap" role="note">
+                        <p class="callout__tag"><span aria-hidden="true">⚠</span> Exam trap</p>
+                        <p>A prime attribute need not belong to the selected primary key. Membership in any candidate
+                            key is sufficient.</p>
+                    </aside>
+
+                    <h3 id="key-summary">7.8 Key summary</h3>
+                    <div class="table-wrap" tabindex="0" role="region" aria-label="Key types summary">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Key</th>
+                                    <th scope="col">Definition</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Super key</th>
+                                    <td>Any attribute set that uniquely identifies tuples</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Candidate key</th>
+                                    <td>Minimal super key</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Primary key</th>
+                                    <td>Chosen candidate key</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Alternate key</th>
+                                    <td>Candidate key not chosen as primary</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Composite key</th>
+                                    <td>Key containing multiple attributes</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Foreign key</th>
+                                    <td>Attribute set referencing a key in another or the same relation</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Natural key</th>
+                                    <td>Meaningful real-world identifier</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Surrogate key</th>
+                                    <td>Artificially generated identifier</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="notepad" data-notepad>
+                        <label class="notepad__label" for="note-keys">Personal notes — Keys</label>
+                        <textarea id="note-keys" class="notepad__area" data-note="keys" rows="3"
+                            placeholder="Write your own recall lines, doubts or mnemonics here."></textarea>
+                        <p class="notepad__status" data-note-status="keys" aria-live="polite"></p>
+                    </div>
+
+                    <nav class="pager" aria-label="Chapter navigation">
+                        <a class="btn btn--quiet" href="#relational-model"><span aria-hidden="true">←</span> Previous:
+                            Relational Model</a>
+                        <a class="btn btn--quiet" href="#integrity-constraints">Next: Integrity Constraints <span
+                                aria-hidden="true">→</span></a>
+                    </nav>
+                </section>
+
+                <!-- ============ CHAPTER 8: INTEGRITY CONSTRAINTS ============ -->
+                <section class="chapter" id="integrity-constraints" data-chapter
+                    data-chapter-title="Integrity Constraints" aria-labelledby="integrity-constraints-title">
+                    <div class="chapter__head">
+                        <p class="chapter__eyebrow">Chapter 8 · <code>IT_01_05</code></p>
+                        <h2 id="integrity-constraints-title">Integrity Constraints</h2>
+                        <div class="chapter__tools">
+                            <button type="button" class="pill-btn" data-bookmark="integrity-constraints"
+                                aria-pressed="false">
+                                <span class="pill-btn__icon" aria-hidden="true">☆</span><span
+                                    class="pill-btn__text">Bookmark</span>
+                            </button>
+                            <label class="check"><input type="checkbox" data-complete="integrity-constraints"><span>Mark
+                                    chapter complete</span></label>
+                        </div>
+                    </div>
+
+                    <h3 id="domain-constraint">8.1 Domain constraint</h3>
+                    <p>A domain constraint requires an attribute value to come from its permitted domain. A domain may
+                        define:</p>
+                    <ul>
+                        <li>Data type</li>
+                        <li>Range</li>
+                        <li>Format</li>
+                        <li>Permitted value set</li>
+                    </ul>
+                    <p>Examples:</p>
+                    <div class="codeblock copyable">
+                        <pre data-copy-text><code>Age must be an integer from 18 to 60.
+Status must be one of ACTIVE, INACTIVE or CLOSED.</code></pre>
+                    </div>
+
+                    <h3 id="key-constraint">8.2 Key constraint</h3>
+                    <p>A key constraint requires candidate-key values to be unique. No two distinct tuples can have the
+                        same value for a candidate key.</p>
+
+                    <h3 id="entity-integrity">8.3 Entity integrity</h3>
+                    <div class="card card--definition">
+                        <p class="card__tag">Definition</p>
+                        <p>The <strong>entity-integrity constraint</strong> requires every component of a primary key to
+                            be non-<code>NULL</code>.</p>
+                    </div>
+                    <p>Reason: a primary key identifies each tuple. An unknown primary-key value would make
+                        identification unreliable.</p>
+
+                    <aside class="callout callout--trap" role="note">
+                        <p class="callout__tag"><span aria-hidden="true">⚠</span> Exam trap</p>
+                        <p>Entity integrity specifically concerns the primary key, not every attribute.</p>
+                    </aside>
+
+                    <h3 id="referential-integrity">8.4 Referential integrity</h3>
+                    <p>Referential integrity requires each non-<code>NULL</code> foreign-key value to match an existing
+                        referenced key value.</p>
+                    <p>If:</p>
+                    <div class="codeblock copyable">
+                        <pre data-copy-text><code>EMPLOYEE.DeptID -> DEPARTMENT.DeptID</code></pre>
+                    </div>
+                    <p>then an employee's non-<code>NULL</code> <code>DeptID</code> must exist in
+                        <code>DEPARTMENT</code>.</p>
+                    <p>A valid foreign-key value is normally either:</p>
+                    <ul>
+                        <li>A matching referenced-key value, or</li>
+                        <li><code>NULL</code>, when <code>NULL</code> is allowed</li>
+                    </ul>
+
+                    <h3 id="cascading-actions">8.5 Cascading and referential actions</h3>
+                    <p>When a referenced row is updated or deleted, the DBMS can apply a referential action.</p>
+                    <div class="table-wrap" tabindex="0" role="region" aria-label="Referential actions">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Action</th>
+                                    <th scope="col">Effect</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row"><code>CASCADE</code></th>
+                                    <td>Propagates the update or deletion to referencing rows</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><code>SET NULL</code></th>
+                                    <td>Sets the foreign-key value to <code>NULL</code></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><code>SET DEFAULT</code></th>
+                                    <td>Replaces the foreign-key value with its default</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><code>RESTRICT</code></th>
+                                    <td>Rejects the operation when dependent rows exist</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><code>NO ACTION</code></th>
+                                    <td>Requires the constraint to be satisfied; timing can depend on the DBMS</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="example">
+                        <p class="example__tag">Solved example</p>
+                        <p>If a department is deleted:</p>
+                        <ul>
+                            <li><code>ON DELETE CASCADE</code>: Employees referencing it may also be deleted.</li>
+                            <li><code>ON DELETE SET NULL</code>: Their <code>DeptID</code> becomes <code>NULL</code>.
+                            </li>
+                            <li><code>ON DELETE RESTRICT</code>: Deletion is rejected while employees reference it.</li>
+                        </ul>
+                    </div>
+
+                    <aside class="callout callout--mistake" role="note">
+                        <p class="callout__tag"><span aria-hidden="true">✕</span> Common mistake</p>
+                        <p><code>CASCADE</code> does not always mean update only. Separate actions can be specified for
+                            <code>ON UPDATE</code> and <code>ON DELETE</code>.</p>
+                    </aside>
+
+                    <div class="notepad" data-notepad>
+                        <label class="notepad__label" for="note-integrity-constraints">Personal notes — Integrity
+                            Constraints</label>
+                        <textarea id="note-integrity-constraints" class="notepad__area"
+                            data-note="integrity-constraints" rows="3"
+                            placeholder="Write your own recall lines, doubts or mnemonics here."></textarea>
+                        <p class="notepad__status" data-note-status="integrity-constraints" aria-live="polite"></p>
+                    </div>
+
+                    <nav class="pager" aria-label="Chapter navigation">
+                        <a class="btn btn--quiet" href="#keys"><span aria-hidden="true">←</span> Previous: Keys</a>
+                        <a class="btn btn--quiet" href="#functional-dependencies">Next: Functional Dependencies <span
+                                aria-hidden="true">→</span></a>
+                    </nav>
+                </section>
+
+                <!-- ============ CHAPTER 9: FUNCTIONAL DEPENDENCIES ============ -->
+                <section class="chapter" id="functional-dependencies" data-chapter
+                    data-chapter-title="Functional Dependencies" aria-labelledby="functional-dependencies-title">
+                    <div class="chapter__head">
+                        <p class="chapter__eyebrow">Chapter 9 · <code>IT_01_06</code></p>
+                        <h2 id="functional-dependencies-title">Functional Dependencies</h2>
+                        <div class="chapter__tools">
+                            <button type="button" class="pill-btn" data-bookmark="functional-dependencies"
+                                aria-pressed="false">
+                                <span class="pill-btn__icon" aria-hidden="true">☆</span><span
+                                    class="pill-btn__text">Bookmark</span>
+                            </button>
+                            <label class="check"><input type="checkbox"
+                                    data-complete="functional-dependencies"><span>Mark chapter complete</span></label>
+                        </div>
+                    </div>
+
+                    <h3 id="functional-dependency">9.1 Functional dependency</h3>
+                    <p>For a relation schema <code>R</code>, a functional dependency:</p>
+                    <div class="formula copyable">
+                        <p class="formula__label">Functional dependency</p>
+                        <p class="formula__body" data-copy-text><code>X → Y</code></p>
+                    </div>
+                    <p>means that if two valid tuples agree on all attributes in <code>X</code>, they must also agree on
+                        all attributes in <code>Y</code>. <code>X</code> is called the <strong>determinant</strong>, and
+                        <code>Y</code> is functionally dependent on <code>X</code>.</p>
+                    <p>Example:</p>
+                    <div class="formula copyable">
+                        <p class="formula__label">Example dependency</p>
+                        <p class="formula__body" data-copy-text><code>EmployeeID → EmployeeName, Department</code></p>
+                    </div>
+
+                    <figure class="figure">
+                        <div class="diagram diagram--flow">
+                            <span class="fnode">EmployeeID</span><span class="farrow" aria-hidden="true">→</span>
+                            <span class="fnode">DeptID</span><span class="farrow" aria-hidden="true">→</span>
+                            <span class="fnode">DeptName</span>
+                            <span class="fnode fnode--derived">Implied: EmployeeID → DeptName</span>
+                        </div>
+                        <figcaption>Functional-dependency flow: <code>EmployeeID → DeptID</code> and
+                            <code>DeptID → DeptName</code> imply <code>EmployeeID → DeptName</code> by transitivity.
+                        </figcaption>
+                    </figure>
+
+                    <aside class="callout callout--important" role="note">
+                        <p class="callout__tag"><span aria-hidden="true">●</span> Important</p>
+                        <p>The dependency is a rule about all valid relation states, not merely a pattern noticed
+                            accidentally in the current sample data.</p>
+                    </aside>
+
+                    <h3 id="trivial-and-non-trivial">9.2 Trivial and non-trivial dependencies</h3>
+                    <h4>Trivial functional dependency</h4>
+                    <p>A functional dependency is trivial when <code>Y ⊆ X</code>. Examples:</p>
+                    <div class="formula copyable">
+                        <p class="formula__label">Trivial dependencies</p>
+                        <p class="formula__body" data-copy-text><code>{A,B} → A</code> and <code>{A,B} → {A,B}</code>
+                        </p>
+                    </div>
+                    <h4>Non-trivial functional dependency</h4>
+                    <p>A functional dependency is non-trivial when <code>Y ⊄ X</code>. Example: <code>A → B</code></p>
+                    <h4>Completely non-trivial dependency</h4>
+                    <p>A dependency is completely non-trivial when <code>X ∩ Y = ∅</code>. Example:
+                        <code>{A,B} → {C,D}</code></p>
+
+                    <h3 id="full-functional-dependency">9.3 Full functional dependency</h3>
+                    <p><code>Y</code> is fully functionally dependent on <code>X</code> when:</p>
+                    <ul>
+                        <li><code>X → Y</code> holds, and</li>
+                        <li>No proper subset of <code>X</code> determines <code>Y</code>.</li>
+                    </ul>
+                    <p>Example: <code>{StudentID, CourseID} → Grade</code>. If neither <code>StudentID</code> nor
+                        <code>CourseID</code> alone determines <code>Grade</code>, then <code>Grade</code> is fully
+                        dependent on the composite determinant.</p>
+
+                    <h3 id="partial-dependency">9.4 Partial dependency</h3>
+                    <p>A partial dependency exists when a non-prime attribute depends on a proper subset of a composite
+                        candidate key. Suppose:</p>
+                    <div class="codeblock copyable">
+                        <pre
+                            data-copy-text><code>ENROLLMENT(StudentID, CourseID, StudentName, CourseName, Grade)</code></pre>
+                    </div>
+                    <p>Candidate key: <code>{StudentID, CourseID}</code></p>
+                    <p>Dependencies:</p>
+                    <div class="codeblock copyable">
+                        <pre data-copy-text><code>StudentID → StudentName
+CourseID → CourseName
+{StudentID, CourseID} → Grade</code></pre>
+                    </div>
+                    <p><code>StudentName</code> and <code>CourseName</code> are partially dependent on the composite
+                        key.</p>
+
+                    <aside class="callout callout--important" role="note">
+                        <p class="callout__tag"><span aria-hidden="true">●</span> Important</p>
+                        <p>Partial dependency is relevant when a candidate key is composite. A single-attribute key has
+                            no non-empty proper subset.</p>
+                    </aside>
+
+                    <h3 id="transitive-dependency">9.5 Transitive dependency</h3>
+                    <p>A transitive dependency occurs when one attribute determines another through an intermediate
+                        attribute. If <code>X → Y</code> and <code>Y → Z</code>, then <code>X → Z</code> by
+                        transitivity.</p>
+                    <p>Example: <code>EmployeeID → DeptID</code> and <code>DeptID → DeptName</code>, therefore
+                        <code>EmployeeID → DeptName</code>.</p>
+                    <p>For 3NF analysis, the problematic pattern usually involves a non-prime attribute determining
+                        another non-prime attribute.</p>
+
+                    <h3 id="armstrongs-axioms">9.6 Armstrong's axioms</h3>
+                    <p>Armstrong's axioms are sound and complete inference rules for functional dependencies.</p>
+                    <div class="formula copyable">
+                        <p class="formula__label">Reflexivity</p>
+                        <p class="formula__body" data-copy-text><code>If Y ⊆ X then X → Y</code></p>
+                    </div>
+                    <div class="formula copyable">
+                        <p class="formula__label">Augmentation</p>
+                        <p class="formula__body" data-copy-text><code>If X → Y then XZ → YZ</code></p>
+                    </div>
+                    <div class="formula copyable">
+                        <p class="formula__label">Transitivity</p>
+                        <p class="formula__body" data-copy-text><code>If X → Y and Y → Z then X → Z</code></p>
+                    </div>
+                    <h4>Derived rules</h4>
+                    <div class="formula copyable">
+                        <p class="formula__label">Union</p>
+                        <p class="formula__body" data-copy-text><code>If X → Y and X → Z then X → YZ</code></p>
+                    </div>
+                    <div class="formula copyable">
+                        <p class="formula__label">Decomposition</p>
+                        <p class="formula__body" data-copy-text><code>If X → YZ then X → Y and X → Z</code></p>
+                    </div>
+                    <div class="formula copyable">
+                        <p class="formula__label">Pseudotransitivity</p>
+                        <p class="formula__body" data-copy-text><code>If X → Y and WY → Z then WX → Z</code></p>
+                    </div>
+
+                    <h3 id="attribute-closure">9.7 Attribute closure</h3>
+                    <p>The closure of an attribute set <code>X</code>, written as <code>X<sup>+</sup></code>, is the set
+                        of all attributes functionally determined by <code>X</code> under a given set of dependencies.
+                    </p>
+                    <h4>Uses of closure</h4>
+                    <ul>
+                        <li>Checking whether <code>X</code> is a super key</li>
+                        <li>Finding candidate keys</li>
+                        <li>Testing whether a functional dependency is implied</li>
+                        <li>Supporting normalization analysis</li>
+                    </ul>
+                    <h4>Closure procedure</h4>
+                    <ol>
+                        <li>Initialize <code>X<sup>+</sup> = X</code>.</li>
+                        <li>Find every dependency <code>A → B</code> for which <code>A ⊆ X<sup>+</sup></code>.</li>
+                        <li>Add <code>B</code> to <code>X<sup>+</sup></code>.</li>
+                        <li>Repeat until no new attribute can be added.</li>
+                    </ol>
+
+                    <div class="example">
+                        <p class="example__tag">Solved example — closure</p>
+                        <p>Let <code>R(A, B, C, D, E)</code> and <code>F = {A → B, B → C, AC → D, D → E}</code>. Find
+                            <code>A<sup>+</sup></code>.</p>
+                        <ol>
+                            <li>Start: <code>A<sup>+</sup> = {A}</code></li>
+                            <li>Using <code>A → B</code>: <code>A<sup>+</sup> = {A,B}</code></li>
+                            <li>Using <code>B → C</code>: <code>A<sup>+</sup> = {A,B,C}</code></li>
+                            <li>Because <code>A</code> and <code>C</code> are now available, use <code>AC → D</code>:
+                                <code>A<sup>+</sup> = {A,B,C,D}</code></li>
+                            <li>Using <code>D → E</code>: <code>A<sup>+</sup> = {A,B,C,D,E}</code></li>
+                        </ol>
+                        <p>Therefore, <code>A</code> determines every attribute and is a <strong>super key</strong>.
+                            Since no proper subset of <code>{A}</code> exists except the empty set, <code>A</code> is
+                            also a candidate key if the empty set does not determine all attributes.</p>
+                    </div>
+
+                    <h3 id="finding-candidate-keys">9.8 Finding candidate keys</h3>
+                    <p>A candidate key must be a super key and minimal.</p>
+                    <h4>Practical method</h4>
+                    <ol>
+                        <li>Identify attributes that never appear on the right-hand side of any non-trivial FD. Such
+                            attributes generally must be included in every candidate key.</li>
+                        <li>Compute closure.</li>
+                        <li>Add necessary attributes until the closure includes all relation attributes.</li>
+                        <li>Remove attributes one at a time to verify minimality.</li>
+                        <li>Explore alternatives that can determine one another.</li>
+                    </ol>
+
+                    <div class="example">
+                        <p class="example__tag">Solved example — candidate keys</p>
+                        <p>Let <code>R(A, B, C, D)</code> with <code>F = {A → B, B → A, C → D}</code>.</p>
+                        <p><code>C</code> never appears on a right-hand side, so every candidate key must include
+                            <code>C</code>.</p>
+                        <p>Check <code>{A,C}</code>: <code>A</code> gives <code>B</code>; <code>C</code> gives
+                            <code>D</code>. Therefore <code>(AC)<sup>+</sup> = {A,B,C,D}</code>, so <code>{A,C}</code>
+                            is a candidate key.</p>
+                        <p>Check <code>{B,C}</code>: <code>B</code> gives <code>A</code>; <code>C</code> gives
+                            <code>D</code>. Therefore <code>(BC)<sup>+</sup> = {A,B,C,D}</code>, so <code>{B,C}</code>
+                            is also a candidate key.</p>
+                        <p>Candidate keys: <code>{A,C}</code> and <code>{B,C}</code>. Prime attributes are
+                            <code>A</code>, <code>B</code> and <code>C</code>. <code>D</code> is non-prime.</p>
+                    </div>
+
+                    <!-- Candidate key practice widget -->
+                    <section class="tool" id="candidate-key-practice" aria-labelledby="ck-title">
+                        <h3 id="ck-title">9.9 Candidate-key practice widget</h3>
+                        <p class="tool__intro">Pick an example, propose a candidate key, and the widget computes the
+                            closure and checks minimality using the listed dependencies only.</p>
+
+                        <div class="field">
+                            <label for="ck-example">Practice example</label>
+                            <select id="ck-example" class="select select--block" data-ck-example>
+                                <option value="0">Example 1 — R(A, B, C, D, E)</option>
+                                <option value="1">Example 2 — R(A, B, C, D)</option>
+                                <option value="2">Example 3 — R(Student, Course, Instructor)</option>
+                            </select>
+                        </div>
+
+                        <div class="tool__panel">
+                            <p><strong>Relation:</strong> <span data-ck-relation></span></p>
+                            <p><strong>Functional dependencies:</strong> <span data-ck-fds></span></p>
+                        </div>
+
+                        <form data-ck-form class="tool__form" novalidate>
+                            <div class="field">
+                                <label for="ck-input">Your proposed candidate key</label>
+                                <input type="text" id="ck-input" class="input" data-ck-input autocomplete="off"
+                                    spellcheck="false" placeholder="e.g. A, C">
+                                <p class="field__hint" id="ck-hint">Accepted input format: attribute names separated by
+                                    commas or spaces, for example <code>A, C</code> or <code>Student Course</code>.
+                                    Order and letter case are ignored. Braces are optional.</p>
+                            </div>
+                            <div class="tool__actions">
+                                <button type="submit" class="btn btn--primary">Check key</button>
+                                <button type="button" class="btn btn--quiet" data-ck-reveal>Show accepted keys</button>
+                            </div>
+                        </form>
+
+                        <div class="tool__output" data-ck-output aria-live="polite">
+                            <p class="tool__placeholder">Enter a proposed key and select <strong>Check key</strong> to
+                                see the closure and minimality analysis.</p>
+                        </div>
+                        <p class="tool__disclaimer">This widget is a revision aid. It evaluates only the dependencies
+                            shown above and assumes they are complete.</p>
+                    </section>
+
+                    <h3 id="equivalence-and-minimal-cover">9.10 Equivalence and minimal cover</h3>
+                    <p>Two FD sets are equivalent if they imply the same dependencies.</p>
+                    <p>A <strong>minimal cover</strong>, also called a canonical cover in many exam contexts, is an
+                        equivalent FD set having:</p>
+                    <ul>
+                        <li>A single attribute on the right side of each FD</li>
+                        <li>No extraneous attribute on any left side</li>
+                        <li>No redundant FD</li>
+                    </ul>
+                    <h4>General procedure</h4>
+                    <ol>
+                        <li>Split right-hand sides.</li>
+                        <li>Remove extraneous left-hand-side attributes.</li>
+                        <li>Remove redundant dependencies.</li>
+                        <li>Optionally combine dependencies with the same determinant for presentation.</li>
+                    </ol>
+                    <p>Example: <code>A → BC</code> is first split into <code>A → B</code> and <code>A → C</code>.</p>
+
+                    <div class="notepad" data-notepad>
+                        <label class="notepad__label" for="note-functional-dependencies">Personal notes — Functional
+                            Dependencies</label>
+                        <textarea id="note-functional-dependencies" class="notepad__area"
+                            data-note="functional-dependencies" rows="3"
+                            placeholder="Write your own recall lines, doubts or mnemonics here."></textarea>
+                        <p class="notepad__status" data-note-status="functional-dependencies" aria-live="polite"></p>
+                    </div>
+
+                    <nav class="pager" aria-label="Chapter navigation">
+                        <a class="btn btn--quiet" href="#integrity-constraints"><span aria-hidden="true">←</span>
+                            Previous: Integrity Constraints</a>
+                        <a class="btn btn--quiet" href="#normalization">Next: Normalization <span
+                                aria-hidden="true">→</span></a>
+                    </nav>
+                </section>
+
+                <!-- ============ CHAPTER 10: NORMALIZATION ============ -->
+                <section class="chapter" id="normalization" data-chapter data-chapter-title="Normalization"
+                    aria-labelledby="normalization-title">
+                    <div class="chapter__head">
+                        <p class="chapter__eyebrow">Chapter 10 · <code>IT_01_07</code></p>
+                        <h2 id="normalization-title">Normalization</h2>
+                        <div class="chapter__tools">
+                            <button type="button" class="pill-btn" data-bookmark="normalization" aria-pressed="false">
+                                <span class="pill-btn__icon" aria-hidden="true">☆</span><span
+                                    class="pill-btn__text">Bookmark</span>
+                            </button>
+                            <label class="check"><input type="checkbox" data-complete="normalization"><span>Mark chapter
+                                    complete</span></label>
+                        </div>
+                    </div>
+
+                    <h3 id="purpose-of-normalization">10.1 Purpose of normalization</h3>
+                    <p>Normalization organizes relations to reduce undesirable redundancy and prevent anomalies.</p>
+                    <ul>
+                        <li><strong>Insertion anomaly:</strong> A fact cannot be stored without storing an unrelated
+                            fact.</li>
+                        <li><strong>Update anomaly:</strong> The same fact appears in multiple tuples and must be
+                            changed in every location.</li>
+                        <li><strong>Deletion anomaly:</strong> Deleting one fact unintentionally removes another useful
+                            fact.</li>
+                    </ul>
+                    <p>Normalization decomposes a relation into smaller relations while aiming to preserve correctness.
+                    </p>
+
+                    <figure class="figure">
+                        <div class="diagram diagram--nf">
+                            <div class="nf nf--1">
+                                <span class="nf__tag">1NF</span>
+                                <div class="nf nf--2">
+                                    <span class="nf__tag">2NF</span>
+                                    <div class="nf nf--3">
+                                        <span class="nf__tag">3NF</span>
+                                        <div class="nf nf--bcnf">
+                                            <span class="nf__tag">BCNF</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <figcaption>Normal-form hierarchy: every BCNF relation is in 3NF, every 3NF relation is in 2NF,
+                            and every 2NF relation is in 1NF. The reverse implications do not necessarily hold.
+                        </figcaption>
+                    </figure>
+
+                    <h3 id="first-normal-form">10.2 First normal form</h3>
+                    <p>A relation is in <strong>First Normal Form (1NF)</strong> when each attribute contains atomic
+                        values and repeating groups are absent.</p>
+                    <p>A cell should not contain:</p>
+                    <div class="codeblock copyable">
+                        <pre data-copy-text><code>PhoneNumbers = "9876..., 9123..."</code></pre>
+                    </div>
+                    <p>A typical correction is to create a separate relation:</p>
+                    <div class="codeblock copyable">
+                        <pre data-copy-text><code>CUSTOMER(CustomerID, Name)
+CUSTOMER_PHONE(CustomerID, PhoneNumber)</code></pre>
+                    </div>
+
+                    <aside class="callout callout--important" role="note">
+                        <p class="callout__tag"><span aria-hidden="true">●</span> Important nuance</p>
+                        <p>Atomicity depends on the intended domain and usage. For exam purposes, a value that stores
+                            multiple independent values in one cell generally violates 1NF.</p>
+                        <p><strong>1NF removes:</strong> repeating groups and multivalued cells. <strong>1NF does not
+                                automatically remove:</strong> partial or transitive dependencies.</p>
+                    </aside>
+
+                    <h3 id="second-normal-form">10.3 Second normal form</h3>
+                    <p>A relation is in <strong>Second Normal Form (2NF)</strong> if:</p>
+                    <ol>
+                        <li>It is in 1NF.</li>
+                        <li>Every non-prime attribute is fully functionally dependent on every candidate key.</li>
+                    </ol>
+                    <p>2NF eliminates problematic <strong>partial dependencies</strong> of non-prime attributes on
+                        candidate keys.</p>
+                    <h4>Automatic 2NF case</h4>
+                    <p>If every candidate key is a single attribute, partial dependency on a proper subset cannot occur.
+                        Therefore, a 1NF relation with only single-attribute candidate keys is automatically in 2NF.</p>
+
+                    <div class="example">
+                        <p class="example__tag">Solved decomposition — 2NF</p>
+                        <p>Relation:</p>
+                        <div class="codeblock copyable">
+                            <pre
+                                data-copy-text><code>ENROLLMENT(StudentID, CourseID, StudentName, CourseName, Grade)</code></pre>
+                        </div>
+                        <p>Dependencies: <code>StudentID → StudentName</code>, <code>CourseID → CourseName</code>,
+                            <code>{StudentID, CourseID} → Grade</code>.</p>
+                        <p>Candidate key: <code>{StudentID, CourseID}</code>. Partial dependencies violate 2NF.
+                            Decompose into:</p>
+                        <div class="codeblock copyable">
+                            <pre data-copy-text><code>STUDENT(StudentID, StudentName)
+COURSE(CourseID, CourseName)
+ENROLLMENT(StudentID, CourseID, Grade)</code></pre>
+                        </div>
+                    </div>
+
+                    <h3 id="third-normal-form">10.4 Third normal form</h3>
+                    <p>A relation is in <strong>Third Normal Form (3NF)</strong> if, for every non-trivial functional
+                        dependency <code>X → A</code>, at least one of the following is true:</p>
+                    <ul>
+                        <li><code>X</code> is a super key, or</li>
+                        <li><code>A</code> is a prime attribute.</li>
+                    </ul>
+                    <p>This is the formal 3NF test. A common simplified statement is:</p>
+                    <blockquote>A relation is in 2NF and has no transitive dependency of a non-prime attribute on a
+                        candidate key.</blockquote>
+                    <p>The formal test is safer when multiple candidate keys exist.</p>
+
+                    <div class="example">
+                        <p class="example__tag">Solved decomposition — 3NF</p>
+                        <p>Relation:</p>
+                        <div class="codeblock copyable">
+                            <pre data-copy-text><code>EMPLOYEE(EmpID, EmpName, DeptID, DeptName)</code></pre>
+                        </div>
+                        <p>Dependencies: <code>EmpID → EmpName, DeptID</code> and <code>DeptID → DeptName</code>.
+                            Candidate key: <code>EmpID</code>.</p>
+                        <p>There is a transitive dependency <code>EmpID → DeptID → DeptName</code>. Decompose into:</p>
+                        <div class="codeblock copyable">
+                            <pre data-copy-text><code>EMPLOYEE(EmpID, EmpName, DeptID)
+DEPARTMENT(DeptID, DeptName)</code></pre>
+                        </div>
+                    </div>
+
+                    <h3 id="boyce-codd-normal-form">10.5 Boyce-Codd normal form</h3>
+                    <p>A relation is in <strong>Boyce-Codd Normal Form (BCNF)</strong> if, for every non-trivial
+                        dependency <code>X → Y</code>, <code>X</code> is a super key. BCNF is stricter than 3NF.</p>
+                    <div class="formula copyable">
+                        <p class="formula__label">Implication chain</p>
+                        <p class="formula__body" data-copy-text><code>BCNF ⇒ 3NF ⇒ 2NF ⇒ 1NF</code></p>
+                    </div>
+                    <p>The reverse implications do not necessarily hold.</p>
+
+                    <h3 id="3nf-versus-bcnf">10.6 3NF versus BCNF</h3>
+                    <div class="table-wrap" tabindex="0" role="region" aria-label="3NF versus BCNF">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Condition</th>
+                                    <th scope="col">3NF</th>
+                                    <th scope="col">BCNF</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Determinant must be a super key</th>
+                                    <td>Not always</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Prime attribute exception</th>
+                                    <td>Allowed</td>
+                                    <td>Not allowed</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Strength</th>
+                                    <td>Weaker</td>
+                                    <td>Stronger</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Dependency preservation</th>
+                                    <td>Often easier</td>
+                                    <td>May be lost during decomposition</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Redundancy removal</th>
+                                    <td>Strong</td>
+                                    <td>Stronger</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="example">
+                        <p class="example__tag">Classic 3NF but not BCNF example</p>
+                        <p>Let <code>R(Student, Course, Instructor)</code> with dependencies
+                            <code>{Student, Course} → Instructor</code> and <code>Instructor → Course</code>.</p>
+                        <p>Candidate keys: <code>{Student, Course}</code> and <code>{Student, Instructor}</code>. Every
+                            attribute is prime because each belongs to at least one candidate key.</p>
+                        <p>For <code>Instructor → Course</code>: <code>Instructor</code> is not a super key, and
+                            <code>Course</code> is prime. Therefore, the dependency satisfies 3NF but violates BCNF.</p>
+                    </div>
+
+                    <aside class="callout callout--trap" role="note">
+                        <p class="callout__tag"><span aria-hidden="true">⚠</span> Exam trap</p>
+                        <p>A relation can satisfy 3NF even when a determinant is not a super key, provided the dependent
+                            attribute is prime.</p>
+                    </aside>
+
+                    <h3 id="highest-normal-form-method">10.7 Highest normal form method</h3>
+                    <p>When asked to find the highest normal form:</p>
+                    <ol>
+                        <li>Identify all candidate keys.</li>
+                        <li>Mark prime and non-prime attributes.</li>
+                        <li>Confirm 1NF.</li>
+                        <li>Check partial dependencies for 2NF.</li>
+                        <li>Apply the formal 3NF test to every non-trivial FD.</li>
+                        <li>Apply the BCNF test to every non-trivial FD.</li>
+                        <li>Stop at the first violated normal form.</li>
+                    </ol>
+
+                    <div class="table-wrap" tabindex="0" role="region" aria-label="Quick normal form decision table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Check</th>
+                                    <th scope="col">If violated</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Atomic values</th>
+                                    <td>Not in 1NF</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Non-prime attribute partially depends on a candidate key</th>
+                                    <td>Not in 2NF</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Determinant is not a super key and dependent attribute is non-prime
+                                    </th>
+                                    <td>Not in 3NF</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Determinant is not a super key</th>
+                                    <td>Not in BCNF</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Normalization decision tool -->
+                    <section class="tool" id="normal-form-tool" aria-labelledby="nf-tool-title">
+                        <h3 id="nf-tool-title">10.8 Normalization decision tool</h3>
+                        <p class="tool__intro">Answer the four questions about the relation you are analysing to get its
+                            likely highest normal form.</p>
+
+                        <div class="nf-q" role="group" aria-labelledby="nfq1">
+                            <p class="nf-q__text" id="nfq1">1. Is the relation in 1NF (atomic values, no repeating
+                                groups)?</p>
+                            <div class="radio-row">
+                                <label class="radio"><input type="radio" name="nfq1"
+                                        value="yes"><span>Yes</span></label>
+                                <label class="radio"><input type="radio" name="nfq1" value="no"><span>No</span></label>
+                            </div>
+                        </div>
+
+                        <div class="nf-q" role="group" aria-labelledby="nfq2">
+                            <p class="nf-q__text" id="nfq2">2. Does a non-prime attribute depend on part of a candidate
+                                key?</p>
+                            <div class="radio-row">
+                                <label class="radio"><input type="radio" name="nfq2"
+                                        value="yes"><span>Yes</span></label>
+                                <label class="radio"><input type="radio" name="nfq2" value="no"><span>No</span></label>
+                            </div>
+                        </div>
+
+                        <div class="nf-q" role="group" aria-labelledby="nfq3">
+                            <p class="nf-q__text" id="nfq3">3. Does any non-super-key determine a non-prime attribute?
+                            </p>
+                            <div class="radio-row">
+                                <label class="radio"><input type="radio" name="nfq3"
+                                        value="yes"><span>Yes</span></label>
+                                <label class="radio"><input type="radio" name="nfq3" value="no"><span>No</span></label>
+                            </div>
+                        </div>
+
+                        <div class="nf-q" role="group" aria-labelledby="nfq4">
+                            <p class="nf-q__text" id="nfq4">4. Does any non-super-key determine any attribute
+                                non-trivially?</p>
+                            <div class="radio-row">
+                                <label class="radio"><input type="radio" name="nfq4"
+                                        value="yes"><span>Yes</span></label>
+                                <label class="radio"><input type="radio" name="nfq4" value="no"><span>No</span></label>
+                            </div>
+                        </div>
+
+                        <div class="tool__actions">
+                            <button type="button" class="btn btn--primary" data-nf-evaluate>Evaluate normal
+                                form</button>
+                            <button type="button" class="btn btn--quiet" data-nf-clear>Clear answers</button>
+                        </div>
+
+                        <div class="tool__output" data-nf-output aria-live="polite">
+                            <p class="tool__placeholder">Answer the questions above, then select <strong>Evaluate normal
+                                    form</strong>.</p>
+                        </div>
+                        <p class="tool__disclaimer">This is a revision aid. It assumes that the candidate keys, prime
+                            attributes and functional dependencies were identified correctly before answering.</p>
+                    </section>
+
+                    <h3 id="common-normalization-traps">10.9 Common normalization traps</h3>
+                    <aside class="callout callout--mistake" role="note">
+                        <p class="callout__tag"><span aria-hidden="true">✕</span> Common mistakes</p>
+                        <ul>
+                            <li><strong>Prime attribute</strong> means part of any candidate key, not only the primary
+                                key.</li>
+                            <li><strong>Partial dependency</strong> concerns a proper subset of a composite candidate
+                                key.</li>
+                            <li>A relation with a single-attribute candidate key can still violate 3NF or BCNF.</li>
+                            <li>3NF permits a non-super-key determinant when the right-hand-side attribute is prime.
+                            </li>
+                            <li>BCNF has no prime-attribute exception.</li>
+                            <li>A relation can have multiple candidate keys.</li>
+                            <li>Every candidate key is a super key, but every super key is not a candidate key.</li>
+                            <li>Decomposition should be checked for lossless join.</li>
+                            <li>BCNF decomposition may sacrifice dependency preservation.</li>
+                            <li>Current sample data alone cannot prove that a functional dependency is a business rule.
+                            </li>
+                            <li>Removing duplicate rows is not the complete meaning of normalization.</li>
+                            <li>1NF does not mean that every attribute must be numeric or indivisible at the character
+                                level.</li>
+                        </ul>
+                    </aside>
+
+                    <div class="notepad" data-notepad>
+                        <label class="notepad__label" for="note-normalization">Personal notes — Normalization</label>
+                        <textarea id="note-normalization" class="notepad__area" data-note="normalization" rows="3"
+                            placeholder="Write your own recall lines, doubts or mnemonics here."></textarea>
+                        <p class="notepad__status" data-note-status="normalization" aria-live="polite"></p>
+                    </div>
+
+                    <nav class="pager" aria-label="Chapter navigation">
+                        <a class="btn btn--quiet" href="#functional-dependencies"><span aria-hidden="true">←</span>
+                            Previous: Functional Dependencies</a>
+                        <a class="btn btn--quiet" href="#decomposition">Next: Decomposition <span
+                                aria-hidden="true">→</span></a>
+                    </nav>
+                </section>
+
+                <!-- ============ CHAPTER 11: DECOMPOSITION ============ -->
+                <section class="chapter" id="decomposition" data-chapter data-chapter-title="Decomposition"
+                    aria-labelledby="decomposition-title">
+                    <div class="chapter__head">
+                        <p class="chapter__eyebrow">Chapter 11 · <code>IT_01_07</code></p>
+                        <h2 id="decomposition-title">Decomposition</h2>
+                        <div class="chapter__tools">
+                            <button type="button" class="pill-btn" data-bookmark="decomposition" aria-pressed="false">
+                                <span class="pill-btn__icon" aria-hidden="true">☆</span><span
+                                    class="pill-btn__text">Bookmark</span>
+                            </button>
+                            <label class="check"><input type="checkbox" data-complete="decomposition"><span>Mark chapter
+                                    complete</span></label>
+                        </div>
+                    </div>
+
+                    <h3 id="lossless-join-decomposition">11.1 Lossless-join decomposition</h3>
+                    <p>A decomposition is <strong>lossless</strong> when joining the decomposed relations reconstructs
+                        exactly the original relation without creating spurious tuples or losing valid tuples.</p>
+                    <p>For a binary decomposition of <code>R</code> into <code>R1</code> and <code>R2</code>, the
+                        decomposition is lossless with respect to <code>F</code> if at least one holds:</p>
+                    <div class="formula copyable">
+                        <p class="formula__label">Lossless-join condition</p>
+                        <p class="formula__body" data-copy-text><code>(R1 ∩ R2) → R1</code> or
+                            <code>(R1 ∩ R2) → R2</code></p>
+                    </div>
+                    <p>In other words, the common attributes must functionally determine all attributes of at least one
+                        component.</p>
+
+                    <figure class="figure">
+                        <div class="diagram diagram--split">
+                            <div class="dbox dbox--accent">R(A, B, C) with <code>A → B</code></div>
+                            <div class="dsplit" aria-hidden="true"><span>↙</span><span>↘</span></div>
+                            <div class="dpair">
+                                <div class="dbox">R1(A, B)</div>
+                                <div class="dbox">R2(A, C)</div>
+                            </div>
+                            <div class="darrow" aria-hidden="true">▲</div>
+                            <div class="dbox dbox--muted">Common attribute <code>{A}</code> determines R1, so the
+                                natural join rebuilds R exactly</div>
+                        </div>
+                        <figcaption>Lossless decomposition: R splits into R1(A, B) and R2(A, C); the intersection {A}
+                            determines R1, so joining R1 and R2 restores R without spurious tuples.</figcaption>
+                    </figure>
+
+                    <div class="example">
+                        <p class="example__tag">Solved example</p>
+                        <p>Suppose <code>R(A, B, C)</code> with <code>A → B</code>. Decompose into:</p>
+                        <div class="codeblock copyable">
+                            <pre data-copy-text><code>R1(A, B)
+R2(A, C)</code></pre>
+                        </div>
+                        <p>The intersection is <code>{A}</code>. Because <code>A → AB</code>, the common attribute
+                            determines <code>R1</code>, so the binary decomposition is lossless.</p>
+                    </div>
+
+                    <h3 id="lossy-decomposition">11.2 Lossy decomposition</h3>
+                    <p>A decomposition is lossy if joining its components may produce <strong>spurious tuples</strong>
+                        that were not present in the original relation. Lossy decomposition can produce incorrect
+                        reconstructed information and is therefore undesirable.</p>
+
+                    <aside class="callout callout--trap" role="note">
+                        <p class="callout__tag"><span aria-hidden="true">⚠</span> Exam trap</p>
+                        <p>Decomposing a relation does not automatically guarantee a lossless join.</p>
+                    </aside>
+
+                    <h3 id="dependency-preservation">11.3 Dependency preservation</h3>
+                    <p>A decomposition is <strong>dependency preserving</strong> when all original dependencies can be
+                        enforced by checking individual decomposed relations without joining them. Formally,
+                        dependencies projected onto the decomposed relations should collectively imply the original FD
+                        set.</p>
+                    <h4>Why it matters</h4>
+                    <p>Without dependency preservation, validating a dependency may require an expensive join.</p>
+                    <h4>Trade-off</h4>
+                    <p>A BCNF decomposition is always intended to be lossless when performed correctly, but it may fail
+                        to preserve every dependency. A standard 3NF synthesis can generally provide:</p>
+                    <ul>
+                        <li>Lossless join</li>
+                        <li>Dependency preservation</li>
+                    </ul>
+
+                    <h3 id="lossless-versus-dependency-preservation">11.4 Lossless join versus dependency preservation
+                    </h3>
+                    <div class="table-wrap" tabindex="0" role="region"
+                        aria-label="Lossless join versus dependency preservation">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Property</th>
+                                    <th scope="col">Main objective</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Lossless join</th>
+                                    <td>Reconstruct the original relation correctly</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Dependency preservation</th>
+                                    <td>Enforce original dependencies locally</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Are they equivalent?</th>
+                                    <td>No</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Can one hold without the other?</th>
+                                    <td>Yes</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Both are desirable, but losslessness is essential for correct reconstruction.</p>
+
+                    <h3 id="normalization-solved-example">11.5 Normalization solved example</h3>
+                    <div class="example">
+                        <p class="example__tag">Full solved example</p>
+                        <p>Consider <code>R(A, B, C, D)</code> with <code>F = {A → B, B → C, A → D}</code>.</p>
+                        <p><strong>Step 1: Find the candidate key.</strong> Compute <code>A<sup>+</sup></code>. From
+                            <code>A → B</code>, obtain <code>B</code>. From <code>B → C</code>, obtain <code>C</code>.
+                            From <code>A → D</code>, obtain <code>D</code>. Therefore
+                            <code>A<sup>+</sup> = {A,B,C,D}</code> and <code>A</code> is a candidate key.</p>
+                        <p><strong>Step 2: Check 2NF.</strong> The candidate key has one attribute, so partial
+                            dependency is impossible. The relation is in 2NF.</p>
+                        <p><strong>Step 3: Check 3NF.</strong> Consider <code>B → C</code>. <code>B</code> is not a
+                            super key, and <code>C</code> is non-prime. This violates 3NF.</p>
+                        <p><strong>Step 4: Decompose.</strong></p>
+                        <div class="codeblock copyable">
+                            <pre data-copy-text><code>R1(B, C)
+R2(A, B, D)</code></pre>
+                        </div>
+                        <p>In <code>R1</code>, <code>B</code> is a key. In <code>R2</code>, <code>A</code> is a key.
+                            Both component relations satisfy BCNF.</p>
+                    </div>
+
+                    <div class="notepad" data-notepad>
+                        <label class="notepad__label" for="note-decomposition">Personal notes — Decomposition</label>
+                        <textarea id="note-decomposition" class="notepad__area" data-note="decomposition" rows="3"
+                            placeholder="Write your own recall lines, doubts or mnemonics here."></textarea>
+                        <p class="notepad__status" data-note-status="decomposition" aria-live="polite"></p>
+                    </div>
+
+                    <nav class="pager" aria-label="Chapter navigation">
+                        <a class="btn btn--quiet" href="#normalization"><span aria-hidden="true">←</span> Previous:
+                            Normalization</a>
+                        <a class="btn btn--quiet" href="#rapid-revision">Next: Rapid Revision <span
+                                aria-hidden="true">→</span></a>
+                    </nav>
+                </section>
+
+                <!-- ============ CHAPTER 12: RAPID REVISION ============ -->
+                <section class="chapter" id="rapid-revision" data-chapter data-chapter-title="Rapid Revision"
+                    aria-labelledby="rapid-revision-title">
+                    <div class="chapter__head">
+                        <p class="chapter__eyebrow">Chapter 12 · Revision tables</p>
+                        <h2 id="rapid-revision-title">Rapid Revision</h2>
+                        <div class="chapter__tools">
+                            <button type="button" class="pill-btn" data-bookmark="rapid-revision" aria-pressed="false">
+                                <span class="pill-btn__icon" aria-hidden="true">☆</span><span
+                                    class="pill-btn__text">Bookmark</span>
+                            </button>
+                            <label class="check"><input type="checkbox" data-complete="rapid-revision"><span>Mark
+                                    chapter complete</span></label>
+                        </div>
+                    </div>
+
+                    <h3 id="dependency-types-table">12.1 Dependency types</h3>
+                    <div class="table-wrap" tabindex="0" role="region" aria-label="Dependency types">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Dependency</th>
+                                    <th scope="col">Identification</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Trivial</th>
+                                    <td>RHS is a subset of LHS</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Non-trivial</th>
+                                    <td>RHS is not a subset of LHS</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Full</th>
+                                    <td>No proper subset of determinant determines the RHS</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Partial</th>
+                                    <td>A proper subset of a composite candidate key determines a non-prime attribute
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Transitive</th>
+                                    <td>Determination occurs through an intermediate attribute</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 id="normal-forms-table">12.2 Normal forms</h3>
+                    <div class="table-wrap" tabindex="0" role="region" aria-label="Normal forms summary">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Normal form</th>
+                                    <th scope="col">Main requirement</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">1NF</th>
+                                    <td>Atomic values and no repeating groups</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">2NF</th>
+                                    <td>1NF plus no problematic partial dependency</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">3NF</th>
+                                    <td>For every non-trivial <code>X → A</code>, <code>X</code> is a super key or
+                                        <code>A</code> is prime</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">BCNF</th>
+                                    <td>Every non-trivial determinant is a super key</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 id="essential-memory-lines">12.3 Essential memory lines</h3>
+                    <div class="codeblock copyable">
+                        <pre data-copy-text><code>Super key = unique, possibly non-minimal.
+Candidate key = minimal super key.
+Primary key = selected candidate key.
+Alternate key = unselected candidate key.
+Prime attribute = member of any candidate key.
+
+Physical independence = storage changes hidden.
+Logical independence = logical-schema changes hidden.
+
+2NF targets partial dependency.
+3NF targets prohibited transitive dependency.
+BCNF requires every determinant to be a super key.
+
+Lossless join protects reconstruction.
+Dependency preservation protects local constraint enforcement.</code></pre>
+                    </div>
+
+                    <div class="notepad" data-notepad>
+                        <label class="notepad__label" for="note-rapid-revision">Personal notes — Rapid Revision</label>
+                        <textarea id="note-rapid-revision" class="notepad__area" data-note="rapid-revision" rows="3"
+                            placeholder="Write your own recall lines, doubts or mnemonics here."></textarea>
+                        <p class="notepad__status" data-note-status="rapid-revision" aria-live="polite"></p>
+                    </div>
+
+                    <nav class="pager" aria-label="Chapter navigation">
+                        <a class="btn btn--quiet" href="#decomposition"><span aria-hidden="true">←</span> Previous:
+                            Decomposition</a>
+                        <a class="btn btn--quiet" href="#active-recall">Next: Active Recall <span
+                                aria-hidden="true">→</span></a>
+                    </nav>
+                </section>
+
+                <!-- ============ CHAPTER 13: ACTIVE RECALL ============ -->
+                <section class="chapter" id="active-recall" data-chapter data-chapter-title="Active Recall"
+                    aria-labelledby="active-recall-title">
+                    <div class="chapter__head">
+                        <p class="chapter__eyebrow">Chapter 13 · Closed-book practice</p>
+                        <h2 id="active-recall-title">Active Recall</h2>
+                        <div class="chapter__tools">
+                            <button type="button" class="pill-btn" data-bookmark="active-recall" aria-pressed="false">
+                                <span class="pill-btn__icon" aria-hidden="true">☆</span><span
+                                    class="pill-btn__text">Bookmark</span>
+                            </button>
+                            <label class="check"><input type="checkbox" data-complete="active-recall"><span>Mark chapter
+                                    complete</span></label>
+                        </div>
+                    </div>
+
+                    <p>Answer these without reading the notes. Reveal the answer only after attempting it, then record
+                        whether you knew it.</p>
+
+                    <div class="recall-toolbar" role="group" aria-label="Weak-topic filter">
+                        <span class="recall-toolbar__label">Show:</span>
+                        <button type="button" class="chip-btn" data-recall-filter="all" aria-pressed="true">All</button>
+                        <button type="button" class="chip-btn" data-recall-filter="revise" aria-pressed="false">Needs
+                            revision</button>
+                        <button type="button" class="chip-btn" data-recall-filter="known" aria-pressed="false">I knew
+                            this</button>
+                        <button type="button" class="chip-btn" data-recall-filter="none" aria-pressed="false">Not
+                            attempted</button>
+                        <button type="button" class="btn btn--quiet" data-recall-reset>Reset recall status</button>
+                        <p class="recall-toolbar__count" data-recall-count aria-live="polite"></p>
+                    </div>
+
+                    <div class="recall-list" data-recall-list>
+
+                        <article class="recall" data-recall-card="q1">
+                            <details class="recall__details">
+                                <summary class="recall__summary"><span class="recall__num">1</span><span
+                                        class="recall__q">What is the difference between physical and logical data
+                                        independence?</span><span class="recall__cue">Reveal answer</span></summary>
+                                <div class="recall__a">
+                                    <p>Physical data independence hides internal or storage changes from the conceptual
+                                        level; logical data independence hides conceptual-schema changes from external
+                                        views and application programs.</p>
+                                </div>
+                            </details>
+                            <div class="recall__actions">
+                                <button type="button" class="chip-btn" data-recall-action="known" data-recall-id="q1">I
+                                    knew this</button>
+                                <button type="button" class="chip-btn" data-recall-action="revise"
+                                    data-recall-id="q1">Needs revision</button>
+                                <span class="recall__status" data-recall-status="q1">Not attempted</span>
+                            </div>
+                        </article>
+
+                        <article class="recall" data-recall-card="q2">
+                            <details class="recall__details">
+                                <summary class="recall__summary"><span class="recall__num">2</span><span
+                                        class="recall__q">What are the three levels of data abstraction?</span><span
+                                        class="recall__cue">Reveal answer</span></summary>
+                                <div class="recall__a">
+                                    <p>Physical (internal), logical (conceptual) and view (external).</p>
+                                </div>
+                            </details>
+                            <div class="recall__actions">
+                                <button type="button" class="chip-btn" data-recall-action="known" data-recall-id="q2">I
+                                    knew this</button>
+                                <button type="button" class="chip-btn" data-recall-action="revise"
+                                    data-recall-id="q2">Needs revision</button>
+                                <span class="recall__status" data-recall-status="q2">Not attempted</span>
+                            </div>
+                        </article>
+
+                        <article class="recall" data-recall-card="q3">
+                            <details class="recall__details">
+                                <summary class="recall__summary"><span class="recall__num">3</span><span
+                                        class="recall__q">Why is logical data independence harder to
+                                        achieve?</span><span class="recall__cue">Reveal answer</span></summary>
+                                <div class="recall__a">
+                                    <p>Applications and external views usually depend directly on the logical structure,
+                                        so changing that structure tends to force changes in views and programs.</p>
+                                </div>
+                            </details>
+                            <div class="recall__actions">
+                                <button type="button" class="chip-btn" data-recall-action="known" data-recall-id="q3">I
+                                    knew this</button>
+                                <button type="button" class="chip-btn" data-recall-action="revise"
+                                    data-recall-id="q3">Needs revision</button>
+                                <span class="recall__status" data-recall-status="q3">Not attempted</span>
+                            </div>
+                        </article>
+
+                        <article class="recall" data-recall-card="q4">
+                            <details class="recall__details">
+                                <summary class="recall__summary"><span class="recall__num">4</span><span
+                                        class="recall__q">What distinguishes a weak entity from a strong
+                                        entity?</span><span class="recall__cue">Reveal answer</span></summary>
+                                <div class="recall__a">
+                                    <p>A strong entity has its own primary key. A weak entity has only a partial key
+                                        (discriminator), depends on an owner entity for identification and participates
+                                        totally in its identifying relationship.</p>
+                                </div>
+                            </details>
+                            <div class="recall__actions">
+                                <button type="button" class="chip-btn" data-recall-action="known" data-recall-id="q4">I
+                                    knew this</button>
+                                <button type="button" class="chip-btn" data-recall-action="revise"
+                                    data-recall-id="q4">Needs revision</button>
+                                <span class="recall__status" data-recall-status="q4">Not attempted</span>
+                            </div>
+                        </article>
+
+                        <article class="recall" data-recall-card="q5">
+                            <details class="recall__details">
+                                <summary class="recall__summary"><span class="recall__num">5</span><span
+                                        class="recall__q">What is the difference between relationship cardinality and
+                                        participation?</span><span class="recall__cue">Reveal answer</span></summary>
+                                <div class="recall__a">
+                                    <p>Cardinality states the maximum participation (1:1, 1:N, M:N). The participation
+                                        constraint states the minimum participation (total or partial).</p>
+                                </div>
+                            </details>
+                            <div class="recall__actions">
+                                <button type="button" class="chip-btn" data-recall-action="known" data-recall-id="q5">I
+                                    knew this</button>
+                                <button type="button" class="chip-btn" data-recall-action="revise"
+                                    data-recall-id="q5">Needs revision</button>
+                                <span class="recall__status" data-recall-status="q5">Not attempted</span>
+                            </div>
+                        </article>
+
+                        <article class="recall" data-recall-card="q6">
+                            <details class="recall__details">
+                                <summary class="recall__summary"><span class="recall__num">6</span><span
+                                        class="recall__q">What is the difference between relation degree and relation
+                                        cardinality?</span><span class="recall__cue">Reveal answer</span></summary>
+                                <div class="recall__a">
+                                    <p>Degree is the number of attributes; cardinality is the number of tuples.</p>
+                                </div>
+                            </details>
+                            <div class="recall__actions">
+                                <button type="button" class="chip-btn" data-recall-action="known" data-recall-id="q6">I
+                                    knew this</button>
+                                <button type="button" class="chip-btn" data-recall-action="revise"
+                                    data-recall-id="q6">Needs revision</button>
+                                <span class="recall__status" data-recall-status="q6">Not attempted</span>
+                            </div>
+                        </article>
+
+                        <article class="recall" data-recall-card="q7">
+                            <details class="recall__details">
+                                <summary class="recall__summary"><span class="recall__num">7</span><span
+                                        class="recall__q">Can a foreign key contain duplicate values?</span><span
+                                        class="recall__cue">Reveal answer</span></summary>
+                                <div class="recall__a">
+                                    <p>Yes. Foreign-key values may repeat; a foreign key is not required to be unique.
+                                    </p>
+                                </div>
+                            </details>
+                            <div class="recall__actions">
+                                <button type="button" class="chip-btn" data-recall-action="known" data-recall-id="q7">I
+                                    knew this</button>
+                                <button type="button" class="chip-btn" data-recall-action="revise"
+                                    data-recall-id="q7">Needs revision</button>
+                                <span class="recall__status" data-recall-status="q7">Not attempted</span>
+                            </div>
+                        </article>
+
+                        <article class="recall" data-recall-card="q8">
+                            <details class="recall__details">
+                                <summary class="recall__summary"><span class="recall__num">8</span><span
+                                        class="recall__q">Can a foreign key be <code>NULL</code>?</span><span
+                                        class="recall__cue">Reveal answer</span></summary>
+                                <div class="recall__a">
+                                    <p>Yes, unless another constraint such as <code>NOT NULL</code> prohibits it.
+                                        Referential integrity applies only to non-<code>NULL</code> foreign-key values.
+                                    </p>
+                                </div>
+                            </details>
+                            <div class="recall__actions">
+                                <button type="button" class="chip-btn" data-recall-action="known" data-recall-id="q8">I
+                                    knew this</button>
+                                <button type="button" class="chip-btn" data-recall-action="revise"
+                                    data-recall-id="q8">Needs revision</button>
+                                <span class="recall__status" data-recall-status="q8">Not attempted</span>
+                            </div>
+                        </article>
+
+                        <article class="recall" data-recall-card="q9">
+                            <details class="recall__details">
+                                <summary class="recall__summary"><span class="recall__num">9</span><span
+                                        class="recall__q">What two properties make a super key a candidate
+                                        key?</span><span class="recall__cue">Reveal answer</span></summary>
+                                <div class="recall__a">
+                                    <p>Uniqueness and minimality: no proper subset of it remains a super key.</p>
+                                </div>
+                            </details>
+                            <div class="recall__actions">
+                                <button type="button" class="chip-btn" data-recall-action="known" data-recall-id="q9">I
+                                    knew this</button>
+                                <button type="button" class="chip-btn" data-recall-action="revise"
+                                    data-recall-id="q9">Needs revision</button>
+                                <span class="recall__status" data-recall-status="q9">Not attempted</span>
+                            </div>
+                        </article>
+
+                        <article class="recall" data-recall-card="q10">
+                            <details class="recall__details">
+                                <summary class="recall__summary"><span class="recall__num">10</span><span
+                                        class="recall__q">Can a prime attribute exist outside the primary
+                                        key?</span><span class="recall__cue">Reveal answer</span></summary>
+                                <div class="recall__a">
+                                    <p>Yes. A prime attribute belongs to at least one candidate key, which need not be
+                                        the selected primary key.</p>
+                                </div>
+                            </details>
+                            <div class="recall__actions">
+                                <button type="button" class="chip-btn" data-recall-action="known" data-recall-id="q10">I
+                                    knew this</button>
+                                <button type="button" class="chip-btn" data-recall-action="revise"
+                                    data-recall-id="q10">Needs revision</button>
+                                <span class="recall__status" data-recall-status="q10">Not attempted</span>
+                            </div>
+                        </article>
+
+                        <article class="recall" data-recall-card="q11">
+                            <details class="recall__details">
+                                <summary class="recall__summary"><span class="recall__num">11</span><span
+                                        class="recall__q">What is entity integrity?</span><span
+                                        class="recall__cue">Reveal answer</span></summary>
+                                <div class="recall__a">
+                                    <p>Every component of a primary key must be non-<code>NULL</code>, so each tuple
+                                        stays reliably identifiable.</p>
+                                </div>
+                            </details>
+                            <div class="recall__actions">
+                                <button type="button" class="chip-btn" data-recall-action="known" data-recall-id="q11">I
+                                    knew this</button>
+                                <button type="button" class="chip-btn" data-recall-action="revise"
+                                    data-recall-id="q11">Needs revision</button>
+                                <span class="recall__status" data-recall-status="q11">Not attempted</span>
+                            </div>
+                        </article>
+
+                        <article class="recall" data-recall-card="q12">
+                            <details class="recall__details">
+                                <summary class="recall__summary"><span class="recall__num">12</span><span
+                                        class="recall__q">What is referential integrity?</span><span
+                                        class="recall__cue">Reveal answer</span></summary>
+                                <div class="recall__a">
+                                    <p>Each non-<code>NULL</code> foreign-key value must match an existing value of the
+                                        referenced key.</p>
+                                </div>
+                            </details>
+                            <div class="recall__actions">
+                                <button type="button" class="chip-btn" data-recall-action="known" data-recall-id="q12">I
+                                    knew this</button>
+                                <button type="button" class="chip-btn" data-recall-action="revise"
+                                    data-recall-id="q12">Needs revision</button>
+                                <span class="recall__status" data-recall-status="q12">Not attempted</span>
+                            </div>
+                        </article>
+
+                        <article class="recall" data-recall-card="q13">
+                            <details class="recall__details">
+                                <summary class="recall__summary"><span class="recall__num">13</span><span
+                                        class="recall__q">When is a functional dependency trivial?</span><span
+                                        class="recall__cue">Reveal answer</span></summary>
+                                <div class="recall__a">
+                                    <p>When the right-hand side is a subset of the left-hand side, that is
+                                        <code>Y ⊆ X</code> for <code>X → Y</code>.</p>
+                                </div>
+                            </details>
+                            <div class="recall__actions">
+                                <button type="button" class="chip-btn" data-recall-action="known" data-recall-id="q13">I
+                                    knew this</button>
+                                <button type="button" class="chip-btn" data-recall-action="revise"
+                                    data-recall-id="q13">Needs revision</button>
+                                <span class="recall__status" data-recall-status="q13">Not attempted</span>
+                            </div>
+                        </article>
+
+                        <article class="recall" data-recall-card="q14">
+                            <details class="recall__details">
+                                <summary class="recall__summary"><span class="recall__num">14</span><span
+                                        class="recall__q">How is attribute closure used to test a super key?</span><span
+                                        class="recall__cue">Reveal answer</span></summary>
+                                <div class="recall__a">
+                                    <p>Compute <code>X<sup>+</sup></code>. If it contains every attribute of the
+                                        relation, <code>X</code> is a super key.</p>
+                                </div>
+                            </details>
+                            <div class="recall__actions">
+                                <button type="button" class="chip-btn" data-recall-action="known" data-recall-id="q14">I
+                                    knew this</button>
+                                <button type="button" class="chip-btn" data-recall-action="revise"
+                                    data-recall-id="q14">Needs revision</button>
+                                <span class="recall__status" data-recall-status="q14">Not attempted</span>
+                            </div>
+                        </article>
+
+                        <article class="recall" data-recall-card="q15">
+                            <details class="recall__details">
+                                <summary class="recall__summary"><span class="recall__num">15</span><span
+                                        class="recall__q">What is a partial dependency?</span><span
+                                        class="recall__cue">Reveal answer</span></summary>
+                                <div class="recall__a">
+                                    <p>A non-prime attribute that depends on a proper subset of a composite candidate
+                                        key.</p>
+                                </div>
+                            </details>
+                            <div class="recall__actions">
+                                <button type="button" class="chip-btn" data-recall-action="known" data-recall-id="q15">I
+                                    knew this</button>
+                                <button type="button" class="chip-btn" data-recall-action="revise"
+                                    data-recall-id="q15">Needs revision</button>
+                                <span class="recall__status" data-recall-status="q15">Not attempted</span>
+                            </div>
+                        </article>
+
+                        <article class="recall" data-recall-card="q16">
+                            <details class="recall__details">
+                                <summary class="recall__summary"><span class="recall__num">16</span><span
+                                        class="recall__q">Why is a single-attribute candidate key not subject to partial
+                                        dependency?</span><span class="recall__cue">Reveal answer</span></summary>
+                                <div class="recall__a">
+                                    <p>It has no non-empty proper subset, so nothing can depend on part of it.</p>
+                                </div>
+                            </details>
+                            <div class="recall__actions">
+                                <button type="button" class="chip-btn" data-recall-action="known" data-recall-id="q16">I
+                                    knew this</button>
+                                <button type="button" class="chip-btn" data-recall-action="revise"
+                                    data-recall-id="q16">Needs revision</button>
+                                <span class="recall__status" data-recall-status="q16">Not attempted</span>
+                            </div>
+                        </article>
+
+                        <article class="recall" data-recall-card="q17">
+                            <details class="recall__details">
+                                <summary class="recall__summary"><span class="recall__num">17</span><span
+                                        class="recall__q">What is a transitive dependency?</span><span
+                                        class="recall__cue">Reveal answer</span></summary>
+                                <div class="recall__a">
+                                    <p>Determination through an intermediate attribute: <code>X → Y</code> and
+                                        <code>Y → Z</code> give <code>X → Z</code>. It is problematic for 3NF when a
+                                        non-prime attribute determines another non-prime attribute.</p>
+                                </div>
+                            </details>
+                            <div class="recall__actions">
+                                <button type="button" class="chip-btn" data-recall-action="known" data-recall-id="q17">I
+                                    knew this</button>
+                                <button type="button" class="chip-btn" data-recall-action="revise"
+                                    data-recall-id="q17">Needs revision</button>
+                                <span class="recall__status" data-recall-status="q17">Not attempted</span>
+                            </div>
+                        </article>
+
+                        <article class="recall" data-recall-card="q18">
+                            <details class="recall__details">
+                                <summary class="recall__summary"><span class="recall__num">18</span><span
+                                        class="recall__q">State the formal 3NF condition.</span><span
+                                        class="recall__cue">Reveal answer</span></summary>
+                                <div class="recall__a">
+                                    <p>For every non-trivial <code>X → A</code>, either <code>X</code> is a super key or
+                                        <code>A</code> is a prime attribute.</p>
+                                </div>
+                            </details>
+                            <div class="recall__actions">
+                                <button type="button" class="chip-btn" data-recall-action="known" data-recall-id="q18">I
+                                    knew this</button>
+                                <button type="button" class="chip-btn" data-recall-action="revise"
+                                    data-recall-id="q18">Needs revision</button>
+                                <span class="recall__status" data-recall-status="q18">Not attempted</span>
+                            </div>
+                        </article>
+
+                        <article class="recall" data-recall-card="q19">
+                            <details class="recall__details">
+                                <summary class="recall__summary"><span class="recall__num">19</span><span
+                                        class="recall__q">State the BCNF condition.</span><span
+                                        class="recall__cue">Reveal answer</span></summary>
+                                <div class="recall__a">
+                                    <p>For every non-trivial <code>X → Y</code>, <code>X</code> must be a super key.
+                                        There is no prime-attribute exception.</p>
+                                </div>
+                            </details>
+                            <div class="recall__actions">
+                                <button type="button" class="chip-btn" data-recall-action="known" data-recall-id="q19">I
+                                    knew this</button>
+                                <button type="button" class="chip-btn" data-recall-action="revise"
+                                    data-recall-id="q19">Needs revision</button>
+                                <span class="recall__status" data-recall-status="q19">Not attempted</span>
+                            </div>
+                        </article>
+
+                        <article class="recall" data-recall-card="q20">
+                            <details class="recall__details">
+                                <summary class="recall__summary"><span class="recall__num">20</span><span
+                                        class="recall__q">Why can a relation be in 3NF but not BCNF?</span><span
+                                        class="recall__cue">Reveal answer</span></summary>
+                                <div class="recall__a">
+                                    <p>3NF allows a non-super-key determinant when the dependent attribute is prime, as
+                                        in <code>R(Student, Course, Instructor)</code> with
+                                        <code>Instructor → Course</code>. BCNF forbids it.</p>
+                                </div>
+                            </details>
+                            <div class="recall__actions">
+                                <button type="button" class="chip-btn" data-recall-action="known" data-recall-id="q20">I
+                                    knew this</button>
+                                <button type="button" class="chip-btn" data-recall-action="revise"
+                                    data-recall-id="q20">Needs revision</button>
+                                <span class="recall__status" data-recall-status="q20">Not attempted</span>
+                            </div>
+                        </article>
+
+                        <article class="recall" data-recall-card="q21">
+                            <details class="recall__details">
+                                <summary class="recall__summary"><span class="recall__num">21</span><span
+                                        class="recall__q">What does a lossless decomposition guarantee?</span><span
+                                        class="recall__cue">Reveal answer</span></summary>
+                                <div class="recall__a">
+                                    <p>Joining the decomposed relations reconstructs exactly the original relation, with
+                                        no spurious tuples and no lost valid tuples.</p>
+                                </div>
+                            </details>
+                            <div class="recall__actions">
+                                <button type="button" class="chip-btn" data-recall-action="known" data-recall-id="q21">I
+                                    knew this</button>
+                                <button type="button" class="chip-btn" data-recall-action="revise"
+                                    data-recall-id="q21">Needs revision</button>
+                                <span class="recall__status" data-recall-status="q21">Not attempted</span>
+                            </div>
+                        </article>
+
+                        <article class="recall" data-recall-card="q22">
+                            <details class="recall__details">
+                                <summary class="recall__summary"><span class="recall__num">22</span><span
+                                        class="recall__q">What does dependency preservation guarantee?</span><span
+                                        class="recall__cue">Reveal answer</span></summary>
+                                <div class="recall__a">
+                                    <p>Every original functional dependency can be enforced on the individual decomposed
+                                        relations without performing a join.</p>
+                                </div>
+                            </details>
+                            <div class="recall__actions">
+                                <button type="button" class="chip-btn" data-recall-action="known" data-recall-id="q22">I
+                                    knew this</button>
+                                <button type="button" class="chip-btn" data-recall-action="revise"
+                                    data-recall-id="q22">Needs revision</button>
+                                <span class="recall__status" data-recall-status="q22">Not attempted</span>
+                            </div>
+                        </article>
+
+                        <article class="recall" data-recall-card="q23">
+                            <details class="recall__details">
+                                <summary class="recall__summary"><span class="recall__num">23</span><span
+                                        class="recall__q">Can a BCNF decomposition lose dependency
+                                        preservation?</span><span class="recall__cue">Reveal answer</span></summary>
+                                <div class="recall__a">
+                                    <p>Yes. A correct BCNF decomposition is lossless, but it may fail to preserve every
+                                        dependency; 3NF synthesis can generally give both.</p>
+                                </div>
+                            </details>
+                            <div class="recall__actions">
+                                <button type="button" class="chip-btn" data-recall-action="known" data-recall-id="q23">I
+                                    knew this</button>
+                                <button type="button" class="chip-btn" data-recall-action="revise"
+                                    data-recall-id="q23">Needs revision</button>
+                                <span class="recall__status" data-recall-status="q23">Not attempted</span>
+                            </div>
+                        </article>
+
+                        <article class="recall" data-recall-card="q24">
+                            <details class="recall__details">
+                                <summary class="recall__summary"><span class="recall__num">24</span><span
+                                        class="recall__q">What anomalies does normalization address?</span><span
+                                        class="recall__cue">Reveal answer</span></summary>
+                                <div class="recall__a">
+                                    <p>Insertion, update and deletion anomalies caused by undesirable redundancy.</p>
+                                </div>
+                            </details>
+                            <div class="recall__actions">
+                                <button type="button" class="chip-btn" data-recall-action="known" data-recall-id="q24">I
+                                    knew this</button>
+                                <button type="button" class="chip-btn" data-recall-action="revise"
+                                    data-recall-id="q24">Needs revision</button>
+                                <span class="recall__status" data-recall-status="q24">Not attempted</span>
+                            </div>
+                        </article>
+
+                        <article class="recall" data-recall-card="q25">
+                            <details class="recall__details">
+                                <summary class="recall__summary"><span class="recall__num">25</span><span
+                                        class="recall__q">In what order should the highest normal form be
+                                        tested?</span><span class="recall__cue">Reveal answer</span></summary>
+                                <div class="recall__a">
+                                    <p>Find all candidate keys and mark prime attributes, then test 1NF, 2NF, 3NF and
+                                        BCNF in that order, stopping at the first violation.</p>
+                                </div>
+                            </details>
+                            <div class="recall__actions">
+                                <button type="button" class="chip-btn" data-recall-action="known" data-recall-id="q25">I
+                                    knew this</button>
+                                <button type="button" class="chip-btn" data-recall-action="revise"
+                                    data-recall-id="q25">Needs revision</button>
+                                <span class="recall__status" data-recall-status="q25">Not attempted</span>
+                            </div>
+                        </article>
+
+                    </div>
+
+                    <p class="recall-empty" data-recall-empty hidden>No questions match this filter.</p>
+
+                    <div class="notepad" data-notepad>
+                        <label class="notepad__label" for="note-active-recall">Personal notes — Active Recall</label>
+                        <textarea id="note-active-recall" class="notepad__area" data-note="active-recall" rows="3"
+                            placeholder="Write your own recall lines, doubts or mnemonics here."></textarea>
+                        <p class="notepad__status" data-note-status="active-recall" aria-live="polite"></p>
+                    </div>
+
+                    <nav class="pager" aria-label="Chapter navigation">
+                        <a class="btn btn--quiet" href="#rapid-revision"><span aria-hidden="true">←</span> Previous:
+                            Rapid Revision</a>
+                        <a class="btn btn--quiet" href="#completion-gate">Next: Completion Gate <span
+                                aria-hidden="true">→</span></a>
+                    </nav>
+                </section>
+
+                <!-- ============ CHAPTER 14: COMPLETION GATE ============ -->
+                <section class="chapter" id="completion-gate" data-chapter data-chapter-title="Completion Gate"
+                    aria-labelledby="completion-gate-title">
+                    <div class="chapter__head">
+                        <p class="chapter__eyebrow">Chapter 14 · Readiness check</p>
+                        <h2 id="completion-gate-title">Completion Gate</h2>
+                        <div class="chapter__tools">
+                            <button type="button" class="pill-btn" data-bookmark="completion-gate" aria-pressed="false">
+                                <span class="pill-btn__icon" aria-hidden="true">☆</span><span
+                                    class="pill-btn__text">Bookmark</span>
+                            </button>
+                            <label class="check"><input type="checkbox" data-complete="completion-gate"><span>Mark
+                                    chapter complete</span></label>
+                        </div>
+                    </div>
+
+                    <aside class="callout callout--revision" role="note">
+                        <p class="callout__tag"><span aria-hidden="true">↻</span> Revision required</p>
+                        <p>Before proceeding to the Day 1 practice bank, you should be able to complete every statement
+                            below without notes. Any item you cannot do belongs in your weak-topic list.</p>
+                    </aside>
+
+                    <ul class="gate-list">
+                        <li>Explain all major key types without notes.</li>
+                        <li>Distinguish physical, logical and view levels.</li>
+                        <li>Distinguish physical and logical data independence.</li>
+                        <li>Interpret ER cardinality and participation.</li>
+                        <li>Calculate simple attribute closures.</li>
+                        <li>Identify candidate keys from functional dependencies.</li>
+                        <li>Distinguish trivial, full, partial and transitive dependencies.</li>
+                        <li>Determine whether a relation satisfies 1NF, 2NF, 3NF or BCNF.</li>
+                        <li>Explain lossless join and dependency preservation.</li>
+                        <li>Solve standard decomposition questions without relying on memorized labels.</li>
+                    </ul>
+
+                    <div class="notepad" data-notepad>
+                        <label class="notepad__label" for="note-completion-gate">Personal notes — Completion
+                            Gate</label>
+                        <textarea id="note-completion-gate" class="notepad__area" data-note="completion-gate" rows="3"
+                            placeholder="Write your own recall lines, doubts or mnemonics here."></textarea>
+                        <p class="notepad__status" data-note-status="completion-gate" aria-live="polite"></p>
+                    </div>
+
+                    <nav class="pager" aria-label="Chapter navigation">
+                        <a class="btn btn--quiet" href="#active-recall"><span aria-hidden="true">←</span> Previous:
+                            Active Recall</a>
+                        <a class="btn btn--quiet" href="#dbms-fundamentals">Back to start: DBMS Fundamentals <span
+                                aria-hidden="true">→</span></a>
+                    </nav>
+                </section>
+
+            </article>
+
+            <footer class="doc-footer">
+                <h2 class="doc-footer__title">Document metadata</h2>
+                <dl class="doc-meta doc-meta--footer">
+                    <div>
+                        <dt>Topic ID</dt>
+                        <dd><code>IT_01</code></dd>
+                    </div>
+                    <div>
+                        <dt>Exam</dt>
+                        <dd>IBPS SO IT Officer Scale-I</dd>
+                    </div>
+                    <div>
+                        <dt>Coverage</dt>
+                        <dd><code>IT_01_01</code> to <code>IT_01_07</code></dd>
+                    </div>
+                    <div>
+                        <dt>Document type</dt>
+                        <dd>First-pass study notes</dd>
+                    </div>
+                    <div>
+                        <dt>Chapters</dt>
+                        <dd>14</dd>
+                    </div>
+                    <div>
+                        <dt>Active-recall questions</dt>
+                        <dd>25</dd>
+                    </div>
+                </dl>
+                <p class="doc-footer__note">DBMS Study Hub stores bookmarks, completion, recall status and personal
+                    notes only in this browser using localStorage. Nothing is uploaded, and no analytics or external
+                    resources are used.</p>
+            </footer>
+        </main>
+
+        <!-- ------------------- ON THIS PAGE ------------------- -->
+        <aside class="toc" aria-labelledby="toc-title">
+            <div class="toc__inner">
+                <h2 class="toc__title" id="toc-title">On this page</h2>
+                <p class="toc__chapter" data-toc-chapter>DBMS Fundamentals</p>
+                <ul class="toc__list" data-toc-list></ul>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- ============================ MOBILE BOTTOM TOOLBAR ============================ -->
+    <nav class="btoolbar" aria-label="Reading toolbar">
+        <button type="button" class="btoolbar__btn" data-drawer-open aria-label="Open chapter navigation">
+            <span class="btoolbar__icon" aria-hidden="true">☰</span><span class="btoolbar__label">Menu</span>
+        </button>
+        <button type="button" class="btoolbar__btn" data-goto="prev" aria-label="Previous section">
+            <span class="btoolbar__icon" aria-hidden="true">←</span><span class="btoolbar__label">Prev</span>
+        </button>
+        <button type="button" class="btoolbar__btn" data-goto="next" aria-label="Next section">
+            <span class="btoolbar__icon" aria-hidden="true">→</span><span class="btoolbar__label">Next</span>
+        </button>
+        <button type="button" class="btoolbar__btn" data-theme-cycle aria-label="Change theme">
+            <span class="btoolbar__icon" aria-hidden="true">◐</span><span class="btoolbar__label"
+                data-theme-label>Theme</span>
+        </button>
+        <p class="btoolbar__progress"><span data-progress-text>0%</span><span class="btoolbar__label">Read</span></p>
+    </nav>
+
+    <button type="button" class="to-top" id="to-top" aria-label="Scroll back to top" hidden>
+        <span aria-hidden="true">↑</span>
+    </button>
+
+    <!-- ============================ SEARCH MODAL ============================ -->
+    <div class="modal" id="search-modal" hidden>
+        <div class="modal__backdrop" data-search-close></div>
+        <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+            <h2 class="sr-only" id="search-modal-title">Search the study notes</h2>
+            <div class="search__bar">
+                <span class="search__icon" aria-hidden="true">⌕</span>
+                <label class="sr-only" for="search-input">Search terms</label>
+                <input type="search" id="search-input" class="search__input"
+                    placeholder="Search sections, definitions, traps…" autocomplete="off" spellcheck="false">
+                <button type="button" class="btn btn--quiet" data-search-close>Close</button>
+            </div>
+            <p class="search__status" data-search-status role="status" aria-live="polite">Type at least two characters
+                to search.</p>
+            <ul class="search__results" data-search-results></ul>
+            <p class="search__hint"><kbd>Esc</kbd> closes · <kbd>↑</kbd><kbd>↓</kbd> move with Tab · results scroll to
+                the matching section</p>
+        </div>
+    </div>
+
+    <!-- Global polite announcer for copy and save messages -->
+    <p class="sr-only" role="status" aria-live="polite" data-announcer></p>
+
+</body>
+
+</html>
